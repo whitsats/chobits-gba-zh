@@ -1,0 +1,12 @@
+# 原版 ROM 与存档（受版权保护，不入库）
+/*.gba
+/*.sav
+
+# 本地工作区：解包、分析、样盘、截图
+/local/
+/.tmp/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
