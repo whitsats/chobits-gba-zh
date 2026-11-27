@@ -65,9 +65,9 @@
 | 5 | 尾声 5 | 未定位 | 未覆盖 | 同上（`light10.log ep05`） |
 | 6 | 尾声 6 | 未定位 | 未覆盖 | 同上（`light10.log ep06`） |
 | 7 | 尾声 7 | 未定位 | 未覆盖 | 同上（`light10.log ep07`） |
-| 8 | 尾声 8 | 站前最终选择「第二项」类分支（`f4` 路线） | **pass** | `evidence/accept-sram.log` 中 `f4 80 70 00`（`0x30` bit7=1）+ `evidence/probe-end-f4.log` 逐行探测 |
-| 9 | 尾声 9 | 站前最终选择「第一项」类分支（`f1`/`f5` 路线） | **pass** | `accept-sram.log` 中 `f1 00 70 01`（`0x3F` bit0=1）+ `evidence/probe-end-f1.log` |
-| 10 | 尾声 10 | 站前最终选择「第三项」类分支（`f2`/`f3`/`f6` 路线） | **pass** | `accept-sram.log` 中 `f2 00 28 02`、`f6 00 70 02`（`0x3F` bit1=1）+ `evidence/probe-end-f2.log` |
+| 8 | 尾声 8 | 站前最终选择「第二项」类分支（`f4` 路线） | **pass** | `evidence/accept-sram.log` 中 `f4 80 70 00`（`0x30` bit7=1）+ `evidence/probe-end-f4.log`：`row 8 left=true`（其余 1–7、9、10 全 false） |
+| 9 | 尾声 9 | 站前最终选择「第一项」类分支（`f1`/`f5` 路线） | **pass** | `accept-sram.log` 中 `f1 00 70 01`（`0x3F` bit0=1）+ `evidence/probe-end-f1.log`：`row 9 left=true`（仅序章行 0 同时可播） |
+| 10 | 尾声 10 | 站前最终选择「第三项」类分支（`f2`/`f3`/`f6` 路线） | **pass** | `accept-sram.log` 中 `f2 00 28 02`、`f6 00 70 02`（`0x3F` bit1=1）+ `evidence/probe-end-f2.log`：`row 10 left=true` |
 
 本轮新增的实跑证据（4 个通关 title 状态的存档字段断言，一次运行全部读出）：
 
