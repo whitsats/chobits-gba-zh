@@ -1972,3 +1972,41 @@ load1 30=00 → 写 0xFF → load2 30=00 → load f4-title 30=80
 「自然路线」；8/9/10 有自然写入源（结局单次写入 `0x30` bit7 / `0x3F` bit0/1，`d14-sram.log`）。
 
 本轮未发版、未构建发布产物。
+
+### 35.27 主线小游戏已进入：`-map` 状态是输入死状态，`new-day` 状态才吃按键
+
+上一轮「地图上按 A 不进店」的结论**作废**：`-map` 系列状态（如 `f1-f1-d05-038-map.state`）
+是输入死状态。证据（`enter-shop2.log`）：在这些状态里连 `Start` 都不改变 DISPCNT
+（一直是 `1f40/1f83/1e06`），说明游戏在那一帧完全不接受输入；而同一批测试里
+`f1-f1-d05-044-new-day.state` 按 `Start` 立刻切到 `1760/1c00/1d06`（标题菜单），输入正常。
+
+从 `new-day` 状态连按 `A`（每次 5 帧 + 释放 70 帧）可以一路推进早间剧情，
+在 80 次 A 之内进入小游戏画面（`reach-map.log`、`minigame-play.log`）：
+
+| 步骤 | 画面 | 证据 |
+|---|---|---|
+| `new-day` 出发 disp=`1340/1f83/1e09` | 早间对白 | `es2-f1-f1-d05-044-new-day.png` |
+| 连按 A 推进 | 对白逐句 | `reach-map.log` |
+| disp 变为 `1b40/1f03/1e06` | **小游戏**：左侧竖向量表、右上 `Lv 1`、底部按键提示 `BBAABBAA`、台词「模仿看看吧！」→「那么，开始！」 | `rm-map.png`、`mp-game0.png`、`mp-round2.png`、`mp-after.png` |
+
+可复用进入例程：`tools/qa/minigame-play.lua`——载入 `f1-f1-d05-044-new-day.state`，
+循环 `press("A",5,70)` 直到 `DISPCNT==0x1b40`（说明文件 `tools/qa/README-minigame.txt`）。
+
+### 35.28 小游戏入口的前后 SRAM 对比：零写入
+
+以进入瞬间为基线，逐段 dump `SRAM 0x00–0x8F`（`minigame-play.log`、`mg2.log`）：
+
+| 阶段 | 证据 | `0x00–0x8F` 变化 |
+|---|---|---|
+| 进入小游戏画面（disp 变 1b40） | `minigame-play.log` `game` | 无 |
+| 播 4 轮 `B`/`A` 输入 | `minigame-play.log` `round1–4`、`mp-round1–4.png` | 无 |
+| 再按 6 次 A 起局 + 观察 10 段 | `mg2.log` `afterA6`、`t1–t10`、`mg2-t*.png` | 无 |
+| 再播 4 轮输入 | `mg2.log` `afterinput`、`mg2-input.png` | 无 |
+
+结论：**主线小游戏（本入口，Lv 1）在进入、起局、按键输入全过程中不写 `0x30` 任何位，
+也不写 `0x00–0x8F` 的任何字节**，与 §35.24 的穷举结论一致。
+
+未完成的部分：该小游戏是「模仿按键序列」的记忆玩法（`Lv 1` 提示 `BBAABBAA`），序列随等级增长；
+本轮固定按键脚本无法判定序列对错，**各级难度分支尚未逐级跑通**，现有证据只覆盖 `Lv 1`。
+
+本轮未发版、未构建发布产物。
