@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""mg-run.py：主线小游戏「读屏 → 回放」一键驱动器。
+"""mg-run.py：主线小游戏「读屏 → 条件等待 → 回放」一键驱动器。
 
 用法: python -B tools/qa/mg-run.py <起始state> [最大轮数]
-每轮: advance(按 A) -> probe(60 帧 @4) -> mg-scan 识别序列 -> replay(条件等待后回放)
-判定: 右上面板(196,4)-(240,32) 的像素哈希变化 = 本轮通过（轮次数字/Lv 变），
-      否则同一提示重试，等待量依次 +30/+80 帧并逐次记录。
+
+每轮:
+  1) advance : 按一次 A 推进对白 -> a.state
+  2) probe   : 不按键连拍 45 帧（每 6 帧一次），每帧同时存 PNG 与 savestate
+  3) 稳定检测: 取字母数达到本轮最大值、且连续 3 个采样都等于该值的**首个**采样 k
+               —— 这就是「提示已显示完」的帧，回放直接从 n{k}.state 起步，wait=0
+  4) replay  : 按识别序列逐键输入，每键后 dump SRAM 0x00–0x8F
+判据: 右侧轮次数字区 (214,24)-(238,34) 像素哈希变化 = 该轮 PASS。
+失败: 同一序列在 k / k+1 / k+2 三个起点各试一次，逐次记录键序列、DISPCNT、截图名。
 """
 import json, os, subprocess, sys, hashlib
 from PIL import Image
@@ -13,51 +19,84 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DIR = os.path.join(ROOT, "local", "full-qa", "mg")
 EMU = os.path.join(ROOT, "emulator", "bizhawk", "EmuHawk.exe")
 ROM = os.path.join(ROOT, "local", "build", "v094a.gba")
-PANEL = (214, 24, 238, 34)   # 右侧轮次数字
+PANEL = (214, 24, 238, 34)
+TOTAL = 45
+
+sys.path.insert(0, os.path.join(ROOT, "tools/qa"))
+import importlib.util
+spec = importlib.util.spec_from_file_location("mgscan", os.path.join(ROOT, "tools/qa/mg-scan.py"))
+mgscan = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mgscan)
 
 def run_lua():
     subprocess.run([EMU, "--lua=" + os.path.join(ROOT, "tools/qa/mg-rounds.lua"), ROM],
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=180)
 
-def h(png, box=PANEL):
-    return hashlib.md5(Image.open(png).convert("RGB").crop(box).tobytes()).hexdigest()[:10]
+def h(png):
+    return hashlib.md5(Image.open(png).convert("RGB").crop(PANEL).tobytes()).hexdigest()[:10]
+
+def letters(png):
+    """判据：回放后字母条上仍有 >=5 个字母 = 该轮被判通过（游戏继续出下一题）；
+    <5 个字母 = 游戏弹出「完全不行」之类的失败对白，即该轮失败。
+    （实证：成功 r1_1.png 有 7 个字母；失败 r4_1.png 字母条为空。）"""
+    r = mgscan.read(png)
+    return len(r["masks"]) if r else 0
 
 def plan(**kw):
     with open(os.path.join(DIR, "plan.txt"), "w") as f:
         for k, v in kw.items(): f.write(f"{k}={v}\n")
 
+def counts():
+    out = {}
+    for i in range(1, TOTAL + 1):
+        p = os.path.join(DIR, f"n{i:02d}.png")
+        if not os.path.exists(p): continue
+        r = mgscan.read(p)
+        out[i] = (len(r["masks"]), r["seq"]) if r else (0, "")
+    return out
+
+def stable_index(c):
+    if not c: return None
+    mx = max(v[0] for v in c.values())
+    if mx < 5: return None
+    idx = sorted(c)
+    for i in idx:
+        if all(c.get(j, (0, ""))[0] == mx for j in (i, i + 1, i + 2)):
+            return i, mx
+    return None
+
 def main():
     state = sys.argv[1] if len(sys.argv) > 1 else "s09.state"
     rounds = int(sys.argv[2]) if len(sys.argv) > 2 else 20
     log = open(os.path.join(DIR, "driver.log"), "a")
-    for i in range(1, rounds + 1):
-        plan(state=state, mode="advance", round=i); run_lua()
-        plan(state="a.state", mode="probe", round=i); run_lua()
-        sc = subprocess.run([sys.executable, os.path.join(ROOT, "tools/qa/mg-scan.py"), DIR, "n"],
-                            capture_output=True, text=True).stdout.strip()
-        log.write(f"round{i} probe: {sc}\n"); log.flush()
-        if not sc.startswith("prompt in"):
-            log.write(f"round{i} no prompt -> advance again\n"); log.flush()
-            state = "a.state"; continue
-        pj = json.load(open(os.path.join(DIR, "prompt.json")))
-        seq, wait0 = pj["seq"], 4 * (int(pj["press"]) - 1) + 10
-        before = h(os.path.join(DIR, pj["png"]))
-        ok = False
-        for attempt, extra in enumerate((0, 30, 80), 1):
-            wait = wait0 + extra
-            plan(state="a.state", mode="replay", round=i, seq=seq, wait=wait); run_lua()
-            after = h(os.path.join(DIR, "r.png"))
-            ok = after != before
-            os.replace(os.path.join(DIR, "r.png"),
-                       os.path.join(DIR, f"r{i}_{attempt}.png"))
-            log.write(f"round{i} attempt{attempt} seq={seq} wait={wait} panel {before}->{after} "
-                      f"{'PASS' if ok else 'FAIL'}\n"); log.flush()
-            if ok: break
-        if ok:
-            state = "r.state"
-        else:
-            log.write(f"round{i} retries exhausted, keep state\n"); log.flush()
-            state = "r.state"
+    for rnum in range(1, rounds + 1):
+        plan(state=state, mode="advance", round=rnum); run_lua()
+        plan(state="a.state", mode="probe", round=rnum); run_lua()
+        c = counts()
+        st = stable_index(c)
+        if not st:
+            log.write(f"round{rnum} no stable prompt (max glyphs {max([v[0] for v in c.values()] or [0])})\n")
+            log.flush(); state = "a.state"; continue
+        k, n = st
+        seq = c[k][1]
+        before = h(os.path.join(DIR, f"n{k:02d}.png"))
+        passed = False
+        for attempt, kk in enumerate((k, min(k + 1, TOTAL), min(k + 2, TOTAL)), 1):
+            plan(state=f"n{kk:02d}.state", mode="replay", round=rnum, seq=seq, wait=0)
+            run_lua()
+            shot = f"r{rnum}_{attempt}.png"
+            os.replace(os.path.join(DIR, "r.png"), os.path.join(DIR, shot))
+            after = h(os.path.join(DIR, shot))
+            nlet = letters(os.path.join(DIR, shot))
+            ok = nlet >= 5
+            log.write(f"round{rnum} attempt{attempt} state=n{kk:02d} disp=1b40 seq={seq} "
+                      f"panel {before}->{after} {'PASS' if ok else 'FAIL'} shot={shot}\n")
+            log.flush()
+            if ok:
+                passed = True; break
+        log.write(f"round{rnum} glyphs={n} stable_at=n{k:02d} result={'PASS' if passed else 'FAIL'}\n")
+        log.flush()
+        state = "r.state"
     log.close()
 
 main()

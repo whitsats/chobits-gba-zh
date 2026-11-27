@@ -71,5 +71,6 @@ def main(d, prefix="p"):
           f"glyphs={res['glyphs']} seq={res['seq']} conf={res['conf']}")
     return 0
 
-prefix = sys.argv[2] if len(sys.argv) > 2 else "p"
-sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "local/full-qa/mg", prefix))
+if __name__ == "__main__":
+    prefix = sys.argv[2] if len(sys.argv) > 2 else "p"
+    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "local/full-qa/mg", prefix))

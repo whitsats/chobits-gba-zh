@@ -27,9 +27,12 @@ if mode == "advance" then
   mark("advance -> a.state disp=" .. disp())
 elseif mode == "probe" then
   mark("sram0 " .. head())
-  for i = 1, 130 do
+  -- 每个采样点同时存 PNG 与 savestate：回放时直接从「提示已显示完」的那一帧起步，
+  -- 避免跨进程的固定帧等待错位。
+  for i = 1, 45 do
     client.screenshot(string.format("%sn%02d.png", dir, i))
-    for f = 1, 4 do emu.frameadvance() end
+    savestate.save(string.format("%sn%02d.state", dir, i))
+    for f = 1, 6 do emu.frameadvance() end
   end
 else
   local wait = tonumber(plan.wait or "0")
