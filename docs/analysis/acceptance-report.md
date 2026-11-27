@@ -1,4 +1,188 @@
-# 全量验收报告（2026-11-27，第二轮：实机复跑 + 发布产物）
+# GBA 简体中文汉化完整验收报告
+
+**验收版本：v0.9.4（发布标记日期 2026-11-28）**
+
+**项目：**《ちょびっツ ～アタシだけのヒト～》（AOCJ / CHOBITS-MMV1）
+
+**适用产物：** `dist/chobits-gba-zh-hans.ips` 及 SHA-256 为 `9d1e89b5…9960667` 的成品 ROM。
+
+> 本页先给出当前版本的汇总判定、证据与复测方法，随后保留 §0–§34 的历史取证记录。历史章节中的“卡在第 2 天”“标题已汉化”“换装未完成”、旧哈希及旧预算，不代表 v0.9.4 的当前状态；有冲突时以本汇总和当前产物校验结果为准。本文所称“实测”指模拟器运行，不代表 GBA 真机测试。
+
+## 一、验收结论
+
+**结论：v0.9.4 的已覆盖单机流程通过验收，可作为公开测试版交付；尚不能宣称全路线、全平台、双机联机均已完整验收。**
+
+- 已有从新游戏起步、经过第 1–14 天、到达结局并返回标题的分段游玩记录；尾声 8、9 经最终选择的两条分支正常解锁。
+- 通关后从正常 `Option` 入口进入附加内容，已核对换装、CG 鉴赏、声音鉴赏、章节回顾和通信菜单。CG 鉴赏的详情、翻页及返回已验证，不再仅依赖诊断入口。
+- 用户反馈的存档提示叠字、持有金与金额行重叠、`6000` 补零字形不齐均已修复，并有存档及冷启动读档证据。
+- **按用户要求，标题标志、版权行和标题入口按钮保留日版原样。** 标题上的日文和 `Game Start` / `Data Load` / `Option` 属于明确保留项，不再列为漏译。
+- 当前源码重新构建两次、发布 ROM、干净日版应用 IPS 的结果逐字节相同。已核对 7,037 个剧本条目及 298 项补充文本的成品字节。
+- 尚未实测其余八个尾声的自然解锁路线、真实双机数据传输、GBA 真机与其他模拟器兼容性；也不把文本覆盖检查等同于全部对白人工校译或所有界面无残字证明。
+
+### 验收状态口径
+
+| 标记 | 含义 |
+|---|---|
+| 通过（运行） | 有实际游戏运行的截图或操作日志；仅对列出的路线、输入和状态成立 |
+| 通过（静态） | 当前源码、构建检查或成品字节验证通过，不证明所有运行分支 |
+| 通过（受控状态） | 在隔离 RAM 状态或诊断入口下覆盖界面，不冒充自然解锁 |
+| 按要求保留 | 用户明确要求不汉化的标题原始素材 |
+| 待验收 | 无足够运行证据，既不计通过，也不据此认定功能损坏 |
+
+## 二、基线、发布物与校验身份
+
+| 对象 | 大小 | SHA-256 |
+|---|---:|---|
+| 干净 AOCJ 日版 ROM | 8,388,608 B | `443cd8ece2124a9997283d8afb63cbdd95d17914424af65319f4b86e6914591f` |
+| v0.9.4 成品 ROM | 8,388,608 B | `9d1e89b5a2e035d3ed294d2a63822405d61822de029c182b5f8da2ede9960667` |
+| `dist/chobits-gba-zh-hans.ips` | 380,312 B | `2776751cf0c445b0f15a6a63149c2dc27f9dfd55409b44fed8e6e8c0648242e9` |
+
+成品 SHA-1：`ace0f36f3d4c57c1b9071ce42b10c47f68a01c9c`。基线卡带头为 `CHOBITS-MMV1`，游戏代码 `AOCJ`，厂商 `9N`，修订 0，头校验为 `0x53`。
+
+- 对外补丁：[IPS](../../dist/chobits-gba-zh-hans.ips)、[SHA256SUMS](../../dist/SHA256SUMS)、[安装说明](../../dist/README.md)、[变更记录](../../dist/CHANGELOG.md)。补丁不附带完整商业 ROM。
+- 本地成品：[chobits-zh-hans.gba](../../local/full-qa/chobits-zh-hans.gba)。`local/` 为被忽略的本地证据目录，不保证随 Git 克隆或补丁包分发。
+- 不应再使用 §32 的旧候选 IPS 或历史章节中的旧 ROM 哈希判断本版。
+
+## 三、环境与证据来源
+
+| 项目 | 实际范围 |
+|---|---|
+| 开发工作区 | `D:/Code/Chobits/gba`，与父项目分离的子仓库 |
+| 动态验收 | BizHawk 2.11.1，GBA 使用 mGBA 核心；历史 §1 的 `gpgx` 记载不适用于本轮 |
+| 操作方式 | Lua / Python 驱动游戏按键、截图、即时存档分段续跑；并非一段从头到尾不中断的录像 |
+| 流程 ROM | 路线推进中使用逐步修复的构建；最终构建另做标题、存读档及通关附加界面回归，不能称“最终 ROM 全程无中断通关” |
+| 正常路线证据 | `local/full-qa/` 下的路线日志、每日检查点、结局及 `final-*`、`retail-*` 截图 |
+| 受控取证 | `local/wardrobe-qa/` 的服装标志覆盖及早期 CG 诊断入口，具体见 §32 |
+| 本次报告整理复核 | 重新执行基线校验、两次完整构建、IPS 回打、哈希及文本字节检查；复查现存截图和日志，未重新执行整段游玩 |
+
+路线参考：[中文资料集](https://bbs.newwise.com/thread-178-1-1.html)、[GameFAQs 流程攻略](https://gamefaqs.gamespot.com/gba/563129-chobits-for-gameboy-advance-atashi-dake-no-hito/faqs/19750)。外部攻略仅作路线依据，验收结果以本地运行证据为准。
+
+## 四、功能与界面验收矩阵
+
+下表链接均相对于本报告，可在保留 `local/` 的工作区打开。
+
+| 编号 | 验收项 | 判定与覆盖边界 | 主要证据 |
+|---|---|---|---|
+| F01 | 开机与标题 | 通过（运行）／按要求保留日版标题 | [标题](../../local/full-qa/original-title-a-start.png)、[读取入口](../../local/full-qa/original-title-a-load.png)、[附加入口](../../local/full-qa/original-title-a-extra.png) |
+| F02 | 新游戏与姓名输入 | 通过（运行）；有输入及提交记录，不等于穷举所有可输入字符 | [姓名界面](../../local/full-qa/cold-day1-name.png)、[提交](../../local/full-qa/d01-name-submitted.png) |
+| F03 | 第 1 天教学 | 通过（运行）；公寓教学须按 R，原“反复停住”不是已证实的 ROM 卡死 | [R 教学](../../local/full-qa/fresh-d01-conversation-r.png)、[写档后](../../local/full-qa/fresh-file-key1.png) |
+| F04 | 第 2–14 天行动与日程 | 通过（运行）；攻略选定路线分段推进，非所有地点事件穷举 | [路线续跑](../../local/full-qa/complete-route-continue.log)、[中段](../../local/full-qa/complete-route-middle.log)、[终段](../../local/full-qa/cleanfinish.log) |
+| F05 | 最终选择与结局 | 通过（运行）；覆盖尾声 8、9，其他八个尾声仅静态覆盖 | [最终选择](../../local/full-qa/real-ending-choice.png)、[分支日志](../../local/full-qa/real-endings.log)、[尾声 9](../../local/full-qa/final-primary-episode9.png)、[尾声 8](../../local/full-qa/final-alternate-episode8.png) |
+| F06 | 正文与留言履历 | 通过（运行抽查＋静态）；抽查对白及履历标题，不声称全部对白逐帧审核 | [留言履历](../../local/full-qa/history-release.png)；文本核对见第五节 |
+| F07 | 存档、覆盖及完成提示 | 通过（运行）；确认框、写入及“唧，记住了。”可读，无重复叠字 | [0 元](../../local/full-qa/retail-title-save-zero.png)、[6000 元](../../local/full-qa/retail-title-save-6000.png)、[日志](../../local/full-qa/retail-title-save-verify.log) |
+| F08 | 冷启动读档与空槽 | 通过（运行）；0 元、6000 元，读回第 2 天、第 8 天；空槽显示无记录 | [0 元槽位](../../local/full-qa/retail-load-zero-slot.png)、[6000 元槽位](../../local/full-qa/retail-load-6000-slot.png)、[空槽](../../local/full-qa/retail-load-zero-empty.png)、[恢复游戏](../../local/full-qa/retail-load-6000-resumed.png) |
+| F09 | 换装列表 | 通过（运行＋受控状态）；正常入口可进，四页及 16 个已获得名称由服装标志覆盖测试补足 | [正常入口](../../local/full-qa/final-extra-wardrobe.png)、[四页拼图](../../local/wardrobe-qa/wardrobe-pages.png) |
+| F10 | 服装提示 | 通过（受控状态）；逐项覆盖 16 个选项、空态／正文态及未获得遮罩，不等于正常收齐 16 套 | [提示拼图](../../local/wardrobe-qa/hint-sweep.png)、§32 的触发和隔离方法 |
+| F11 | CG 鉴赏 | 通过（运行）；通关后正常入口、详情、翻页、关闭详情及返回 | [列表](../../local/full-qa/final-extra-gallery.png)、[详情](../../local/full-qa/final-extra-gallery-detail.png)、[翻页](../../local/full-qa/final-extra-gallery-2.png)、[返回](../../local/full-qa/final-extra-gallery-return.png) |
+| F12 | 附加内容菜单 | 通过（运行）；从原标题 Option 进入五项中文菜单 | [最终标题进入](../../local/full-qa/original-title-a-opened.png)、[菜单](../../local/full-qa/final-extra-menu.png) |
+| F13 | 声音鉴赏 | 通过（运行界面）；中文标题与菜单已取帧，不构成全部曲目听音验收 | [声音鉴赏](../../local/full-qa/final-extra-sound.png) |
+| F14 | 章节回顾 | 通过（运行抽查）；列表及已解锁章节播放有证据，不等于所有尾声自然解锁 | [章节列表](../../local/full-qa/final-extra-episode-9.png)、[章节播放](../../local/full-qa/final-extra-episode-play.png) |
+| F15 | 早操小游戏 | 通过（运行）；Lv 1 两段操作和结果，未证明所有等级／成绩分支 | [操作](../../local/full-qa/aerobic-progress.png)、[结果](../../local/full-qa/mini-result-14.png) |
+| F16 | 日期与场景图块 | 通过（运行抽查）；工作日、周末日期及上课、打工、居酒屋店招 | [第 3 天](../../local/full-qa/day3-card-zh.png)、[周六](../../local/full-qa/release-d07-saturday.png)、[周日](../../local/full-qa/release-d08-sunday.png)、[上课](../../local/full-qa/current-study-sign.png)、[打工](../../local/full-qa/current-work-sign.png)、[店招](../../local/full-qa/release-pub-entered-pub.png) |
+| F17 | 通信 | 菜单通过（运行）；实际发送／接收及异常分支待验收 | [通信页](../../local/full-qa/final-extra-link.png)、[发送页取证](../../local/full-qa/extra-comm-send.png)、[接收页取证](../../local/full-qa/extra-comm-receive.png) |
+
+## 五、文本、字库与构建完整性
+
+本次从当前源码带 `--verify-complete` 重建两次，结果如下。旧的 `local/full-qa/shipped.json` 仍含被撤销的标题汉化统计；本表采用新构建实际输出，不能据旧 JSON 声称当前标题仍被改写。
+
+| 指标 | 当前结果 | 含义与限制 |
+|---|---:|---|
+| 剧本索引覆盖 | 7,037 / 7,037 | 包含 1 个原版空槽，空槽继续保留为空 |
+| 就地条目／迁移条目 | 6,182 / 855 | 两者合计 7,037；855 是迁移字符串数，不是指针引用总数 |
+| 迁移指针引用 | 1,375 | 构建报告中各迁移条目 `ptr` 的总和 |
+| 补充文本 | 298 | 额外按绝对地址写入的文本项 |
+| 字模 | 1,835 | 从当前译文集合分配的字模数，不是文本条数 |
+| 正文行宽检查 | 0 条超限 | 当前实现按换行切分、每行最多 15 个非控制字符；不取代屏幕像素布局验收 |
+| 姓名等控制符 | 序列检查通过 | 校验原文与译文 `0x01`、`0x02`、`0x09` 顺序一致；前轮补回 172 条遗漏 |
+| 空槽与文本边界 | 检查通过 | 原版空槽禁填、重复 ID、漏译 ID、共享槽不一致、文本槽重叠／越界均有构建检查 |
+| 成品文本字节 | 7,037 剧本＋298 补充项相符 | 按当前字符映射编码，与成品对应原址／迁移址逐项比较；证明写入正确，不证明翻译语义全部正确 |
+| UI 压缩块 | 3,940 / 4,415 B | 在对应压缩预算内 |
+| 地图店招压缩块 | 7,565 / 7,601 B | 在对应压缩预算内 |
+| 确认按钮压缩块 | 2,222 / 2,410 B | 在对应压缩预算内 |
+| 服装图集 | 每图集 20 个名称图版 | 包含重复／未展示图版，不能据此称游戏有 20 套衣服 |
+
+中文字形使用 Fusion Pixel；授权见 `tools/fonts/Fusion-Pixel-OFL.txt`。姓名输入中的平假／片假字符表以及原版内部标志字符串，不应仅凭存在假名就判为可见 UI 漏译。反过来，静态假名搜索无异常也不能证明所有图片文字均已汉化。
+
+### 本次重新执行的产物验证
+
+1. `python -B -m tools.rom`：干净 ROM 大小、SHA-256、卡带头及头校验通过。
+2. 从当前源码带完整校验独立构建 A、B：两份 ROM **逐字节相同**，两份构建报告也相同。
+3. A 与 `local/full-qa/chobits-zh-hans.gba` **逐字节相同**。
+4. 用当前 IPS 对干净日版回打：结果与 A **逐字节相同**。
+5. 三个对象的 SHA-256 与 `dist/SHA256SUMS` **逐项相符**。
+6. 重新按当前字库映射编码全部剧本及补充文本，比较成品字节：**全部相符**。
+7. 标题 logo 区 `0x6FE580` 起 2,590 B、版权区 `0x6FD958` 起 2,493 B 与干净日版相同；当前构建不调用 `title_art.apply`，并有日版标题运行截图作为补充证据。
+
+## 六、缺陷闭环与用户反馈
+
+| 问题 | 原因／处理 | 当前结论 |
+|---|---|---|
+| 换装标题、服装名无法定位 | 旧取证误认竖排 OBJ；重新读取显示寄存器，定位 BG1 标题、BG3 名称及两份图集 | 已修；四页与提示证据见 F09–F10、§32 |
+| 提示数字引发乱码 | UI 双字节读取器遇到半角数字错位，相关文本改用全角 Shift-JIS | 已修；16 项提示受控覆盖 |
+| CG 仅诊断入口可验 | 先以构造器诊断取证，再通过通关正常解锁补验 | 已补正常入口验收，见 F11 |
+| 第 1 天对白不前进 | 教学要求 R，盲目按 A／B 不能替代教学操作 | 已通过正常按键推进，不列为汉化死锁 |
+| “嗯／记住了”叠字 | 原版空槽 `0x4EED0` 被填入“嗯？”，与 `0x4F000` 文本叠绘；恢复空槽并加构建检查 | 已修，完成提示只出现“唧，记住了。” |
+| “持有金”与金额重叠 | 存档和冷启动读档各有绘制路径；两条路径金额基线均下移 4 px | 已修，0 元与 6000 元分别回归 |
+| `6000` 后三位零偏高 | 补零使用半角数字；恢复全角补零，四位数字使用同一套字形 | 已修，见 6000 元存／读档实帧 |
+| 标题美术不符合用户要求 | 撤销标题标志、版权行和入口按钮的汉化替换 | 已恢复日版，作为保留项交付 |
+| 控制符遗漏 | 补回 172 条姓名等控制符，完整构建检查其原始序列 | 当前检查通过；仍不据此声称全部动态姓名场景逐帧测试 |
+
+以上“已修”限于当前成品与列出的回归场景；不等于承诺没有其他未知问题。
+
+## 七、未完成验收、风险及后续放行条件
+
+| 待验项 | 当前缺口 | 完整关闭所需证据 |
+|---|---|---|
+| 其他八个尾声 | 译文已纳入成品核验，但没有对应自然解锁流程 | 各路线触发条件、分支选项、结局播放、解锁与读档后的结果 |
+| 双机通信 | 已核对菜单；无两端成功交换数据证据 | 两台支持 GBA 联机的设备／模拟器，发送接收成功、取消、断线及数据持久化测试 |
+| 真机与其他模拟器 | 当前主要为 BizHawk mGBA 核心 | GBA／兼容硬件及其他目标模拟器的开机、字形、存读档与关键流程记录 |
+| 全量语义校译 | 编码／覆盖检查不审查译文自然程度和语义准确性 | 全部译文人工对照、术语一致性和上下文复审记录 |
+| 全事件、全 CG、全服装自然收集 | 有选定路线与受控覆盖，不是全收集存档 | 未覆盖事件和收集条件的自然触发、显示、返回与保存证据 |
+| 小游戏全等级及异常输入 | 现有证据只到早操 Lv 1 两段与结果 | 各等级、成绩边界、失败与重试分支的运行记录 |
+| 声音完整性 | 有声音鉴赏画面，无全曲听音结论 | 所有目标曲目播放、切换与停止的实际听音验收 |
+
+因此，“完整报告”表示完整披露已完成项、方法、证据和缺口，**不表示把未测试项目改记为通过**。当前版本不应宣传为“全部结局／联机／真机 100% 验收完成”。
+
+## 八、复测与补丁使用方法
+
+在 `gba/` 目录执行（Python 及字体渲染依赖须可用）：
+
+```bash
+# 基线校验
+python -B -m tools.rom
+
+# 两次独立构建，不覆盖发布 ROM
+python -B -m tools.build --verify-complete --out local/acceptance-a.gba --report local/acceptance-a.json
+python -B -m tools.build --verify-complete --out local/acceptance-b.gba --report local/acceptance-b.json
+
+# IPS 应用到干净日版
+python -B tools/ips.py apply 0623_-_Chobits_-_Atashi_Dake_no_Hito_JP__64Mb.gba dist/chobits-gba-zh-hans.ips local/acceptance-ips.gba
+
+# 比较字节，并输出身份哈希
+python -B -c "from pathlib import Path; import hashlib; a=Path('local/acceptance-a.gba').read_bytes(); assert a==Path('local/acceptance-b.gba').read_bytes()==Path('local/acceptance-ips.gba').read_bytes(); print(hashlib.sha256(a).hexdigest())"
+```
+
+预期 SHA-256 为第二节的成品值。不可把补丁叠加到已汉化或来源不明的 ROM 上，也不可拿其他日期候选版的哈希代替本版。
+
+### 关键运行复测路径
+
+1. **标题／新游戏：** 冷启动 → Start → `Game Start` → 姓名输入；确认标题是日版原样，第 1 天教学按 R 可以继续。
+2. **存档：** 夜间正常进入 FILE → 检查空槽／有记录槽 → 确认保存与覆盖 → 检查完成提示不叠字，并能回到游戏。
+3. **冷读：** 正常退出使存档落盘 → 重启同名 ROM → 标题按 Right 选 `Data Load`（不是 Down）→ FILE → 确认读取；分别检查 0 元、6000 元、无记录槽与恢复后的日期。不要用即时存档冒充冷启动。
+4. **通关后：** 用正常通关存档启动 → `Option` → 五项附加菜单；CG 中检查 Select 详情、方向翻页、关闭与 B 返回。
+5. **服装覆盖：** 正常进入换装后检查四页；若用 RAM 标志覆盖未取得衣服，必须隔离测试并标注受控状态，不回写玩家正式存档。具体地址和诊断改动见 §32。
+
+### 交付边界
+
+本次交付为现有报告补全，不修改游戏行为、不改回用户要求保留的标题、不替换发布补丁。报告整理时新建的临时重建／回打文件检查后清理；原有截图、日志、存档与产物保留。尚无证据的签字批准、真机测试、全路线通过及精确人工测试时长不作虚构。
+
+---
+
+# 历史取证记录（保留原文，非当前总判定）
+
+以下 §0–§31 为早期版本与失败尝试，§32 为换装候选修复，§33–§34 为随后通关与存读档修复记录。阅读当前交付结论请返回本页开头。
+
+## 2026-11-27 第二轮：实机复跑与发布产物（历史）
 
 **对象**　`local/build/chobits_zh.gba`（日版基线 `0623_-_Chobits_-_Atashi_Dake_no_Hito_JP__64Mb.gba` 的汉化产物）
 **发布物**　`dist/chobits-gba-zh-hans.ips`（352,018 B）、`dist/SHA256SUMS`、`dist/README.md`、`dist/CHANGELOG.md`
@@ -1282,3 +1466,56 @@ CG 鉴赏列表、提示屏两态本轮未触碰，报告中仍为未通过。
 - EmuHawk 进程已清理为 0；临时 state / RAM dump 0。
 - 新增采样：`vram.bin`(98,304B)、`pal.bin`、`VR_menu.png`、`obj_tiles.png`、`obj_try.png`。
 - 未 commit / push；CG 鉴赏列表、提示屏两态仍标未通过。
+
+## 32. 换装与提示修复候选版
+
+用交接文档 §3 的冷启动、读档和第 2 天地图路线进入换装菜单。BizHawk 同帧读出 `BG1CNT=0x1E0A`、`BG3CNT=0x1B00`，并按实际图层基址解码显存。
+
+| 项目 | 结果 | 本地实帧（`local/wardrobe-qa/`） |
+|---|---|---|
+| 换装标题 | 左上角横排「换衣服」。涂色试验先确认 BG1 图块来源为 ROM `0x45A348`。 | `tint-screen.png`、`after-1.png` |
+| 服装名与四页 | 日常流程显示「T恤」，逐页覆盖 1/4–4/4。测试设定服装获得标志后，确认全部 16 件的中文名称。与 v0.9.3 的同帧像素差仅位于标题和已获得衣服的名称内。 | `release-page-1.png` 至 `release-page-4.png`、`wardrobe-pages.png` |
+| 服装提示 | 逐一检查 16 个选项，覆盖空态、带日期正文、网购提示及原版问号态。预览遮罩显示「尚未获得／这件衣服」。 | `release-hint-*.png`、`hint-sweep.png` |
+| CG 鉴赏详情 | 诊断路径中，Select 可打开第 1、2 项的中文详情，显示「CG编号」「发生时间」「发生地点」。通关后的正常入口仍待验收。 | `gallery-detail-select.png`、`gallery-detail-17.png` |
+
+服装名和预览遮罩的图块来自 BG3。构建工具重绘原始图集 `0x45AE04` 和 LZ77 图集 `0x46539C` 中的同名图块，沿用 Fusion Pixel 字体。每份服装图集有 20 个名称图版，包含重复或未展示的服装；未获得服装的「？ ？ ？ ？」图版通过字节比对。
+
+服装提示的触发取决于选中服装的标志。服装 ID 来自 ROM `0x9418C`，`0x03003A44 + ID` 为 `0x10` 时，按 A 走提示分支 `0x0800CA02`，并从 `0x08094920` 加载对应文案。用 ID 0 和 2 分别取到空态和正文态。测试把标志写进隔离模拟器的 RAM，并走游戏原有的按键流程。两份提示表和 CG 编号表头的 ASCII 统一编码为原版全角 Shift-JIS，防止双字节渲染器读到半个字码。重复的第 6 至第 8 天提示条目已合并。
+
+CG 诊断 ROM 临时把换装脚本入口 `0x0800DB78` 转向鉴赏构造器 `0x080273A4`，由原版程序分配画面并加载素材。构造后将对象 `+0x13732` 和 `+0x1373E` 置为交互态，`+0x13747` 清零，然后按 Select 触发原版绘制例程 `0x0803F098`。诊断入口和测试状态仅用于取证。
+
+候选补丁为 `local/wardrobe-qa/chobits-gba-zh-hans-candidate.ips`（363,236 字节），应用于干净 AOCJ 日版。两次构建逐字节一致，IPS 应用后的 ROM 与构建结果逐字节一致。候选版与 v0.9.3 的差异仅位于图块与文字槽。
+
+成品 ROM SHA-256 为 `fd7ad1d6c4c139ff3a49f67169b74c6c143042b5828688295b5f88485c1890e9`。
+
+## 33. 攻略路线和界面验收
+
+BizHawk 使用 mGBA 核心，通过游戏按键从新游戏推进到第 14 天结局。第 1 天公寓教学出现「请按下 R 键」后，按 R 打开对话并继续。每日到达地图时按攻略选择开放地点，夜间通过游戏内 FILE 1 保存。测试以即时存档分段续跑，途中使用同一源码的逐步构建。最后用发布构建复测存读档、通关菜单和尾声列表。路线参考[中文资料集](https://bbs.newwise.com/thread-178-1-1.html)与[GameFAQs 流程攻略](https://gamefaqs.gamespot.com/gba/563129-chobits-for-gameboy-advance-atashi-dake-no-hito/faqs/19750)。
+
+| 项目 | 本地证据（`local/full-qa/`） |
+|---|---|
+| 从新游戏起步 | `cold-day1-name.png`、`d01-name-submitted.png`、`fresh-d01-conversation-r.png`，以及第 1 天写档后进入第 2 天的 `fresh-file-key1.png`。 |
+| 第 2 至 14 天 | `complete-route-started.log`、`complete-route-continue.log`、`complete-route-middle.log`、`cleanfinish.log`。第 14 天终章后返回标题，见 `cleanfinish-d14-33-limit.png`。 |
+| 站前最终选择 | 两个选项各走一遍。分别正常解锁尾声 9、尾声 8，见 `real-ending-choice.png`、`second-route-choice.png`、`final-primary-episode9.png`、`final-alternate-episode8.png`。 |
+| 早操 | 选择起床体操、完成 Lv 1 两段操作并出现结果，见 `aerobic-progress.png`、`mini-result-14.png`。 |
+| 日期和过场 | `release-d07-saturday.png`、`release-d08-sunday.png`、`day3-card-zh.png`、`current-work-sign.png`、`current-study-sign.png`、`release-pub-entered-pub.png`。 |
+| 留言履历 | `history-release.png` 上下标题可读。重绘图集存于原址 `0x17E6A0`。 |
+| 标题画面 | 发布构建采用日版原始标志、版权行和入口按钮。三个压缩块原始字节和指针已比对，标题启动画面、`Game Start` 和 `Data Load` 也已逐像素对照。见 `original-title-a-intro.png`、`original-title-a-start.png` 和 `original-title-a-load.png`。 |
+| 通关后附加内容 | 发布构建从原标题的 `Option` 进入中文附加菜单，见 `original-title-a-extra.png`、`original-title-a-opened.png`。功能实帧还有 `final-extra-wardrobe.png`、`final-extra-sound.png`、`final-extra-episode-9.png` 和 `final-extra-link.png`。 |
+| CG 鉴赏 | 从通关后的附加菜单进入，在原版入口按 Select、方向键、B。见 `final-extra-gallery.png`、`final-extra-gallery-detail.png`、`final-extra-gallery-2.png`、`final-extra-gallery-return.png`。 |
+
+其他八个尾声的译文已纳入构建核验，自然解锁路线待实测。通信页的菜单已核对，双机通信传输待实测。换装提示的诊断取证方法见 §32。
+
+7,037 个剧本条目全部核对，其中一个原版空槽保留为空。298 项附加文本已校验。补回了 172 条漏掉的姓名与其他原版控制符，共核对 1,835 个字模及 855 条搬迁后的指针记录，文本宽度检查为零溢出。两次发布构建及构建报告一致。补丁应用于干净 AOCJ 后与成品逐字节一致，三个 SHA-256 见 `dist/SHA256SUMS`。
+
+## 34. 存档提示和持有金回归
+
+### 存档提示叠字
+
+原先空白的 `0x4EED0` 被填成「嗯？」，覆盖在 `0x4F000` 的「唧，记住了。」上。恢复空槽，验证构建会拒绝往该槽新增文字。存档、覆盖和确认均已复测，证据为 `retail-title-save-zero.png`、`retail-title-save-6000.png`。
+
+### 持有金和金额
+
+存档列表的三位补零原先使用半角数字，字顶高于首位。恢复全角补零，使 `6000` 的四位数字使用同一套字形。存档界面的六个脚本坐标和冷启动读档的八个绘制坐标从 `0x3C` 改到 `0x40`，整行金额下移 4 px。读档列表也使用「持有金」。
+
+存档时已复测 `0 元` 和 `6000 元`，冷启动后再次核对两个金额并读回第 2 天和第 8 天。空槽显示「无记录」。冷启动实帧见 `retail-load-zero-slot.png`、`retail-load-6000-slot.png`、`retail-load-zero-empty.png` 和两个 `-resumed.png`。

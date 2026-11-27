@@ -14,7 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from tools import font
+from tools import font, rom as baseline
 
 ROOT = Path(__file__).resolve().parent.parent
 ROM_IN = ROOT / "0623_-_Chobits_-_Atashi_Dake_no_Hito_JP__64Mb.gba"
@@ -74,7 +74,7 @@ def protected_records(rom: bytes) -> set[int]:
     def off_of(code: int) -> int:
         return struct.unpack_from("<H", rom, font.TABLE + font.code_index(code) * 2)[0]
 
-    out = set()
+    out = {off_of(code) for code in NAME_CODES.values()}
     for start, end in PROTECTED_RANGES:
         for i in range(start, end - 1):
             if not (0x88 <= rom[i] <= 0x9F):
@@ -109,7 +109,7 @@ def assign_codes(rom: bytes, chars: set[str]) -> dict[str, int]:
 RESERVED = {"＄": b"\x81\x90", "＃": b"\x81\x94"}
 
 
-def encode(text: str, cmap: dict[str, int]) -> bytes:
+def encode(text: str, cmap: dict[str, int], *, fullwidth_ascii: bool = False) -> bytes:
     out = bytearray()
     for ch in text:
         o = ord(ch)
@@ -119,6 +119,10 @@ def encode(text: str, cmap: dict[str, int]) -> bytes:
             out.append(0x0A)
         elif ch in RESERVED:
             out += RESERVED[ch]
+        elif fullwidth_ascii and 0x20 <= o < 0x7F:
+            # Some UI renderers advance two bytes per glyph, including digits.
+            wide = "\u3000" if ch == " " else chr(o + 0xFEE0)
+            out += wide.encode("cp932")
         elif o < 0x80:
             out.append(o)
         else:
@@ -144,9 +148,13 @@ def main() -> None:
     ap.add_argument("--extra", default="data/translation-extra.jsonl")
     ap.add_argument("--out", default="local/build/chobits_zh.gba")
     ap.add_argument("--report", default="local/build/report.json")
+    ap.add_argument("--verify-complete", action="store_true",
+                    help="verify the clean ROM, script coverage, controls and text slot bounds")
     args = ap.parse_args()
 
     rom = bytearray(ROM_IN.read_bytes())
+    if args.verify_complete and (problems := baseline.verify(rom)):
+        raise SystemExit("\n".join(problems))
     index = {row["id"]: row for row in load_index()}
 
     translations: dict[str, str] = {}
@@ -154,12 +162,27 @@ def main() -> None:
         if not line.strip():
             continue
         row = json.loads(line)
-        if row.get("zh"):
-            translations[row["id"]] = row["zh"]
+        source = index.get(row["id"])
+        if "zh" not in row or (not row["zh"] and (source is None or source["byte_len"] != 0)):
+            continue
+        if args.verify_complete and row["id"] in translations:
+            raise SystemExit(f"duplicate translation: {row['id']}")
+        translations[row["id"]] = row["zh"]
 
     unknown = [i for i in translations if i not in index]
     if unknown:
         raise SystemExit(f"unknown ids: {unknown[:5]}")
+    if args.verify_complete and (missing := sorted(index.keys() - translations.keys())):
+        raise SystemExit(f"{len(missing)} missing translations: {missing[:5]}")
+    if args.verify_complete:
+        for sid, zh in translations.items():
+            row = index[sid]
+            source = row["source_ja"]
+            if row["byte_len"] == 0 and zh:
+                raise SystemExit(f"originally blank script slot contains text: {sid}")
+            source_controls = [ord(ch) for ch in source if ord(ch) in CONTROL]
+            if [ord(ch) for ch in zh if ord(ch) in CONTROL] != source_controls:
+                raise SystemExit(f"script controls differ from the original: {sid}")
 
     extra_path = ROOT / args.extra
     extras = []
@@ -169,6 +192,21 @@ def main() -> None:
                 row = json.loads(line)
                 if row.get("zh"):
                     extras.append(row)
+    if args.verify_complete:
+        slots = {row["offset"]: (row["byte_len"], translations[sid]) for sid, row in index.items()}
+        for row in extras:
+            off, span, zh = row["offset"], row["byte_len"], row["zh"]
+            if off in slots:
+                index_span, index_text = slots[off]
+                if zh != index_text or any(rom[off + index_span:off + span]):
+                    raise SystemExit(f"inconsistent shared text slot: {off:#x}")
+                span = max(span, index_span)
+            slots[off] = span, zh
+        end = 0
+        for off, (span, _) in sorted(slots.items()):
+            if off < end or span < 0 or off + span > len(rom):
+                raise SystemExit(f"overlapping or out-of-bounds text slot: {off:#x}")
+            end = off + span
 
     chars = {ch for zh in list(translations.values()) + [r["zh"] for r in extras]
              for ch in zh if ord(ch) >= 0x80 and ord(ch) not in CONTROL}
@@ -185,6 +223,9 @@ def main() -> None:
 
     for sid, zh in translations.items():
         row = index[sid]
+        if row["byte_len"] == 0 and not zh:
+            kept += 1
+            continue
         data = encode(zh, cmap) + b"\x00"
         if len(data) <= row["byte_len"]:
             off = row["offset"]
@@ -213,31 +254,35 @@ def main() -> None:
 
     # 3. loose strings addressed by absolute offset (name entry screen etc.)
     extra_count = 0
-    if True:
-        for row in extras:
-            data = encode(row["zh"], cmap) + b"\x00"
-            if len(data) > row["byte_len"]:
-                raise SystemExit(f"extra string too long at {row['offset']:#x}: {len(data)} > {row['byte_len']}")
-            rom[row["offset"]:row["offset"] + len(data)] = data
-            rom[row["offset"] + len(data):row["offset"] + row["byte_len"]] = b"\x00" * (row["byte_len"] - len(data))
-            extra_count += 1
+    for row in extras:
+        data = encode(row["zh"], cmap, fullwidth_ascii=row.get("fullwidth_ascii", False)) + b"\x00"
+        if len(data) > row["byte_len"]:
+            raise SystemExit(f"extra string too long at {row['offset']:#x}: {len(data)} > {row['byte_len']}")
+        rom[row["offset"]:row["offset"] + row["byte_len"]] = data.ljust(row["byte_len"], b"\x00")
+        extra_count += 1
     report["extra"] = extra_count
 
     report["relocated"] = relocated
     report["kept"] = kept
 
-    # 4. name-entry UI label sprites (tabs) and the title screen artwork live in
-    #    compressed graphic blocks too
-    from tools import hud_art, map_art, pill_art, title_art, ui_tiles
+    # 4. Localized UI and scene art. The title screen uses the retail assets.
+    from tools import activity_art, extra_art, gallery_art, history_art, hud_art
+    from tools import map_art, pill_art, ui_tiles, wardrobe_art
     report.update(ui_tiles.apply(rom, CN_FONT))
-    report.update(title_art.apply(rom, CN_FONT))
     report.update(hud_art.apply(rom, CN_FONT))
     report.update(map_art.apply(rom))
     report.update(pill_art.apply(rom, CN_FONT))
+    report.update(wardrobe_art.apply(rom, CN_FONT))
+    report.update(gallery_art.apply(rom, CN_FONT))
+    report.update(history_art.apply(rom, CN_FONT))
+    report.update(activity_art.apply(rom, CN_FONT))
+    report.update(extra_art.apply(rom, CN_FONT))
     for sid, zh in translations.items():
         bad = check_lines(zh)
         if bad:
             report["overflow_lines"].append({"id": sid, "lines": bad})
+    if args.verify_complete and report["overflow_lines"]:
+        raise SystemExit(f"{len(report['overflow_lines'])} script entries exceed the line width")
 
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)

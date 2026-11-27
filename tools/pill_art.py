@@ -1,4 +1,4 @@
-"""Redraw the save/load confirm capsule words.
+"""Redraw the save/load confirm capsules and space the file details.
 
 The confirm dialog (「要保存吗？」/「要读取吗？」) draws two 32x16 OBJ word
 sprites into the red capsule: はい on the left and いいえ on the right, plus a
@@ -37,6 +37,17 @@ OVERLAYS = [(0x42886C, [0, 1, 4, 2, 3, 5], 3, "是"),
 BLOCK = 0x6E4E40
 BLOCK_POINTER = 0x38774     # 0x08 pointer that loads the overlay block
 FREE = 0x760000             # untouched 0xFF tail
+
+# Push-immediate operands in the FILE screen's layout script. The first
+# three draw the leading digits, the next two draw the zero/filler groups,
+# and the last draws the currency unit. The label stays at y=0x30.
+AMOUNT_Y_OPERANDS = (0x705717, 0x70573D, 0x705774, 0x7057AD, 0x7057D3, 0x7057F5)
+# Cold boot's load menu draws the same information with a separate Thumb
+# routine. These are the MOVS immediate operands for each amount format.
+LOAD_AMOUNT_Y = (
+    (0x3A132, 0x21), (0x3A14C, 0x20), (0x3A216, 0x26), (0x3A25C, 0x22),
+    (0x3A2F0, 0x20), (0x3A398, 0x21), (0x3A3B4, 0x20), (0x3A448, 0x23),
+)
 
 PLATE = 15
 INK = 13
@@ -230,4 +241,13 @@ def apply(rom: bytearray, font_path: str) -> dict:
     stats["pill_block"] = {"addr": hex(BLOCK), "size": packed,
                            "budget": dec[1] - BLOCK, "in_place": in_place,
                            "offset": hex(off)}
+    for addr in AMOUNT_Y_OPERANDS:
+        if rom[addr:addr + 3] != b"\x06\x3c\x00":
+            raise ValueError(f"unexpected file amount position at {addr:#x}")
+        rom[addr + 1] = 0x40
+    for addr, opcode in LOAD_AMOUNT_Y:
+        if rom[addr:addr + 2] != bytes((0x3C, opcode)):
+            raise ValueError(f"unexpected load amount position at {addr:#x}")
+        rom[addr] = 0x40
+    stats["file_amount_baseline_shift"] = 4
     return stats

@@ -1,4 +1,4 @@
-# 人形电脑天使心（GBA）简体中文补丁 v0.9.3
+# 人形电脑天使心（GBA）简体中文补丁 v0.9.4
 
 《ちょびっツ ～アタシだけのヒト～》（AOCJ / CHOBITS-MMV1）的简体中文 IPS 补丁。
 
@@ -6,10 +6,10 @@
 
 | 文件 | 说明 |
 |---|---|
-| `chobits-gba-zh-hans.ips` | 日版 → 简中的 IPS 补丁（352,018 字节） |
+| `chobits-gba-zh-hans.ips` | 日版 → 简中的 IPS 补丁（380,312 字节） |
 | `SHA256SUMS` | 干净日版、成品 ROM、补丁本身的 SHA-256 |
 
-补丁只改数据区：文本槽位、字模、压缩图形块（标题 logo/版权行、HUD 日/时段牌、地图店招、名字输入 UI、确认按钮、存/读档气泡）、三处新增 UI 文本。不改代码、不加调试入口，文件大小保持 8,388,608 字节。
+补丁覆盖剧本文本、字模、界面图块和存读档金额行的布局坐标。标题画面沿用日版原始素材。ROM 大小为 8,388,608 字节。
 
 ## 安装
 
@@ -20,8 +20,8 @@
    - Lunar IPS / Floating IPS（Flips）等常见 IPS 工具；
    - 本仓库自带：`python -B tools/ips.py apply <日版ROM> dist/chobits-gba-zh-hans.ips <输出.gba>`
 3. 校验成品：
-   SHA-256 应为 `1a1beb39ffde24dcf8186dcf92b167136e10874d05e09f18696aaa533dd001d7`
-   （SHA-1 `4e26afd7416e8d24bc7cba4bbc3cc9c93db13bec`）。
+   SHA-256 应为 `9d1e89b5a2e035d3ed294d2a63822405d61822de029c182b5f8da2ede9960667`
+   （SHA-1 `ace0f36f3d4c57c1b9071ce42b10c47f68a01c9c`）。
 
 ## 字体与授权
 
@@ -32,18 +32,18 @@
 ## 从源码重建
 
 ```bash
-PYTHONPATH=. python -B tools/build.py --out local/build/chobits_zh.gba --report local/build/report.json
+python -B -m tools.build --verify-complete --out local/build/chobits_zh.gba --report local/build/report.json
 ```
 
-同输入重复构建逐字节一致（本版已验证两次构建 SHA-1 相同）。
+相同输入的两次构建逐字节一致。IPS 应用到干净 AOCJ 日版后，得到相同的成品。
 
-## 已知问题（v0.9.0）
+## 验收范围
 
-- 存/读档确认气泡已改为「是／否」；按下态为深棕字叠在红色胶囊上，与原作一样下探到胶囊下缘，笔画略细，属观感项。
-- 第 2 天午后「行动地图」在本轮验收中无法用任何按键确认（不影响汉化数据，见报告 §6.2）。
-- 存档槽里的名字末尾会多出一个 `A` 字形（原因未定位）。
-- 存档在本模拟器里「存了能读回」，但冷启动后读档列表显示「无记录」，落盘时机未查明（可能是模拟器回写时机，也可能是剧情节点才落盘），正式游玩前请先在真机/其他模拟器确认存档。
-- 提示屏（含「没有提示信息」态）、换装菜单、跳舞小游戏、CG 鉴赏列表：文本已完备（含第 6/7/8 天提示），但本版**没有实机截图证据**，见 `docs/analysis/acceptance-report.md` §7。
+- BizHawk 实测从新游戏推进至第 14 天结局。尾声 8、9、存档后冷启动读回、附加内容、CG 鉴赏和早操小游戏均有游戏实帧。
+- 换装四页、16 件衣服名称及提示两态已核对。真机联机传输和其余结局的自然解锁路线待实测。
+- 存档提示恢复为「唧，记住了。」。`0 元` 和 `6000 元` 已在存档与冷启动读档界面分别核对。
+
+详细记录见[验收报告](../docs/analysis/acceptance-report.md#33-攻略路线和界面验收)。
 
 ## 版权
 
