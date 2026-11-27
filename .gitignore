@@ -6,6 +6,9 @@
 /local/
 /.tmp/
 
+# 模拟器（随项目目录提供，体积大不入库）
+/emulator/
+
 # Python
 __pycache__/
 *.pyc
