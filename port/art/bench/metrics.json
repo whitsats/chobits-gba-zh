@@ -1,0 +1,62 @@
+{
+  "nearest": {
+    "label": "最近邻 4×（重采样降级对照）",
+    "real": false,
+    "seconds": 0.0,
+    "lap_var": 319.9,
+    "hf_ratio": 0.5458,
+    "grad_p99": 299.7,
+    "flat_frac": 0.607,
+    "ringing": 0.004
+  },
+  "lanczos": {
+    "label": "Lanczos4 4×（重采样降级对照）",
+    "real": false,
+    "seconds": 0.0,
+    "lap_var": 14.4,
+    "hf_ratio": 0.2969,
+    "grad_p99": 176.0,
+    "flat_frac": 0.246,
+    "ringing": 0.028
+  },
+  "edsr": {
+    "label": "EDSR_x4（AI·照片向, cv2.dnn_superres）",
+    "real": true,
+    "seconds": 2.44,
+    "lap_var": 69.5,
+    "hf_ratio": 0.4229,
+    "grad_p99": 243.1,
+    "flat_frac": 0.44,
+    "ringing": 0.015
+  },
+  "waifu2x": {
+    "label": "waifu2x cunet -n0（AI·anime 向, ncnn-vulkan）",
+    "real": true,
+    "seconds": 0.93,
+    "lap_var": 159.4,
+    "hf_ratio": 0.5276,
+    "grad_p99": 331.0,
+    "flat_frac": 0.423,
+    "ringing": 0.009
+  },
+  "waifu2x_anime": {
+    "label": "waifu2x upconv_7_anime -n0（AI·anime 专用模型）",
+    "real": true,
+    "seconds": 0.68,
+    "lap_var": 191.3,
+    "hf_ratio": 0.5364,
+    "grad_p99": 356.7,
+    "flat_frac": 0.529,
+    "ringing": 0.01
+  },
+  "realcugan": {
+    "label": "Real-CUGAN se 4× -n -1（AI·anime 向）",
+    "real": true,
+    "seconds": 0.78,
+    "lap_var": 99.0,
+    "hf_ratio": 0.4665,
+    "grad_p99": 331.1,
+    "flat_frac": 0.488,
+    "ringing": 0.013
+  }
+}

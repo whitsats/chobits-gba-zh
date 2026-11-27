@@ -86,3 +86,42 @@ python tools/port/upscale.py --in port/art/bg_classroom_1x.png \
    证据 `art/compare_bg_classroom.png`（左=最近邻 baseline，右=EDSR）。
 4. **场景可见区实测是 160×120，不是 240×160**：BG0 只绘制画面中间一块，其余索引为 0（透明）。
    1080p 满高需要 1440×1080 → 相当于 9× 于原始素材，单张要 16× 推理再降采样。
+
+## 多算法对比（本轮新增）
+
+⚠️ EDSR 那条线已被取代：它对像素画的硬边会"水彩化"。现在按同一素材、同一判据跑多个候选：
+
+```bash
+python tools/port/upscale_bench.py --in port/art/bg_classroom_1x.png --out-dir port/art/bench   --edl local/dl/EDSR_x4.pb   --waifu2x "<dir>/waifu2x-ncnn-vulkan.exe"   --realcugan "<dir>/realcugan-ncnn-vulkan.exe"   --dialog-crop 30,76,100,34 --detail-crop 52,10,46,26
+```
+
+外部依赖（二者都是免安装 zip，解压即用，需要 Vulkan 设备）：
+
+- waifu2x-ncnn-vulkan 20220728：`https://github.com/nihui/waifu2x-ncnn-vulkan/releases/download/20220728/waifu2x-ncnn-vulkan-20220728-windows.zip`
+- realcugan-ncnn-vulkan 20220728：`https://github.com/nihui/realcugan-ncnn-vulkan/releases/download/20220728/realcugan-ncnn-vulkan-20220728-windows.zip`
+
+产物：
+
+| 文件 | 内容 |
+| --- | --- |
+| `art/bench/compare_main.png` | 6 格总览（最近邻/Lanczos/EDSR/waifu2x×2/Real-CUGAN），每格标素材·倍数·算法·耗时·真跑/降级 |
+| `art/bench/crop_detail.png` | 天花板与窗框高频区，4× 后再放大 3× 看像素台阶 |
+| `art/bench/crop_dialog.png` | 对话框覆盖区（1× 坐标 x30 y76 100×34） |
+| `art/bench/compare_1080p*.png` | EDSR 链 vs waifu2x 链的 1:1 成品裁切 |
+| `art/bench/metrics.json` | lap_var / grad_p99 / flat_frac / ringing / 耗时 |
+
+实测（GPU，单张 160×120）：
+
+| 候选 | 耗时 | grad_p99 | ringing |
+| --- | --- | --- | --- |
+| nearest（降级） | 0.00 s | 299.7 | 0.004（锐度来自方块） |
+| lanczos（降级） | 0.00 s | 176.0 | 0.028 |
+| EDSR_x4 | 2.44 s | 243.1 | 0.015 |
+| waifu2x cunet -n0 | 0.93 s | 331.0 | 0.009 |
+| **waifu2x upconv_7 anime -n0** | **0.68 s** | **356.7** | 0.010 |
+| Real-CUGAN se -n-1 | 0.78 s | 331.1 | 0.013 |
+
+1080p 全链（4× → 4× → 面积降采样到 1440×1080）：EDSR 58 s/张 vs **waifu2x anime 2.7 s/张**，
+对话框区 grad_p99 160.0 → **312.0**。`art/bg_classroom_hd.png` 与 `screenshots/frame_2400x1080.png` 已换成新链产物。
+
+判据与结论见 `docs/plans/2026-11-28-port-v2.md` §10.7：硬边保留 ✅、无塑料感/光晕 ✅、细节密度实质增加 ❌（超分无法创造信息）。
