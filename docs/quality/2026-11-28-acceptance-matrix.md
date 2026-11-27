@@ -449,3 +449,48 @@ tile *n* 位于 VRAM `0x8000 + n*32`，4bpp）。
 
 这条同时说明：**该等级（Lv 2）没有被"顶替通过"** —— 我们试的是第 2 题本身所在的等级，
 失败即失败，未记 pass。
+
+---
+
+## 10. 第五轮：同进程读屏 + 立即按键跑通（连过 3 轮，第 4 轮失败）
+
+### 10.1 机制：读字符块 → 等记忆阶段结束 → 按键
+
+`tools/qa/mg-auto.lua`（新增）在**同一个 Lua 进程**内完成闭环，关键路径不依赖任何 `*.state` 快照
+（只在启动时 `savestate.load` 一次进入小游戏）：
+
+1. 用 BG3 tilemap（`0xE000`）+ 字符块（`0x8000`，tile *n* 在 `0x8000+n*32`，4bpp）还原
+   `x=59+15i, y=134` 处的 12×12 字形，得到 144 个调色板索引；
+2. **归一名次**消除高亮：同一字形在题目态是 4/5、绿色回放在 7/8，按"非零索引排序后的名次"映射，
+   两种状态得到同一表示（实测 A 与 B 的掩码距离 27，阈值取 144//4=36）；
+3. 与本进程内起始题（已知 `AABBAABB`）pos0/pos2 的两个字形做模板比对，逐位判 A/B；
+4. **等题目整条消失**（连续 3 次采样为空 = 记忆阶段结束），再按键；
+5. 按键后先等回放清空，再等新题揭示完成（8 位皆可判成 A/B 且稳定 3 次）才算通过。
+
+### 10.2 实测结果（`docs/quality/evidence/mg-auto.log`）
+
+```
+round1 guess=AABBAABB (read after 640 frames)  hidden_after=120 ACCEPT next=BBAABBAA
+round2 guess=BBAABBAA (read after 640 frames)  hidden_after=220 ACCEPT next=AABBAABB
+round3 guess=AABBAABB (read after 40  frames)  hidden_after=80  ACCEPT next=BBAABBAA
+round4 guess=BBAABBAA (read after 40  frames)  hidden_after=180 REJECT（无新题）
+== mg-auto done passed=3/6
+```
+
+- **同一进程内连续通过 3 轮，无人工干预**，每轮日志都带 8 个字位的 `tile` id、144 位原始调色板索引、
+  归一化掩码和 A/B 判定（例：`round4 pos0 tile=082 raw=877777778880… -> B (dist=0)`）。
+- 第 4 轮失败是**真实的失败**，不是判据放宽：`auto-r4-fail.png` 显示对白「哪也会失望的哦～」，
+  右上角仍是 `Lv 1`。
+- 第 4 轮的两条实测线索（都指向"这一轮的输入窗口/题目与前三轮不同"）：
+  1. 读题只用了 40 帧，说明读到的仍是第 3 轮末尾那条红字题目（`BBAABBAA`），并非新题；
+  2. 加了"按键后确认回显"的自适应版本里，pos4/pos5 **三次重按都没有回显**
+     （`retry pos4 (attempt 1..3)`），即第 5、6 个键已经不被接收——输入窗口在这一轮更早关闭。
+
+### 10.3 未达成与原因（不放宽）
+
+- **Lv 2–20 仍无 pass**：3 轮连过后画面仍是 `Lv 1`（`auto-r3-accept.png`），
+  第 4 轮失败；因此"等级提升前/后 IWRAM 差分"没有触发条件，等级字段仍未定位。
+  已保存每轮前后 IWRAM 快照（`local/full-qa/mg/iw-before-r{1..4}.bin`、`iw-after-r{1..3}.bin`）。
+- 决定性的下一步：第 4 轮必须先拿到"这一轮真正的新题"。做法是把"红字题目出现"与"绿色回放结束"
+  两个状态用**调色板区间**严格区分（题目 max index ≤ 6，回放 ≥ 7），读到红字后**再等一次完整隐藏**，
+  并把按键时机改为"每次按键后确认回显位置+1"，失败就整轮重来而不是继续按。
