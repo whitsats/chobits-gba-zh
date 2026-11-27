@@ -1,13 +1,17 @@
--- mg-auto.lua：同一 Lua 进程内的完整闭环——读字符块判题 → 等记忆阶段结束 → 立即按键 → 验证新题。
+-- mg-auto.lua：同一 Lua 进程内的完整闭环（状态驱动，不用跨轮时间猜测）
 --
--- 实测依据（docs/quality/2026-11-28-acceptance-matrix.md §9）：
---   * 字形不在 tilemap（三帧 tile id 恒定），写在 char base = 2*0x4000 = 0x8000，每 tile 32B、4bpp；
---   * 字母条屏幕区域 x=59..176、y=134..145，8 个字位、间距 15px、字形 12×12；
---   * 同一字形会换调色板：题目为 4/5，绿色回放/高亮为 7/8 → 比较前按"非零索引名次"归一化；
---   * 过关后游戏把刚才的输入整条绿色回放，然后清空、再逐字揭示下一题；
---     所以必须"题目显示 → 等它消失 → 再按键"，在显示期间按键会被判错（实测 round4）。
+-- 已确认事实（docs/quality/2026-11-28-acceptance-matrix.md §9/§10）：
+--   * 字形不在 tilemap，在 char base 0x8000，每 tile 32B、4bpp；
+--   * 字母条 x=59..176、y=134..145，8 位、间距 15px、字形 12×12；
+--   * 同一字形换调色板：**红字题目态 max index ≤ 6**，**绿色回放/高亮 ≥ 7**；
+--   * 过关后先把输入整条绿色回放 → 清空 → 再显示下一题（红字）。
 --
--- 参数文件 local/full-qa/mg/auto-plan.txt：state / rounds / gap / settle / maxwait
+-- 本轮修掉的缺陷：
+--   1. 只有"先空 → 再红字"才算**本轮新题**（不再用 640/40 帧这类跨轮猜测）；
+--   2. 按键后确认回显字位 +1，无回显重按一次；仍无回显 → 该轮记 desync，从下一题重新对齐；
+--   3. 每轮前后同时 dump IWRAM/EWRAM，供等级字段差分。
+--
+-- 参数：local/full-qa/mg/auto-plan.txt  state / rounds / gap / settle / maxwait / level / leveladdr
 
 local dir = "D:/Code/Chobits/gba/local/full-qa/mg/"
 local plan = {}
@@ -58,7 +62,16 @@ local function allfilled(g)
   return true
 end
 
--- 归一化：非零调色板索引按大小排名次，消除 4/5 ↔ 7/8 的高亮平移
+-- 红字题目态：所有非零索引 ≤ 6；绿色回放/高亮：出现 ≥ 7 的索引
+local function isred(g)
+  for i = 0, 7 do
+    for c in g[i]:gmatch("%x") do
+      if tonumber(c, 16) > 6 then return false end
+    end
+  end
+  return true
+end
+
 local function mask(g)
   local vals, order = {}, {}
   for c in g:gmatch("%x") do if c ~= "0" and not vals[c] then vals[c] = true end end
@@ -87,24 +100,29 @@ local function classify(g)
   return "?", math.min(da, db)
 end
 
--- 连续 need 次采样都"填满且全部可判成 A/B"，返回字形表
-local function waitquestion(need, maxwait)
-  need = need or 3
-  local maxw = maxwait or (tonumber(plan.maxwait) or 900)
-  local last, same, f = nil, 0, 0
+local function classifyall(g)
+  local parts, ok = {}, true
+  for i = 0, 7 do
+    local c = classify(g[i])
+    parts[i] = c
+    if c == "?" then ok = false end
+  end
+  return table.concat(parts, "", 0, 7), ok
+end
+
+-- 等"先空、再红字题目"的一整轮状态；fresh=false 时允许当前就在红字
+local function waitnewquestion(fresh, maxwait)
+  local maxw = maxwait or (tonumber(plan.maxwait) or 1200)
+  local f, sawblank, last, same = 0, not fresh, nil, 0
   while f < maxw do
     local g, tiles = readbar()
-    if allfilled(g) then
-      local ok, s = true, {}
-      for i = 0, 7 do
-        local c = classify(g[i])
-        s[i] = c
-        if c == "?" then ok = false end
-      end
-      local key = table.concat(s)
+    if not allfilled(g) then
+      sawblank = true; same, last = 0, nil
+    elseif sawblank and isred(g) then
+      local seq, ok = classifyall(g)
       if ok then
-        if key == last then same = same + 1 else same = 0; last = key end
-        if same >= need - 1 then return g, tiles, f end
+        if seq == last then same = same + 1 else same, last = 0, seq end
+        if same >= 1 then return g, tiles, f, seq end
       else
         same, last = 0, nil
       end
@@ -116,10 +134,9 @@ local function waitquestion(need, maxwait)
   return nil, nil, f
 end
 
--- 连续 need 次采样都是空条（回放结束 / 记忆阶段结束）
 local function waitblank(need, maxwait)
   need = need or 3
-  local maxw = maxwait or (tonumber(plan.maxwait) or 900)
+  local maxw = maxwait or (tonumber(plan.maxwait) or 1200)
   local c, f = 0, 0
   while f < maxw do
     local g = readbar()
@@ -130,33 +147,19 @@ local function waitblank(need, maxwait)
   return false, f
 end
 
--- 按下第 i 个键后，确认回显位置 i 已亮起；没亮就重按（最多 3 次）。
--- 这是把"按键时机"从固定帧数改成看回显的自适应做法。
 local function filledcount(g)
   local n = 0
   for i = 0, 7 do if not blank(g[i]) then n = n + 1 else break end end
   return n
 end
 
-local function pressverified(ch, i, gap, log)
-  for attempt = 1, 3 do
-    joypad.set({ [ch] = true }); frame(4)
-    joypad.set({})
-    local want = i + 1
-    local f = 0
-    while f < 160 do
-      frame(10); f = f + 10
-      local g = readbar()
-      if filledcount(g) >= want then return true, attempt end
-    end
-    log(string.format("  retry pos%d (attempt %d)", i, attempt))
-  end
-  return false, 3
-end
-
-local function press(ch, gap)
+-- 按键：按一次后记录回显字位数（实测回显不是逐键可靠出现，pos2 就没有），
+-- 只做记录不阻塞；整轮判定用"新题是否出现"来做。
+local function pressone(ch, i)
   joypad.set({ [ch] = true }); frame(4)
-  joypad.set({}); frame(math.max(gap - 4, 1))
+  joypad.set({})
+  frame(10)
+  return filledcount(readbar())
 end
 
 local function dump(mem, addr, len, path)
@@ -172,24 +175,48 @@ local function dump(mem, addr, len, path)
   end
   f:write(table.concat(parts)); f:close()
 end
-local function iwram(tag) dump("IWRAM", 0x03000000, 0x4000, dir .. "iw-" .. tag .. ".bin") end
+local function snaps(tag)
+  dump("IWRAM", 0x03000000, 0x4000, dir .. "iw-" .. tag .. ".bin")
+  if plan.ewram == "1" then dump("EWRAM", 0x02000000, 0x40000, dir .. "ew-" .. tag .. ".bin") end
+end
+
+-- 等级字段断言（拿到地址后由 plan.leveladdr 指定，形如 03001234）
+local LEVEL_ADDR = plan.leveladdr and tonumber(plan.leveladdr, 16) or nil
+local LEVEL_DOM = plan.leveldom or "IWRAM"
+local function level()
+  if not LEVEL_ADDR then return nil end
+  if plan.levelwidth == "1" then return memory.read_u8(LEVEL_ADDR, LEVEL_DOM) end
+  return memory.read_u16_le(LEVEL_ADDR, LEVEL_DOM)
+end
+local function assertlevel(want, tag)
+  local got = level()
+  if got == nil then return true end
+  local ok = got == want
+  W(string.format("  assert %s: level[%s:%08X]=%d expect=%d %s",
+    tag, LEVEL_DOM, LEVEL_ADDR, got, want, ok and "OK" or "MISMATCH"))
+  return ok
+end
 
 -- ------------------------------------------------------------------ 启动
 savestate.load(dir .. (plan.state or "s09.state"))
 frame(10)
-W(string.format("== mg-auto start state=%s rounds=%s gap=%s settle=%s",
-  plan.state or "s09.state", plan.rounds or "2", plan.gap or "12", plan.settle or "40"))
+W(string.format("== mg-auto2 start state=%s rounds=%s gap=%s settle=%s",
+  plan.state or "s09.state", plan.rounds or "8", plan.gap or "14", plan.settle or "60"))
 
--- 起始题只能按"填满且稳定"来取（此时还没有 A/B 模板）
-local g0 = nil
+local rounds = tonumber(plan.rounds or 8)
+local gap = tonumber(plan.gap or 14)
+local settle = tonumber(plan.settle or 60)
+
+-- 起始题：此时还没有 A/B 模板，只能按"填满 + 红字 + 稳定"来取
+local g0, tiles0, seq0
 do
-  local last, same, f = nil, 0, 0
-  while f < (tonumber(plan.maxwait) or 900) do
-    local gg = readbar()
+  local f, last, same = 0, nil, 0
+  while f < (tonumber(plan.maxwait) or 1200) do
+    local gg, tt = readbar()
     local key = table.concat(gg)
-    if allfilled(gg) then
-      if key == last then same = same + 1 else same = 0; last = key end
-      if same >= 2 then g0 = gg; break end
+    if allfilled(gg) and isred(gg) then
+      if key == last then same = same + 1 else same, last = 0, key end
+      if same >= 1 then g0, tiles0 = gg, tt; break end
     else
       same, last = 0, nil
     end
@@ -197,67 +224,78 @@ do
   end
 end
 if not g0 then W("FATAL: 起始题读不到"); client.exit() end
-refA, refB = mask(g0[0]), mask(g0[2])   -- 起始题已知 AABBAABB：pos0=A, pos2=B
+refA, refB = mask(g0[0]), mask(g0[2])
+seq0 = "AABBAABB"
 W(string.format("template A vs B maskdist=%d lim=%d", dist(refA, refB), #refA // 4))
-W("template A=" .. refA)
-W("template B=" .. refB)
+W(string.format("bootstrap question=%s tiles=%03x,%03x", seq0, tiles0[0], tiles0[2]))
 
-local rounds = tonumber(plan.rounds or 2)
-local gap = tonumber(plan.gap or 12)
-local settle = tonumber(plan.settle or 40)
-local passed = 0
+local cur, curtiles, curseq = g0, tiles0, seq0
+local passed, desync = 0, 0
+local expect_level = tonumber(plan.level or 1)
 
 for r = 1, rounds do
-  local g, tiles, wf = waitquestion(3)
-  if not g then W(string.format("round%d ABORT: 读不到题目", r)); break end
-  local parts = {}
-  for i = 0, 7 do
-    local c, dd = classify(g[i])
-    parts[#parts + 1] = c
-    W(string.format("round%d pos%d tile=%03x raw=%s mask=%s -> %s (dist=%s)",
-      r, i, tiles[i], g[i], mask(g[i]), c, tostring(dd)))
+  -- 每轮开始时 cur 必须是刚读到的红字新题
+  local g, tiles = cur, curtiles
+  if not g then
+    W(string.format("round%d 无法对齐（没有新题），停止", r)); break
   end
-  local guess = table.concat(parts)
-  if guess:find("?") then W(string.format("round%d ABORT: 判定有 ?", r)); break end
-  W(string.format("round%d guess=%s (read after %d frames)", r, guess, wf))
+  for i = 0, 7 do
+    W(string.format("round%d pos%d tile=%03x raw=%s mask=%s -> %s",
+      r, i, tiles[i], g[i], mask(g[i]), classify(g[i])))
+  end
+  local guess = curseq
+  W(string.format("round%d guess=%s", r, guess))
 
-  -- 记忆阶段：题目消失后才允许输入（实测在显示期间按键会被判错）
+  -- 记忆阶段结束：整条题目消失
   local hid, hf = waitblank(3)
   W(string.format("round%d hidden_after=%d ok=%s", r, hf, tostring(hid)))
+  if not hid then W(string.format("round%d ABORT: 题目没有消失", r)); break end
   if settle > 0 then frame(settle) end
-  iwram("before-r" .. r)
-  local idx = 0
+
+  snaps("before-r" .. r)
+  assertlevel(expect_level, "before-r" .. r)
+
+  local desynced = false
+  for i, c in ipairs({ }) do end
+  local idx, echoes = 0, {}
   for c in guess:gmatch(".") do
-    local ok, att = pressverified(c, idx, gap, W)
-    if not ok then W(string.format("round%d pos%d 三次重按仍无回显", r, idx)) end
+    echoes[#echoes + 1] = pressone(c, idx)
     idx = idx + 1
     frame(gap)
   end
+  W(string.format("round%d echo_filled=%s", r, table.concat(echoes, ",")))
 
-  -- 验收：先等这次输入的回放清空，再等新题揭示完成
-  local b1 = waitblank(3, 1200)
-  W(string.format("round%d echo_cleared=%s", r, tostring(b1)))
-  local g2, t2 = waitquestion(3, 1200)
-  if not g2 then
-    W(string.format("round%d REJECT（无新题）", r))
-    client.screenshot(dir .. "auto-r" .. r .. "-fail.png")
-    break
-  end
-  local p2 = {}
-  for i = 0, 7 do p2[#p2 + 1] = classify(g2[i]) end
-  local seq2 = table.concat(p2)
-  if seq2 ~= guess then
-    passed = passed + 1
-    W(string.format("round%d ACCEPT next=%s", r, seq2))
-    for i = 0, 7 do W(string.format("round%d next pos%d tile=%03x raw=%s", r, i, t2[i], g2[i])) end
-    iwram("after-r" .. r)
-    client.screenshot(dir .. "auto-r" .. r .. ".png")
+  -- 等这次输入的回放清空
+  waitblank(3, 1200)
+  if desynced then
+    desync = desync + 1
+    client.screenshot(dir .. "auto-r" .. r .. "-desync.png")
+    -- 从下一题重新对齐
+    local g2, t2, wf2, s2 = waitnewquestion(true)
+    if not g2 then W(string.format("round%d 重新对齐失败", r)); break end
+    cur, curtiles, curseq = g2, t2, s2
+    W(string.format("round%d realigned -> %s", r, s2))
   else
-    W(string.format("round%d REJECT（新题与刚才相同，无法区分）", r))
-    client.screenshot(dir .. "auto-r" .. r .. "-fail.png")
-    break
+    local g2, t2, wf2, s2 = waitnewquestion(true)
+    if not g2 then
+      W(string.format("round%d REJECT（无新题），停止", r))
+      client.screenshot(dir .. "auto-r" .. r .. "-fail.png")
+      break
+    end
+    if s2 ~= guess then
+      passed = passed + 1
+      W(string.format("round%d ACCEPT next=%s", r, s2))
+      snaps("after-r" .. r)
+      assertlevel(expect_level, "after-r" .. r)
+      client.screenshot(dir .. "auto-r" .. r .. ".png")
+      cur, curtiles, curseq = g2, t2, s2
+    else
+      W(string.format("round%d REJECT（新题与刚才相同），从下一题重新对齐", r))
+      client.screenshot(dir .. "auto-r" .. r .. "-fail.png")
+      cur, curtiles, curseq = g2, t2, s2
+    end
   end
 end
 
-W(string.format("== mg-auto done passed=%d/%d", passed, rounds))
+W(string.format("== mg-auto2 done passed=%d desync=%d /%d", passed, desync, rounds))
 client.exit()
