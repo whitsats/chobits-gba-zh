@@ -20,7 +20,7 @@ DIR = os.path.join(ROOT, "local", "full-qa", "mg")
 EMU = os.path.join(ROOT, "emulator", "bizhawk", "EmuHawk.exe")
 ROM = os.path.join(ROOT, "local", "build", "v094a.gba")
 PANEL = (214, 24, 238, 34)
-TOTAL = 45
+TOTAL = 130      # 采样窗口 130×6 帧 ≈ 780 帧，足够看满 8 个字母
 
 sys.path.insert(0, os.path.join(ROOT, "tools/qa"))
 import importlib.util
@@ -55,13 +55,30 @@ def counts():
         out[i] = (len(r["masks"]), r["seq"]) if r else (0, "")
     return out
 
+def cursor_timeline():
+    """返回 {帧偏移: 光标位置}：绿色高亮左边界 x 59+15i 对应第 i 个字母。"""
+    from PIL import Image as I
+    import glob as G, re as R
+    out = {}
+    for f in G.glob(os.path.join(DIR, "n*.png")):
+        num = int(R.sub(r"\D", "", os.path.basename(f))[:3])
+        px = I.open(f).convert("RGB").load()
+        gx = [x for x in range(54, 186)
+              if any(px[x, y][1] > 120 and px[x, y][1] > px[x, y][0] + 40
+                     and px[x, y][1] > px[x, y][2] + 40 for y in range(132, 148))]
+        if not gx: continue
+        left = min(gx)
+        pos = round((left - 59) / 15)
+        if 0 <= pos <= 7: out[6 * (num - 1)] = pos
+    return out
+
 def stable_index(c):
     if not c: return None
     mx = max(v[0] for v in c.values())
     if mx < 5: return None
     idx = sorted(c)
     for i in idx:
-        if all(c.get(j, (0, ""))[0] == mx for j in (i, i + 1, i + 2)):
+        if all(c.get(j, (0, ""))[0] == mx for j in (i, i + 1, i + 2, i + 3)):
             return i, mx
     return None
 
@@ -81,8 +98,14 @@ def main():
         seq = c[k][1]
         before = h(os.path.join(DIR, f"n{k:02d}.png"))
         passed = False
-        for attempt, kk in enumerate((k, min(k + 1, TOTAL), min(k + 2, TOTAL)), 1):
-            plan(state=f"n{kk:02d}.state", mode="replay", round=rnum, seq=seq, wait=0)
+        tl = cursor_timeline()
+        first = {}
+        for fr in sorted(tl):
+            first.setdefault(tl[fr], fr)
+        offsets = ",".join(f"{first.get(i, 366 + 54 * i)}:{seq[i]}"
+                           for i in range(min(len(seq), 8)))
+        for attempt, kk in enumerate((0,), 1):
+            plan(state="a.state", mode="schedule", round=rnum, offsets=offsets)
             run_lua()
             shot = f"r{rnum}_{attempt}.png"
             os.replace(os.path.join(DIR, "r.png"), os.path.join(DIR, shot))

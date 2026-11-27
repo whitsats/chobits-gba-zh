@@ -29,11 +29,30 @@ elseif mode == "probe" then
   mark("sram0 " .. head())
   -- 每个采样点同时存 PNG 与 savestate：回放时直接从「提示已显示完」的那一帧起步，
   -- 避免跨进程的固定帧等待错位。
-  for i = 1, 45 do
+  for i = 1, 130 do
     client.screenshot(string.format("%sn%02d.png", dir, i))
     savestate.save(string.format("%sn%02d.state", dir, i))
     for f = 1, 6 do emu.frameadvance() end
   end
+elseif mode == "schedule" then
+  -- 按「绿色光标到达第 i 个字母」的绝对帧偏移逐键输入（节奏对齐，非固定间隔）
+  mark("sram_before " .. head())
+  local cur, last = 0, 0
+  for item in tostring(plan.offsets):gmatch("[^,]+") do
+    local off, key = item:match("(%d+):(%a)")
+    off, key = tonumber(off), key
+    if off and key then
+      if off > cur then adv(off - cur); cur = off end
+      joypad.set({[key] = true}); emu.frameadvance(); emu.frameadvance()
+      joypad.set({}); emu.frameadvance(); emu.frameadvance()
+      cur = cur + 4
+      mark(string.format("press %s at frame %d %s", key, off, head()))
+    end
+  end
+  adv(180)
+  client.screenshot(dir .. "r.png")
+  mark("sram_final " .. head() .. " disp=" .. disp())
+  savestate.save(dir .. "r.state")
 else
   local wait = tonumber(plan.wait or "0")
   mark("sram_before " .. head())
