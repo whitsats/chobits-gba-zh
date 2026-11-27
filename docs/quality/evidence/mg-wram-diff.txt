@@ -1,0 +1,8 @@
+== IWRAM base 0x03000000 size 16384
+  width 1: 0 个单调递增字段
+  width 2: 0 个单调递增字段
+  width 4: 0 个单调递增字段
+== EWRAM base 0x02000000 size 262144
+  width 1: 0 个单调递增字段
+  width 2: 0 个单调递增字段
+  width 4: 0 个单调递增字段

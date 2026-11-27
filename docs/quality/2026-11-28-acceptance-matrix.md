@@ -593,3 +593,62 @@ f=1790 phase=B filled=1
 先做一个**相位标定跑**——在 round2 上以 10 帧为步长扫描 N（50 帧窗口内 5 个候选），
 记录每个 N 的 ACCEPT/REJECT，得到"round2 的可接受相位窗口"；再把它用到 round3..N。
 同时每轮 dump EWRAM(0x02000000,256K)+IWRAM，等级一跳即可差分定位字段。
+
+---
+
+## 13. 第八轮：272KB WRAM 全扫——"连过 3 轮"并没有真的过轮
+
+### 13.1 做法
+
+用 §10 那版确实连过 3 轮的驱动（`local/full-qa/mg/mg-auto-v1.lua`，归档自 59fc04f）
+重新跑 6 轮，并在**每轮按键前后**都 dump `IWRAM(0x03000000,16K)` 与 `EWRAM(0x02000000,256K)`：
+
+```
+round1 guess=AABBAABB (read after 640 frames) ACCEPT next=BBAABBAA
+round2 guess=BBAABBAA (read after 40 frames)  ACCEPT next=AABBAABB
+round3 guess=AABBAABB (read after 40 frames)  ACCEPT next=BBAABBAA
+round4 guess=BBAABBAA (read after 40 frames)  REJECT（无新题）
+== mg-auto done passed=3/6
+```
+
+（`evidence/mg-auto-v1.log`，7 个快照：`ew-before-r1..r4`、`ew-after-r1..r3`）
+
+### 13.2 跨轮单调递增扫描：IWRAM 与 EWRAM 都是 0 命中
+
+`tools/qa/mg-diff.py`（新增）对 `after-r1 / after-r2 / after-r3` 三份快照做 1/2/4 字节宽的
+"严格递增且步长 < 8" 扫描，结果（`evidence/mg-wram-diff.txt`）：
+
+```
+== IWRAM base 0x03000000 size 16384
+  width 1: 0 个单调递增字段
+  width 2: 0 个单调递增字段
+  width 4: 0 个单调递增字段
+== EWRAM base 0x02000000 size 262144
+  width 1: 0 个单调递增字段
+  width 2: 0 个单调递增字段
+  width 4: 0 个单调递增字段
+```
+
+272KB 里**没有任何一个计数器随这三轮"通过"递增**。这与画面右上角 `Lv 1 / 00` 三轮不变完全一致，
+但更重要的推论是：**这三轮根本没有被游戏算作通过**——真正的通过必然会在某处留下计数痕迹。
+
+### 13.3 因此当前阻断点（不是"等级没升"，而是"没真的过轮"）
+
+现有 ACCEPT 判据是"按键后出现一条满 8 位、可判 A/B 且序列不同的红字题"。
+实测相位表（§12.1）显示按对之后画面的相位序列是
+`B(460) → G(110) → B(370) → R(50) → B(580) → G(220)`——
+**红字题目在"未过关"时也会再出现一次**，所以"出现新红字题"无法区分"过关"与"同一题重放"。
+这正是 0 命中的原因：判据本身把"题目重播"当成了"过关"。
+
+硬证据链：
+1. 3 次被判定为 ACCEPT 的轮次之后，IWRAM+EWRAM 全量无任何单调计数器（0 命中）；
+2. 画面 `Lv` 与 `00` 计数三轮不变；
+3. 相位表证明红字题会重复出现，因此"新红字题"不是过关信号。
+
+### 13.4 结论（如实）
+
+- **Lv 2 未达成**，矩阵该格不记 pass；没有任何截帧显示 Lv 变化；
+- 等级字段未定位——因为从未发生等级提升，也从未发生真实过关，无法给出"提升前/后取值"；
+- 真正的下一道门是**找到"过关"的可观测信号**（而不是等级字段）：最可能是左侧那条竖直进度条
+  （多段黑块，截图里段数会变）或右上角 `Lv` 旁的两位数字。下一步应先把这两处的字位/段位读数做出来，
+  用它当 ACCEPT 判据，再谈连轮与等级。
