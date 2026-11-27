@@ -64,6 +64,28 @@ if mode == "wait" then
     local fv = assert(io.open(dir .. plan.dump .. ".vram", "wb"))
     fv:write(bar_bytes()); fv:close()
   end
+elseif mode == "burstwait" then
+  -- 回放后直接等到下一题揭示完成再截一帧：一次运行完成「回放 + 验收」
+  adv(tonumber(plan.prewait or 0))
+  local gap = tonumber(plan.gap or 8)
+  for c in tostring(plan.seq):gmatch(".") do
+    joypad.set({[c] = true}); adv(4)
+    joypad.set({}); adv(math.max(gap - 4, 1))
+  end
+  local maxf = tonumber(plan.maxframes or 1100)
+  local need = tonumber(plan.stable or 10)
+  local minf = tonumber(plan.minframes or 760)
+  local last, same, f = nil, 0, 0
+  while f < maxf do
+    local s = bar_sum()
+    if s == last then same = same + 1 else same = 0; last = s end
+    if f >= minf and same >= need then break end
+    adv(6); f = f + 6
+  end
+  adv(2)
+  mark(string.format("burstwait state=%s seq=%s waited=%d disp=%s", plan.state, plan.seq, f, disp()))
+  client.screenshot(dir .. plan.tag .. ".png")
+  savestate.save(dir .. plan.tag .. ".state")
 elseif mode == "burst" then
   local pre = tonumber(plan.prewait or 0)
   adv(pre)

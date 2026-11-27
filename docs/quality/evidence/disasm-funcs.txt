@@ -1,0 +1,99 @@
+# rom=local/build/v094a.gba capstone=5.0.7
+
+== literal @0x08160c18
+   entry @0x0816065c (literal-0x5bc)
+   # 字段偏移命中 0 处
+
+== literal @0x085103f6
+   （向前 0x600 内没找到 push {…,lr}，可能不是函数指针池或入口在更前面）
+
+== literal @0x08511638
+   entry @0x085113ce (literal-0x26a)
+   0x08511422: strb    r3, [r2, #0xb]
+   0x08511438: str     r4, [sp, #0x358]
+   0x0851144e: strb    r3, [r2, #0xb]
+   0x0851166a: str     r5, [sp, #0x74]
+   0x08511680: strb    r0, [r2]
+   0x08511682: ldrh    r4, [r4, #0x1c]
+   0x08511688: strh    r3, [r3, r4]
+   0x0851168a: ldr     r5, [pc, #0x14c]
+   0x08511690: ldr     r5, [pc, #0x108]
+   0x08511692: ldrsb   r4, [r2, r5]
+   0x0851169e: str     r0, [r1, r1]
+   # 字段偏移命中 0 处
+
+== literal @0x0851163e
+   entry @0x085113ce (literal-0x270)
+   0x08511422: strb    r3, [r2, #0xb]
+   0x08511438: str     r4, [sp, #0x358]
+   0x0851144e: strb    r3, [r2, #0xb]
+   0x0851166a: str     r5, [sp, #0x74]
+   0x08511680: strb    r0, [r2]
+   0x08511682: ldrh    r4, [r4, #0x1c]
+   0x08511688: strh    r3, [r3, r4]
+   0x0851168a: ldr     r5, [pc, #0x14c]
+   0x08511690: ldr     r5, [pc, #0x108]
+   0x08511692: ldrsb   r4, [r2, r5]
+   0x0851169e: str     r0, [r1, r1]
+   # 字段偏移命中 0 处
+
+== literal @0x08512be8
+   entry @0x085127ce (literal-0x41a)
+   0x08512816: str     r2, [sp, #0x364]
+   0x0851281e: str     r2, [sp, #0x358]
+   0x08512832: ldr     r2, [pc, #0x34c]
+   0x08512a80: strh    r0, [r2, r4]
+   0x08512a8a: strh    r2, [r0, r1]
+   0x08512a90: strb    r4, [r2, r1]
+   0x08512a92: strb    r4, [r2, r1]
+   0x08512abe: strb    r2, [r2, r1]
+   0x08512ac0: strh    r4, [r2, r1]
+   0x08512ac2: ldr     r1, [pc, #0x134]
+   0x08512ac4: strh    r4, [r2, r1]
+   0x08512ac6: strh    r2, [r2, r1]
+   0x08512aca: subs    r4, #0x30
+   ^^^ 命中存档字段偏移
+   0x08512acc: strh    r2, [r2, r1]
+   0x08512ace: strh    r2, [r2, r1]
+   0x08512ad0: ldr     r7, [pc, #0x148]
+   0x08512ad2: ldr     r7, [pc, #0x11c]
+   0x08512af4: strb    r6, [r6, #4]
+   0x08512af6: strb    r0, [r1, #6]
+   0x08512afc: ldrb    r0, [r0, #0x12]
+   0x08512b06: strh    r5, [r0, r1]
+   0x08512b08: strh    r2, [r2, r1]
+   0x08512b0a: ldr     r7, [pc, #0x148]
+   0x08512b0e: ldr     r7, [pc, #0x13c]
+   0x08512b10: strh    r7, [r1, r1]
+   0x08512b12: strh    r2, [r2, r1]
+   0x08512b40: ldr     r2, [sp, #0x300]
+   ^^^ 命中存档字段偏移
+   0x08512b4c: ldr     r1, [sp, #0x168]
+   0x08512b4e: str     r7, [r3, #0x28]
+   0x08512c0a: ldrh    r4, [r3, #8]
+   0x08512c2a: strb    r1, [r1, r1]
+   0x08512c30: strh    r7, [r5, r0]
+   0x08512c32: strh    r4, [r2, r1]
+   0x08512c38: strb    r5, [r1, r1]
+   0x08512c3a: strh    r2, [r2, r1]
+   0x08512c40: strb    r2, [r2, r1]
+   0x08512c42: strh    r2, [r2, r1]
+   0x08512c48: strb    r2, [r2, r1]
+   0x08512c4e: strh    r5, [r4, r0]
+   0x08512c50: strb    r4, [r2, r1]
+   0x08512c54: ldr     r5, [pc, #0x94]
+   0x08512c56: strb    r4, [r2, r1]
+   0x08512c58: strh    r4, [r2, r1]
+   0x08512c5a: strh    r2, [r2, r1]
+   0x08512c5c: strh    r2, [r2, r1]
+   0x08512c5e: strh    r4, [r0, r1]
+   0x08512c60: strh    r2, [r2, r1]
+   0x08512c62: strh    r2, [r2, r1]
+   0x08512c64: ldr     r7, [pc, #0x148]
+   0x08512c66: strh    r2, [r2, r1]
+   # 字段偏移命中 2 处
+
+== literal @0x085314ce
+   entry @0x085313e8 (literal-0xe6)
+   # 字段偏移命中 0 处
+

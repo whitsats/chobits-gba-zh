@@ -283,3 +283,112 @@ python -B tools/rom/disasm_scan.py --rom local/build/v094a.gba --out /tmp/disasm
 `local/full-qa/` 前置件的生成方式：`tools/qa/run-route.lua`（14 天路线）与 `tools/qa/route-policy.lua`
 （每日地点表）生成 `f*-title.state`；`tools/qa/mg-rounds.lua` 的 `mode=probe` 生成 `n*.state`。
 **注意**：`n*.state` 会被后续 probe 覆盖（本轮踩到），需要固定某个状态时请先复制成独立文件名。
+
+---
+
+## 8. 第三轮：小游戏机制的新实测与 ROM 追函数（2026-11-28 追加）
+
+### 8.1 小游戏：提示条其实是「输入回显 + 光标」，不是单纯揭示
+
+本轮把 `b1.state`（第 1 轮被接受之后的状态）用两种方式回放，并抓了结果帧：
+
+| 做法 | 结果帧 | 读到的信息 |
+| --- | --- | --- |
+| 等 700 帧后按 `BBAABBAA`（8 帧/键） | `u1.png` | 字母条显示 `BBAABBAA`，**最后一个 `A` 是绿色**；右上角显示 `Lv 1`，下面 `00` |
+| 按老节奏表（360/408/462/…每格 54 帧）输入 | `r.png`（未生成，schedule 模式未产出截图） | 无效，见下 |
+
+`u1.png` 里同时出现「`Lv 1` + 两位数字 `00`」——这是**等级与连击/得分显示**，
+说明「当前等级」在画面上是可直接读的（`Lv 1` 的像素区域在右上角），只是还没有和 WRAM 字段对上。
+
+绿色字符的位置说明提示条有「光标」语义（绿色 = 当前要按的那一格），
+这与最早被"证伪"的光标模型一致；本轮没有足够帧数重做时序表，故不作为结论，仅记录。
+
+### 8.2 小游戏：9 个序列变体全部被拒（失败日志保留）
+
+从 `w1n.state`（第 2 题的提示态）出发，试了原序列 `BBAABBAA` 以及 8 个单比特翻转，
+**全部以失败收场**（`glyphs=0`，即弹出「主人完全不行 好差劲～」，`w2n.png`）：
+
+```
+try0 seq=BBAABBAA -> glyphs=0 next= reject
+try1 seq=ABAABBAA -> glyphs=0 next= reject
+...
+try8 seq=BBAABBAB -> glyphs=0 next= reject
+```
+
+（`docs/quality/evidence/mg-search.log`）
+
+结论：`w1n.state` 不是"新题刚开始"的状态，而是**输入窗口已经过去**的状态——
+从它出发无论按什么都失败。所以第 2 轮的问题不是"序列读错"，而是"起点太晚"。
+这与 §7.1 的窗口测量一致：提示出现后约 780 帧内必须按完。
+
+### 8.3 小游戏：仍卡在哪一层
+
+- 卡点：**第 2 题的序列必须在揭示结束前拿到**。当前链路是「Lua 存状态 → 进程退出 →
+  Python 读 PNG → 开新进程回放」，跨进程开销本身就是数百帧，必然错过窗口。
+- 需要的改动（下一轮）：把「读序列 + 按键」放进**同一个 Lua 进程**：
+  在揭示过程中直接从 BG3 tilemap / OAM 复制字符图块，本地判定 A/B，然后立即按键。
+  或者验证提示条在揭示前 tile id 已写入、只是调色板隐藏（本轮没验证完）。
+- 实测数值：揭示 ≈720–780 帧；输入窗口 ≈780 帧；跨进程一次往返 ≈ 8–15 s（约 500–900 帧）。
+- 本轮**没有**新的等级被记为 pass：Lv 2–20 仍是未覆盖，失败日志 `mg-search.log`、`w2n.png` 已保留。
+
+### 8.4 尾声 1–7：从 SRAM literal 往上追函数（部分完成）
+
+工具 `tools/rom/func_trace.py`：以 literal 地址向前 0x600 找 `push {…, lr}` 作为 Thumb 入口，
+再从入口反汇编到 literal 之后 0x80 字节，筛出访问 `[reg,#0x30]/[#0x3f]/[#0x38]` 的指令。
+
+```bash
+python -B tools/rom/func_trace.py --rom local/build/v094a.gba \
+    --literals 0x08160C18,0x085103F6,0x08511638,0x0851163E,0x08512BE8,0x085314CE \
+    --out docs/quality/evidence/disasm-funcs.txt
+```
+
+结果（`disasm-funcs.txt`）：
+
+| literal | 找到的函数入口 | 函数体内 `#0x30/#0x3f/#0x38` 命中 |
+| --- | --- | --- |
+| `0x08160C18` | `0x0816065C`（literal − 0x5BC） | 0 |
+| `0x085103F6` | 向前 0x600 内无 `push {…,lr}` | — |
+| `0x08511638` / `0x0851163E` | `0x085113CE` | 0 |
+| `0x08512BE8` | `0x085127CE` | 1（`0x08512ACA: subs r4, #0x30`，是立即数减法，**不是**存储偏移，属误报） |
+
+也就是说：这 4 个函数里**没有**对 `base+0x30/0x3f/0x38` 的直接存储。有两种可能，
+都需要继续才能分辨：
+
+1. 偏移是**运行期计算的**（`add rX, rX, rY` 后再 `strb`），静态常量匹配抓不到；
+2. SRAM 写入走的是**拷贝例程**（如 `memcpy(0x0E000000, src, len)`），字段偏移只在源地址里体现。
+
+下一步的具体做法：对这 4 个入口做完整反汇编（含 ARM 段），找出调用 `memcpy` 风格例程的位置，
+再回溯源指针；这一步尚未完成，因此尾声 1–7 **仍为未覆盖**，但阻断点已经从
+"没有 literal / 工具不可用"细化到"偏移是运行期计算或走拷贝例程"。
+
+### 8.5 本轮新增命令（可逐字复制）
+
+```bash
+# 序列搜索（验证 OCR 读到的序列是否被接受）
+python -B tools/qa/mg-search.py w1n.state BBAABBAA 1
+
+# 回放 + 验收一次完成
+printf 'state=b1.state
+mode=burstwait
+tag=u1
+seq=BBAABBAA
+gap=8
+prewait=700
+maxframes=400
+minframes=120
+stable=8
+' \
+  > local/full-qa/mg/plan.txt
+./emulator/bizhawk/EmuHawk.exe --lua="D:/Code/Chobits/gba/tools/qa/mg-wait.lua" local/build/v094a.gba
+
+# ROM 追函数
+python -B tools/rom/func_trace.py --rom local/build/v094a.gba \
+  --literals 0x08160C18,0x085103F6,0x08511638,0x0851163E,0x08512BE8,0x085314CE \
+  --out docs/quality/evidence/disasm-funcs.txt
+```
+
+`local/full-qa` 前置件的生成：
+`tools/qa/run-route.lua` + `tools/qa/route-policy.lua` → `f*-title.state`；
+`tools/qa/minigame-play.lua` → 进入小游戏（`DISPCNT=0x1b40`）；
+`tools/qa/mg-rounds.lua` 的 `mode=probe` → `n*.state` / `n*.png`。
+**注意**：`n*.state` 会被后续 probe 覆盖，需要固定时先另存；`s09.state` 是目前唯一仍停在小游戏的状态。

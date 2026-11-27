@@ -1,0 +1,10 @@
+search start
+try0 state=w1n.state seq=BBAABBAA -> glyphs=0 next= reject
+try1 state=w1n.state seq=ABAABBAA -> glyphs=0 next= reject
+try2 state=w1n.state seq=BAAABBAA -> glyphs=0 next= reject
+try3 state=w1n.state seq=BBBABBAA -> glyphs=0 next= reject
+try4 state=w1n.state seq=BBABBBAA -> glyphs=0 next= reject
+try5 state=w1n.state seq=BBAAABAA -> glyphs=0 next= reject
+try6 state=w1n.state seq=BBAABAAA -> glyphs=0 next= reject
+try7 state=w1n.state seq=BBAABBBA -> glyphs=0 next= reject
+try8 state=w1n.state seq=BBAABBAB -> glyphs=0 next= reject
