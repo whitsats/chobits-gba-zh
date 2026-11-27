@@ -18,6 +18,7 @@
 | **合计** | **30** | **4** | **0** | **26** |
 
 本轮修掉 3 处**验收工具缺陷**（不是判据放宽），其中 1 处直接导致历史记录里「round3/4 无提示」的误判。
+第二轮（同日）又改写了驱动：`mg-wait.lua` 用 VRAM 稳定度定位揭示完成、`mg-chain.py` 把 PASS 判据收紧为「回放后必须出现**不同**的满 8 字母提示」。收紧后仍复现了单轮通过（`evidence/mg-chain.log` run6）；多轮仍断在第 2 轮，阻断点已细化到帧级信号（见 §7.1）。
 **结论：达不到「全等级 + 全部自然解锁路线」的发版线，因此本轮不发版。**
 
 ---
@@ -162,3 +163,95 @@ tail -4 local/full-qa/mg/driver.log
 | 小游戏 Lv 1–20 全部有分支证据 | 否（1/20） |
 | 已通过项无回归 | 是（尾声 8/9/10 字段与既有探测一致） |
 | **是否发版** | **否** |
+
+---
+
+## 7. 第二轮：驱动改写与 ROM 级证据（2026-11-28 追加）
+
+### 7.1 小游戏：能连续跑多少轮，卡在哪一层信号
+
+新增/改写的工具（都已入库）：
+
+| 文件 | 作用 |
+| --- | --- |
+| `tools/qa/mg-wait.lua` | `mode=wait`：按 **BG3 字母条 tilemap 校验值**连续稳定采样判定"揭示完成"，再截 1 张图 + 存 1 个状态；`mode=burst`：从给定状态按 `seq` 每 8 帧一键回放 |
+| `tools/qa/mg-chain.py` | 无人工干预的多轮驱动：wait → OCR → burst → wait → 比对；**PASS 判据 = 回放后出现不同的满 8 字母序列** |
+| `tools/qa/mg-run.py` | 修掉 stale 采样、去掉"每轮先按 A"、窗口 130→220（第一轮已做） |
+
+实测到的三个帧级信号（`evidence/mg-wait.log`、`evidence/mg-chain.log`、`evidence/mg-disp.log`）：
+
+| 信号 | 实测 | 依据 |
+| --- | --- | --- |
+| 状态入口 | `s09.state` 是唯一仍停留在小游戏的存档（`DISPCNT=0x1b40`）；`n*.state`、`r.state`、`w*.state` 已被后续 probe 覆盖成地图（`0x1f40`） | `mg-disp.log` |
+| 揭示耗时 | 从 round 开始约 **720–780 帧**字母条才出满 8 个 | `mg-wait.log` 的 `frames=780` 行 |
+| 输入窗口 | 提示出现后约 **780 帧内**必须按完；再等字母条会被清空（同一状态 36 帧时 OCR=8，780 帧时 OCR=0） | `q1` 与 `w1n` 两次抓取对比 |
+| 一轮被接受 | 序列 `AABBAABB → BBAABBAA`，`DISPCNT` 保持 `1b40` | `mg-chain.log` run6 round1 PASS |
+| 第二轮被拒 | 从下一提示 `BBAABBAA` 回放后 `glyphs=0`（无新提示） | `mg-chain.log` run6 round2 FAIL |
+
+**等级计数器**：在相邻两个提示态（`iw1.bin` 与 `q1.bin`）之间做 IWRAM 全量差分，结果 **0 字节差异**。
+说明提示期间没有任何等级相关状态变化——等级只在"等级提升"那一刻写入。
+本轮没有跑出等级提升，因此**计数器仍未定位**，也没有可断言的字段。
+要拿到它，需要先让"第 2 轮回放被接受"，再对"提升前后"两个状态做差分；顺序不能反。
+
+**为什么第 2 轮被拒**（这是当前唯一挡路的信号，不是"工具不可用"）：
+第 1 轮通过后，游戏立刻给出下一题并要求在同一窗口内完成；
+而 `mg-chain.py` 为了拿到"下一提示的完整 8 字母"必须先等 720–780 帧揭示，
+等揭示完成时输入窗口已所剩无几，回放按键落空。
+下一轮应当改成：**不等揭示完成就按已知序列回放**（或读 tilemap 拿到未揭示的完整序列），
+把"读屏"从关键路径上移走。
+
+### 7.2 尾声 1–7：ROM 里的 SRAM 写入点（可复核的技术结论）
+
+工具：`tools/rom/disasm_scan.py`（capstone 5.0.7，Thumb 线性反汇编）。
+命令：
+
+```bash
+python -B tools/rom/disasm_scan.py --rom local/build/v094a.gba \
+    --window 0x0E000000 --out docs/quality/evidence/disasm-sram.txt
+```
+
+结果（整份 8 MB ROM 扫描，`disasm-sram.txt` 头部记录了 rom/size/capstone 版本）：
+
+| 目标常量 | 命中数 | ROM 偏移（代码地址） |
+| --- | --- | --- |
+| `0x0E000000`（SRAM 基址） | **9** | `0x08160C18`、`0x085103F6`、`0x08511638`、`0x0851163E`、`0x08512BE8`、`0x085314CE` …（全表见日志） |
+| `0x0E000030`（尾声 1–8 位掩码） | **0** | — |
+| `0x0E00003F`（尾声 9–10 位掩码） | **0** | — |
+| `0x0E000038`（`0x38` 字段） | **0** | — |
+| `0x0E00001A` | 1 | `0x080C9E2E` |
+
+配套的运行期证据：在 `f4-title` 状态同时 dump IWRAM（16 KB）、EWRAM（256 KB）与 SRAM，
+用 SRAM[0x00–0x3F] 去搜镜像，**两处都是 0 命中**（`savebuf-iw.bin` / `savebuf-ew.bin` / `savebuf-sram.bin`，
+脚本 `local/full-qa/mg/dump-savebuf.lua`）。
+
+由此可以给出的确定结论（不是推测）：
+
+1. 存档字段**不是**用「绝对地址 literal + strb」写入的——`0x0E000030/0x3F/0x38` 在 ROM 里没有任何 literal，
+   写入只可能走「SRAM 基址 + 计算偏移」或结构体指针，基址引用点就是上表那 9 处。
+2. 写路径**不经过 RAM 镜像**（IWRAM/EWRAM 里没有 SRAM 的副本），所以「在 RAM 里找谁写 0x30」这条路不成立，
+   必须在代码层从这 9 个基址引用点向上追调用者。
+3. 本轮**没有**完成函数边界还原：capstone 线性扫描在数据区会产生噪声（`disasm-sram.txt` 里可见
+   `and lr, sb, #0x7d0000` 这类明显跑偏的指令），需要先定位 Thumb 函数入口（`push {…,lr}`）再反汇编。
+
+**所以尾声 1–7 的判定仍然停在「未覆盖」，但阻断点已从「工具不可用」升级为下列具体任务**：
+从 `0x08160C18` 等 9 个 SRAM 基址引用点向上追调用者，找出写 `base+0x30` 与 `base+0x3F` 的函数，
+再判断其触发事件是否在本版本可自然到达。
+
+### 7.3 复跑（本轮新增命令）
+
+```bash
+# 小游戏：无人工干预多轮（从唯一有效的小游戏状态起步）
+python -B tools/qa/mg-chain.py s09.state 5
+cat local/full-qa/mg/chain.log        # 本轮结果：round1 PASS，round2 glyphs=0
+cat local/full-qa/mg/wait.log         # 每轮的帧数与稳定采样数
+
+# 存档字段 / 章节回顾
+./emulator/bizhawk/EmuHawk.exe --lua="D:/Code/Chobits/gba/tools/qa/accept-sram.lua" local/build/v094a.gba
+
+# ROM 反汇编扫描
+python -B tools/rom/disasm_scan.py --rom local/build/v094a.gba --out /tmp/disasm.txt
+```
+
+`local/full-qa/` 前置件的生成方式：`tools/qa/run-route.lua`（14 天路线）与 `tools/qa/route-policy.lua`
+（每日地点表）生成 `f*-title.state`；`tools/qa/mg-rounds.lua` 的 `mode=probe` 生成 `n*.state`。
+**注意**：`n*.state` 会被后续 probe 覆盖（本轮踩到），需要固定某个状态时请先复制成独立文件名。

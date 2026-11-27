@@ -1,0 +1,6 @@
+run6
+round1 prompt state=s09.state glyphs=8 seq=AABBAABB
+round1 replay seq=AABBAABB -> next glyphs=8 seq=BBAABBAA PASS shots=w1.png,b1.png,w1n.png
+round2 prompt state=w1n.state glyphs=8 seq=BBAABBAA
+round2 replay seq=BBAABBAA -> next glyphs=0 seq= FAIL shots=w2.png,b2.png,w2n.png
+summary rounds_passed=1/5 final_state=w1n.state
