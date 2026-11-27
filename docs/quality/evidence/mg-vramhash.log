@@ -1,0 +1,12 @@
+== state=D:/Code/Chobits/gba/local/full-qa/f1-title.state disp=1f40 hash=3949f30e/5f5df1f2/394bc301
+  A     disp=1f40 hash=3949f30e/5f5df1f2/394bc301 changed=false
+  Start disp=1f40 hash=3949f30e/5f5df1f2/09ad79ab changed=true
+  Down  disp=1f40 hash=3949f30e/5f5df1f2/09ad79ab changed=false
+  A     disp=1740 hash=02b64fd6/0fb1126b/697d61a5 changed=true
+end
+== state=D:/Code/Chobits/gba/local/full-qa/mg/s09.state disp=1b40 hash=157ccc58/5cd68e62/04a08de5
+  A     disp=1b40 hash=1951b98e/5cd68e62/4dd14216 changed=true
+  Start disp=1b40 hash=372c071d/5cd68e62/6b0b5439 changed=true
+  Down  disp=1b40 hash=539b84e1/5cd68e62/01381176 changed=true
+  A     disp=1b40 hash=390118ad/5cd68e62/5824d9c2 changed=true
+end

@@ -716,3 +716,66 @@ Down    disp=1b40 hash=1946d301
 2. 不再从 `s09` 这类演出态起步，改为**从标题/地图用真实按键进入小游戏**，并在进入后用同一全帧哈希
    确认"按键 → 画面变化"，即 `s09` 那样的状态被替换成真正可交互的状态；
 3. 只有在可交互状态上，进度条/BG1 段数才可能是单调量，等级字段才可能被差分出来。
+
+---
+
+## 15. 第十轮：全帧哈希（VRAM+PALRAM+OAM）与真实按键进入路径
+
+### 15.1 全帧哈希工具（`tools/qa/mg-vramhash.lua`）
+
+对 `VRAM 96K + PALRAM 1K + OAM 1K` 做 32 位滚动哈希，每步按键 8 帧按住 + 60 帧观察，记录
+`DISPCNT` 与三段哈希。两个状态各跑一次（`evidence/mg-vramhash.log`）：
+
+**标题（`local/full-qa/f1-title.state`，DISPCNT=0x1F40）**
+
+```
+A      disp=1f40  hash=3949f30e/5f5df1f2/394bc301  changed=false
+Start  disp=1f40  hash=3949f30e/5f5df1f2/09ad79ab  changed=true   <- 只有 OAM 变（光标）
+Down   disp=1f40  hash=3949f30e/5f5df1f2/09ad79ab  changed=false
+A      disp=1740  hash=02b64fd6/0fb1126b/697d61a5  changed=true   <- DISPCNT 变了
+```
+
+**小游戏态（`s09`，DISPCNT=0x1B40，PALRAM 恒为 `5cd68e62`）**
+
+```
+A      disp=1b40  hash=1951b98e/5cd68e62/4dd14216  changed=true
+Start  disp=1b40  hash=372c071d/5cd68e62/6b0b5439  changed=true
+Down   disp=1b40  hash=539b84e1/5cd68e62/01381176  changed=true
+A      disp=1b40  hash=390118ad/5cd68e62/5824d9c2  changed=true
+```
+
+**关键判读**：`s09` 的哈希每步都"变"，但 `DISPCNT` 与 PALRAM 全程不变，变化全部来自
+**字母条自身的自动循环**（§12.1 的 B→G→R 相位推进，约 68 帧一档）。所以
+**全帧哈希不能用来判定按键是否生效**——只有 `DISPCNT` 与 BG1 进度区（§14）这两个稳定量可以。
+用这两个量判定：标题上 `A` 让 `DISPCNT 1F40→1740`（真实交互），`s09` 上五个键零变化（非交互）。
+
+### 15.2 真实按键进入路径：标题 → 名字输入，不是小游戏
+
+`tools/qa/mg-nav.lua` 从标题按真实键序，逐步记录 `DISPCNT`（`evidence/mg-nav.log`）：
+
+```
+title disp=1f40
+ 1 Start disp=1f40
+ 2 A     disp=1740   <- 进入名字输入
+ 3 Down  disp=1740
+ 4 A     disp=1740
+ ...（后续 Down/A 全在 1740，无法进入 1b40）
+```
+
+按 `A` 进入的是**名字输入界面**（`evidence/mg-nameentry.png`：键盘网格 +「请输入你的名字」），
+`DISPCNT=0x1740`。这解释了为什么 `0x1740` 在早期记录里被当作"附录列表"——它其实是名字输入/
+文本界面。**小游戏不能从标题直连进入**，必须走剧情。
+
+### 15.3 本轮确定的答案
+
+- **`s09` 不是可交互的小游戏流程**：稳定量（DISPCNT、BG1 进度区）零变化 + 272KB WRAM 零计数器，
+  指认它是游戏自播的序列演出；
+- **按键本身是有效的**（标题上 `A` 改变 DISPCNT 与 VRAM/PALRAM 哈希），所以问题不在输入通道；
+- **卡在"进不到可交互状态"**：从标题按真实键序只能到名字输入（0x1740），
+  小游戏入口必须经由剧情推进，本轮未能从标题走到。
+
+### 15.4 下一步
+
+从 `f4-title.state` / `f1-title.state` 开始，用真实按键完成"起名 → 剧情 → 小游戏"的导航，
+每步用 `DISPCNT` 作路标（`1f40` 标题 / `1740` 文本或名字输入 / `1f80`? 地图 / `1b40` 小游戏），
+沿途用 BG1 稳定量确认可交互；到 `1b40` 且 BG1 稳定量随按键变化时，才算拿到真正可交互的小游戏状态。
