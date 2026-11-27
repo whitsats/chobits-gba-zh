@@ -1610,3 +1610,20 @@ BizHawk 使用 mGBA 核心，通过游戏按键从新游戏推进到第 14 天�
 结论：三条低成本路径（ROM 常量池、IWRAM/EWRAM 差分、SRAM 对比）都没有给出「三维值/事件 → 尾声」的规则。
 尾声 1–7 仍未产出，本轮**不发版**。下一轮应当把 `Save RAM` 改成读模拟器自己的 `.SaveRAM` 文件
 （磁盘文件，而非 savestate 内的域），或对第 14 天站前脚本块做操作码级反汇编。
+
+### 35.8 本机 Lua API 的真实能力（修正此前假设）
+
+用 `pairs()` 列出全局表后，把可用的调试接口确定下来了（`keys.log`）：
+
+| 接口 | 存在 | 实际可用 | 说明 |
+|---|---|---|---|
+| `memory.getregister` | 否 | — | 之前脚本里调它必报 nil，本轮已改成 `emu.getregister` |
+| `emu.getregister("PC")` | 是 | **否** | 恒返回 `0x00000000`（`pc-sample.log` 40000 帧全 0），拿不到 PC |
+| `event.on_bus_write` / `onmemorywrite` / `onmemoryexecute` | 是 | **否** | 注册返回 true，但 `event.availableScopes()` 为空、`can_use_callback_params()` 为 false，自检写入也不触发（`cb3.log`） |
+| `memory.getmemorydomainlist()` 等 | 是 | 是 | 可列域名/大小，比此前盲试域名可靠 |
+| `client.saveram()` | 是 | 是 | 可直接落盘存档，不必读 `Save RAM` 域 |
+| `emu.getregisters()` / `emu.disassemble()` | 是 | 未验证 | 下一轮可用来替代 PC 采样与手写反汇编 |
+
+结论：本机这套 BizHawk 构建**没有可用的 PC/断点通道**（第三条路线在工具层面被堵死，不是方法问题），
+所以尾声规则只能走静态：先定位代码区（`0x08000000` 起的 Thumb/ARM 混合），再找读写 `2EC7/2EC8` 的指令。
+本轮仍未产出尾声 1–7，**不发版**。
