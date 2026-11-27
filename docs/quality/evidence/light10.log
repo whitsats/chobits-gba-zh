@@ -1,0 +1,11 @@
+ep01 m=01 f=00 plays=0,1 295050
+ep02 m=02 f=00 plays=0,2 295050
+ep03 m=04 f=00 plays=0,3 295050
+ep04 m=08 f=00 plays=0,4 295050
+ep05 m=10 f=00 plays=0,5 295050
+ep06 m=20 f=00 plays=0,6 295050
+ep07 m=40 f=00 plays=0,7 295050
+ep08 m=80 f=00 plays=0,8 295050
+ep09 m=00 f=01 plays=0,9 295050
+ep10 m=00 f=02 plays=0,10 295050
+done 295050

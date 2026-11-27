@@ -1,0 +1,5 @@
+patch ok
+round1 attempt1 state=n00 disp=1b40 seq=BBAABBAA panel ba2d358d85->7982f99b01 FAIL shot=r1_1.png
+round1 glyphs=8 stable_at=n01 result=FAIL
+round2 no stable prompt (max glyphs 0)
+round3 no stable prompt (max glyphs 0)

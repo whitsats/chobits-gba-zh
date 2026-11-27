@@ -1,0 +1,12 @@
+s80 v=80 plays=8 295044
+s70 v=70 plays=5,6,7 295044
+s28 v=28 plays=4,6 295044
+s00 v=00 plays= 295044
+s01 v=01 plays=1 295044
+s02 v=02 plays=2 295044
+s04 v=04 plays=3 295044
+s08 v=08 plays=4 295044
+s10 v=10 plays=5 295044
+s20 v=20 plays=6 295044
+s40 v=40 plays=7 295044
+done 295044

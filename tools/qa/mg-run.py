@@ -20,7 +20,7 @@ DIR = os.path.join(ROOT, "local", "full-qa", "mg")
 EMU = os.path.join(ROOT, "emulator", "bizhawk", "EmuHawk.exe")
 ROM = os.path.join(ROOT, "local", "build", "v094a.gba")
 PANEL = (214, 24, 238, 34)
-TOTAL = 130      # 采样窗口 130×6 帧 ≈ 780 帧，足够看满 8 个字母
+TOTAL = 220      # 采样窗口 220×6 帧 ≈ 1320 帧（实测逐字母揭示约 720+ 帧，130 采样会截断）
 
 sys.path.insert(0, os.path.join(ROOT, "tools/qa"))
 import importlib.util
@@ -34,6 +34,18 @@ def run_lua():
 
 def h(png):
     return hashlib.md5(Image.open(png).convert("RGB").crop(PANEL).tobytes()).hexdigest()[:10]
+
+def clear_samples():
+    """清掉上一轮的 n*.png/n*.state：stale 采样会被当成这一轮提示，实测导致 0 字母误判。"""
+    import glob as G
+    for f in G.glob(os.path.join(DIR, "n*.png")) + G.glob(os.path.join(DIR, "n*.state")):
+        os.remove(f)
+
+def probe(state_name, rnum):
+    clear_samples()
+    plan(state=state_name, mode="probe", round=rnum, count=TOTAL)
+    run_lua()
+    return counts()
 
 def letters(png):
     """判据：回放后字母条上仍有 >=5 个字母 = 该轮被判通过（游戏继续出下一题）；
@@ -87,10 +99,13 @@ def main():
     rounds = int(sys.argv[2]) if len(sys.argv) > 2 else 20
     log = open(os.path.join(DIR, "driver.log"), "a")
     for rnum in range(1, rounds + 1):
-        plan(state=state, mode="advance", round=rnum); run_lua()
-        plan(state="a.state", mode="probe", round=rnum); run_lua()
-        c = counts()
+        # 先直接 probe：一轮通过后游戏立刻显示下一题，多按一次 A 会提交空答案（实测）
+        c = probe(state, rnum)
         st = stable_index(c)
+        if not st:
+            plan(state=state, mode="advance", round=rnum); run_lua()
+            c = probe("a.state", rnum)
+            st = stable_index(c)
         if not st:
             log.write(f"round{rnum} no stable prompt (max glyphs {max([v[0] for v in c.values()] or [0])})\n")
             log.flush(); state = "a.state"; continue

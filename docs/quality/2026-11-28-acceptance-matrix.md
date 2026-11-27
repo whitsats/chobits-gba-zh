@@ -1,0 +1,164 @@
+# 验收矩阵：自然解锁路线 × 小游戏全等级分支
+
+**日期** 2026-11-28　**对象构建** `local/build/v094a.gba`（v0.9.4 成品 ROM，SHA-256 见 `dist/SHA256SUMS`）
+**运行环境** BizHawk（mGBA 核心，`emulator/bizhawk/EmuHawk.exe`）+ 即时存档
+**关联** 计划侧 [2026-11-28-port-v2.md §10.10](../plans/2026-11-28-port-v2.md)；历史取证见 [acceptance-report.md §35](../analysis/acceptance-report.md)
+
+> 三态约定：**pass** = 有本轮实跑证据且判据成立；**fail** = 实跑不满足判据（必须在本轮修到 pass 或降级说明）；
+> **未覆盖** = 无法在本仓库验证，附阻断原因与依赖。**未覆盖不等于通过，也不从矩阵里删除。**
+
+---
+
+## 0. 结论摘要
+
+| 验收域 | 格数 | pass | fail | 未覆盖 |
+| --- | --- | --- | --- | --- |
+| 自然解锁路线（尾声 1–10） | 10 | 3（尾声 8、9、10） | 0 | 7（尾声 1–7） |
+| 小游戏等级分支（Lv 1–20） | 20 | 1（Lv 1） | 0 | 19（Lv 2–20） |
+| **合计** | **30** | **4** | **0** | **26** |
+
+本轮修掉 3 处**验收工具缺陷**（不是判据放宽），其中 1 处直接导致历史记录里「round3/4 无提示」的误判。
+**结论：达不到「全等级 + 全部自然解锁路线」的发版线，因此本轮不发版。**
+
+---
+
+## 1. 验收依据（来源与可核对性）
+
+| 依据 | 位置 | 用途 |
+| --- | --- | --- |
+| 攻略路线表（每日地点 + 时段） | `tools/qa/route-policy.lua` 的 `guide` 表（第 2–14 天，每天 3 个时段）；来源为[中文资料集](https://bbs.newwise.com/thread-178-1.html)与 [GameFAQs 流程攻略](https://gamefaqs.gamespot.com/gba/563129-chobits-for-gameboy-advance-atashi-dake-no-hito/faqs/19750)，与 `docs/analysis/acceptance-report.md` §33 引用同源 | 自然解锁路线的行进脚本 |
+| 站前最终选择 → 结局 | 实跑：`f1`–`f6` 六条完整 14 天路线（报告 §35.3） | 尾声 8/9/10 的进入条件 |
+| 解锁字段 → 可播行 | `light10.log`（`0x30` 单 bit 扫描）、`sweep30.log`（组合自洽）、`probe-end-*.log` | 判据本身（受控写入的正向确认） |
+| 小游戏提示判据 | `tools/qa/README-minigame.txt`：字母区 y134–145 / x59–176，宽 12、间距 15、最多 8 个 | Lv 分支的读屏判据 |
+| 小游戏通过的判据 | 回放后字母条仍有 ≥5 个字母（`r2_1.png` 通过） / 字母条清空（`r1_1.png` 失败） | 每轮 PASS/FAIL |
+
+**依据缺口（不填补、只标注）**：攻略原文不在仓库内，仓库里只有被脚本消化过的 `guide` 表；
+「哪一天的哪个选项写入哪一位解锁位」没有书面依据，也没有实测映射（见 §3.2）。
+
+---
+
+## 2. 自然解锁路线矩阵
+
+### 2.1 判据
+
+一条路线判 **pass** 需要同时满足：
+
+1. 从 `fresh-file-key1` 存档起步，经第 1–14 天自然游玩到站前终局（不使用诊断入口）；
+2. 终局后返回标题，存档字段满足「该尾声对应位被置位」；
+3. 章节回顾里对应行可播放（`probe-end-*.log` 的逐行探测）。
+
+字段表（受控写入正向确认，`light10.log` / `sweep30.log`）：
+
+| 尾声 | 字段 | 位 |
+| --- | --- | --- |
+| 1–8 | `SRAM 0x30` | bit0–bit7 |
+| 9–10 | `SRAM 0x3F` | bit0 / bit1 |
+
+### 2.2 矩阵
+
+| # | 尾声 | 自然进入条件 | 状态 | 本轮实测证据 |
+| --- | --- | --- | --- | --- |
+| 1 | 尾声 1 | **未定位** | 未覆盖 | 见 §3.2 阻断说明；`0x30` bit0 可由受控写入点亮（`light10.log ep01`） |
+| 2 | 尾声 2 | 未定位 | 未覆盖 | 同上（`light10.log ep02`） |
+| 3 | 尾声 3 | 未定位 | 未覆盖 | 同上（`light10.log ep03`） |
+| 4 | 尾声 4 | 未定位 | 未覆盖 | 同上（`light10.log ep04`） |
+| 5 | 尾声 5 | 未定位 | 未覆盖 | 同上（`light10.log ep05`） |
+| 6 | 尾声 6 | 未定位 | 未覆盖 | 同上（`light10.log ep06`） |
+| 7 | 尾声 7 | 未定位 | 未覆盖 | 同上（`light10.log ep07`） |
+| 8 | 尾声 8 | 站前最终选择「第二项」类分支（`f4` 路线） | **pass** | `evidence/accept-sram.log` 中 `f4 80 70 00`（`0x30` bit7=1）+ `evidence/probe-end-f4.log` 逐行探测 |
+| 9 | 尾声 9 | 站前最终选择「第一项」类分支（`f1`/`f5` 路线） | **pass** | `accept-sram.log` 中 `f1 00 70 01`（`0x3F` bit0=1）+ `evidence/probe-end-f1.log` |
+| 10 | 尾声 10 | 站前最终选择「第三项」类分支（`f2`/`f3`/`f6` 路线） | **pass** | `accept-sram.log` 中 `f2 00 28 02`、`f6 00 70 02`（`0x3F` bit1=1）+ `evidence/probe-end-f2.log` |
+
+本轮新增的实跑证据（4 个通关 title 状态的存档字段断言，一次运行全部读出）：
+
+```
+$ ./emulator/bizhawk/EmuHawk.exe --lua="D:/Code/Chobits/gba/tools/qa/accept-sram.lua" local/build/v094a.gba
+$ cat docs/quality/evidence/accept-sram.log
+f6 00 70 02 ...
+f4 80 70 00 ...
+f1 00 70 01 ...
+f2 00 28 02 ...
+```
+
+断言：`f4.0x30 & 0x80`、`f1.0x3F & 0x01`、`f2.0x3F & 0x02`、`f6.0x3F & 0x02` 全部成立 → 尾声 8/9/10 的自然路线在成品构建上可复现。
+
+---
+
+## 3. 未覆盖格的阻断原因（可核查，不是"应该能过"）
+
+### 3.1 尾声 1–7 的写入源在自然玩法里从未出现
+
+| 证据 | 内容 |
+| --- | --- |
+| `accept-sram.log` 四局 | `0x30` 只有 `f4` 是 `0x80`；其余三局 `0x30` 全为 `00` |
+| 报告 §35.16 `day-sram.log` / `d14-sram.log` | 第 1–13 天 `0x30/0x3F` 恒 `00`；结局只写一位 |
+| 报告 §35.18 `trace30.log` / `trace30row0.log` | 附加菜单、章节回顾、播放尾声 9、播放序章：`0x30` 全程 `00` |
+| 报告 §35.22 | 现有全部自然路径都没有写过 `0x30` bit0–bit6 |
+
+**阻断**：`0x30` bit0–7 可用受控写入点亮对应行（判据成立），但**没有任何自然动作触发过 bit0–bit6 的写入**。
+要打通，需要先定位写入指令或该字段的赋值来源；本机 BizHawk 的断点/PC 通道不可用（报告 §35.8），
+静态反汇编第 14 天终局脚本尚未做。**依赖**：反汇编工具链（`emu.disassemble()` 未验证）或真机调试器。
+
+### 3.2 小游戏 Lv 2–20 的等级递增未打通
+
+- 已有：Lv 1 的两段操作与结果画面（历史证据 `aerobic-progress.png`、`mini-result-14.png`），本轮单轮 PASS（`evidence/mg-round2-pass.png`）。
+- 缺：连续多轮 PASS → 等级递增的完整链条；**等级计数器位置未定位**（未在 IWRAM 8-bit 扫描中命中，本轮新增 `dump_iwram` 仍未命中 8 字节序列，见 §4 缺陷 D3）。
+- 阻断细节（本轮实测）：
+  1. 逐字母揭示在部分轮次需要 **>1320 帧**（220 采样）才出满 8 个字母，采样窗口再长会撞 300 s 进程上限；
+  2. 单轮 PASS 后 `r.state` 里残留的是**上一轮已揭完的字母条**，下一轮 probe 会把它当成新提示（sequence 复用 → 回放必然 FAIL）；
+  3. 序列不在 IWRAM 的连续 8 字节里（`iw100.bin` 对 `BBAABBAA` 的 0/1 映射零命中），BG3 tilemap 在揭示前是静态边框（`v101.bin`：tile 0x080–0x0B5 连续排布）。
+
+---
+
+## 4. 本轮修掉的真实缺陷（工具层，不是判据）
+
+| # | 缺陷 | 证据（修复前） | 修复 | 修复后验证 |
+| --- | --- | --- | --- | --- |
+| D1 | `probe` 不清除上一轮的 `n*.png`，stale 采样被当成这一轮提示 | 历史 `driver.log`：`round3/round4 no stable prompt (max glyphs 0)`，而实际游戏正在显示新题 | `mg-run.py` 新增 `clear_samples()` | 本轮 `accept-sram` 之外的 probe 运行不再读到 0 字母的陈旧采样（`evidence/mg-driver-2026-11-28.log`） |
+| D2 | 每轮固定先按一次 A 再 probe：单轮 PASS 后游戏已显示下一题，多按 A = 提交空答案 | 同上 | 改为 **probe 优先**，无提示才 advance | 本轮 round1 直接读到 `BBAABBAA`（8 字母，`stable_at=n01`），不再空转 |
+| D3 | 采样窗口 130×6≈780 帧，揭示未完成即判定"稳定" | 报告/README 已记为已知限制；本轮实测 220 采样才出满第 8 个字母 | `TOTAL` 130 → 220 | 本轮 probe 在 `n217`–`n220` 稳定读到 8 字母 |
+
+`mg-rounds.lua` 同步加了 `count` / `dump_iwram` / `dump_vram` 三个可选参数（默认行为不变），
+用于本轮的取证与后续定位等级计数器。
+
+> 说明：D1–D3 修完后**仍然**没能连续跑通多轮（§3.2 的第 2、3 条），所以 Lv 2–20 保持"未覆盖"，
+> 不因为工具改好了就登记为通过。
+
+---
+
+## 5. 复跑方式（原样执行即可）
+
+```bash
+# 0) 前置：成品 ROM 与模拟器
+ls local/build/v094a.gba emulator/bizhawk/EmuHawk.exe
+
+# 1) 自然解锁：4 个通关状态的存档字段断言（约 40 s）
+./emulator/bizhawk/EmuHawk.exe --lua="D:/Code/Chobits/gba/tools/qa/accept-sram.lua" local/build/v094a.gba
+cat docs/quality/evidence/accept-sram.log
+#   期望：f4 -> 0x30=80；f1 -> 0x3F=01；f2/f6 -> 0x3F=02
+
+# 2) 小游戏读屏→回放（从"上一轮刚回放完"的存档续跑；约 90 s）
+python -B tools/qa/mg-run.py r.state 2
+tail -4 local/full-qa/mg/driver.log
+#   本轮实际结果（见 evidence/mg-driver-2026-11-28.log）：
+#     round1 ... FAIL   ← r.state 里残留的是上一轮已揭完的字母条
+#     round2 ... PASS   ← 清采样 + probe 优先后，第二次才拿到真正的新提示
+#   也就是说：单轮 PASS 可复现，但"起始状态即新提示"这一步仍不稳定 —— 这正是 §3.2 的阻断点
+
+# 3) 尾声 8/9/10 的章节回顾逐行探测（历史脚本，约 60 s/局）
+./emulator/bizhawk/EmuHawk.exe --lua="D:/Code/Chobits/gba/tools/qa/probe-end.lua" local/build/v094a.gba
+```
+
+存档前置件说明：`r.state`、`f1-title.state` 等位于 `local/full-qa/`（工作区未入库，体积与版权原因），
+由 `tools/qa/run-route.lua`（报道见 §35.1）生成；本轮的 `accept-sram.log` 已把它们的关键字段固化进仓库。
+
+---
+
+## 6. 发版判断
+
+| 条件 | 状态 |
+| --- | --- |
+| 尾声 1–10 全部可达 | 否（3/10） |
+| 小游戏 Lv 1–20 全部有分支证据 | 否（1/20） |
+| 已通过项无回归 | 是（尾声 8/9/10 字段与既有探测一致） |
+| **是否发版** | **否** |

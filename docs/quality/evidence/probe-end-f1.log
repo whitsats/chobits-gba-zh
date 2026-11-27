@@ -1,0 +1,16 @@
+title flags 00/01 293435
+load screen 294171
+extra menu 295368
+list open=true flags 00/01 295758
+row 0 left=true 295958
+row 1 left=false 295978
+row 2 left=false 295998
+row 3 left=false 296018
+row 4 left=false 296038
+row 5 left=false 296058
+row 6 left=false 296078
+row 7 left=false 296098
+row 8 left=false 296118
+row 9 left=true 296138
+row 10 left=false 296158
+done 298158

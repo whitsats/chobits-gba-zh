@@ -29,10 +29,34 @@ elseif mode == "probe" then
   mark("sram0 " .. head())
   -- 每个采样点同时存 PNG 与 savestate：回放时直接从「提示已显示完」的那一帧起步，
   -- 避免跨进程的固定帧等待错位。
-  for i = 1, 130 do
+  for i = 1, tonumber(plan.count or 130) do
     client.screenshot(string.format("%sn%02d.png", dir, i))
     savestate.save(string.format("%sn%02d.state", dir, i))
     for f = 1, 6 do emu.frameadvance() end
+  end
+  if plan.dump_iwram and plan.dump_iwram ~= "" then
+    local f = assert(io.open(dir .. plan.dump_iwram, "wb"))
+    local buf = {}
+    for a = 0, 0x3fff do
+      buf[#buf + 1] = string.char(memory.read_u8(a, "IWRAM"))
+      if #buf == 4096 then f:write(table.concat(buf)); buf = {} end
+    end
+    f:write(table.concat(buf)); f:close()
+    mark("dump_iwram -> " .. plan.dump_iwram)
+  end
+  if plan.dump_vram and plan.dump_vram ~= "" then
+    local f = assert(io.open(dir .. plan.dump_vram, "wb"))
+    local buf = {}
+    for a = 0, 0x17fff do
+      buf[#buf + 1] = string.char(memory.read_u8(a, "VRAM"))
+      if #buf == 4096 then f:write(table.concat(buf)); buf = {} end
+    end
+    f:write(table.concat(buf)); f:close()
+    local g = assert(io.open(dir .. "pal.bin", "wb"))
+    local pb = {}
+    for a = 0, 0x3ff do pb[#pb+1] = string.char(memory.read_u8(a, "PALRAM")) end
+    g:write(table.concat(pb)); g:close()
+    mark("dump_vram -> " .. plan.dump_vram)
   end
 elseif mode == "schedule" then
   -- 按「绿色光标到达第 i 个字母」的绝对帧偏移逐键输入（节奏对齐，非固定间隔）
