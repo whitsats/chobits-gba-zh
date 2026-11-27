@@ -1,0 +1,5 @@
+BG0 cnt=1f03 map=0f800 chr=00000 lit=500
+BG1 cnt=1e06 map=0f000 chr=04000 lit=3641
+BG2 cnt=1d05 map=0e800 chr=04000 lit=0
+BG3 cnt=1c08 map=0e000 chr=08000 lit=0
+OBJ in region: 19
