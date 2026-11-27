@@ -13,3 +13,6 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+port/.godot/
+port/build/
+port/*.import
