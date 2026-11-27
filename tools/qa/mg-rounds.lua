@@ -1,7 +1,7 @@
--- mg-rounds.lua：三种模式，由 mg-run.py 写 plan.txt 驱动
---   advance : 按一次 A，保存 a.state（推进一句对白）
---   probe   : 不按键，连拍 capture 帧（提示序列会自动逐字母出现）
---   replay  : 先等 wait 帧（对齐到提示显示完），再按 seq 回放
+-- mg-rounds.lua：plan.txt 驱动的三种模式
+--   advance : 按一次 A 推进对白，存 a.state
+--   probe   : 不按键，连拍 60 帧（间隔 4 帧）n01..n60.png
+--   replay  : 先等 wait 帧（对齐提示显示完），再按 seq（字母串，如 AABBAABB）
 local out = "D:/Code/Chobits/gba/local/full-qa/"
 local dir = out .. "mg/"
 local function adv(n) for i=1,n do emu.frameadvance() end end
@@ -27,24 +27,20 @@ if mode == "advance" then
   mark("advance -> a.state disp=" .. disp())
 elseif mode == "probe" then
   mark("sram0 " .. head())
-  for i = 1, 50 do
+  for i = 1, 130 do
     client.screenshot(string.format("%sn%02d.png", dir, i))
-    for f = 1, 5 do emu.frameadvance() end
+    for f = 1, 4 do emu.frameadvance() end
   end
 else
-  mark("sram_before " .. head())
   local wait = tonumber(plan.wait or "0")
+  mark("sram_before " .. head())
   adv(wait)
-  local map = {}
-  for id, key in tostring(plan.map):gmatch("(%d+)(%a)") do map[tonumber(id)] = key end
-  local keys = {}
-  for d in tostring(plan.seq):gmatch("%d+") do keys[#keys+1] = map[tonumber(d)] or "A" end
-  mark("wait=" .. wait .. " keys " .. table.concat(keys, ","))
-  for i, k in ipairs(keys) do
-    press(k, 6, 30); adv(14)
-    mark(string.format("after%d(%s) %s", i, k, head()))
+  mark(string.format("wait=%d keys=%s", wait, tostring(plan.seq)))
+  for c in tostring(plan.seq):gmatch(".") do
+    press(c, 6, 26); adv(10)
+    mark(string.format("after(%s) %s", c, head()))
   end
-  adv(140)
+  adv(160)
   client.screenshot(dir .. "r.png")
   mark("sram_final " .. head() .. " disp=" .. disp())
   savestate.save(dir .. "r.state")
