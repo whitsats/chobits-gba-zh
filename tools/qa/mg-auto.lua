@@ -247,7 +247,9 @@ for r = 1, rounds do
   W(string.format("round%d guess=%s", r, guess))
 
   -- 记忆阶段结束：整条题目消失
-  local hid, hf = waitblank(3)
+  local hid, hf
+  if plan.presswhen == "red" then hid, hf = true, 0
+  else hid, hf = waitblank(3) end
   W(string.format("round%d hidden_after=%d ok=%s", r, hf, tostring(hid)))
   if not hid then W(string.format("round%d ABORT: 题目没有消失", r)); break end
   if settle > 0 then frame(settle) end

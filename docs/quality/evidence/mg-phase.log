@@ -1,0 +1,10 @@
+question read at frame 100
+hidden after 60
+pressed, t=112
+f=   0 phase=B filled=1 BG3HOFS=0001
+f= 460 phase=G filled=8 BG3HOFS=0001
+f= 570 phase=B filled=0 BG3HOFS=0001
+f= 940 phase=R filled=8 BG3HOFS=0001
+f= 990 phase=B filled=1 BG3HOFS=0001
+f=1570 phase=G filled=8 BG3HOFS=0001
+f=1790 phase=B filled=1 BG3HOFS=0001
