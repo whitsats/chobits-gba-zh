@@ -1,0 +1,28 @@
+obj14 y=112 x=96 tile=08b attr=518c
+obj24 y=112 x=96 tile=098 attr=00d6
+obj33 y=134 x=16 tile=011 attr=c6ee
+obj35 y=126 x=80 tile=011 attr=c706
+obj37 y=126 x=16 tile=020 attr=c705
+obj38 y=131 x=80 tile=014 attr=c6ec
+obj39 y=136 x=80 tile=019 attr=c721
+obj40 y=138 x=16 tile=010 attr=c71a
+obj41 y=138 x=144 tile=020 attr=c71e
+obj42 y=113 x=144 tile=00c attr=c740
+obj43 y=136 x=16 tile=009 attr=c730
+obj44 y=136 x=16 tile=01d attr=c734
+obj45 y=149 x=80 tile=017 attr=d73a
+obj46 y=149 x=16 tile=010 attr=d73c
+obj49 y=124 x=80 tile=0c9 attr=e79d
+obj50 y=124 x=16 tile=0d9 attr=e79f
+obj51 y=128 x=144 tile=0c9 attr=e78a
+obj52 y=128 x=144 tile=0d8 attr=e78a
+obj53 y=125 x=16 tile=0cc attr=e786
+obj54 y=138 x=16 tile=0cc attr=f7c9
+obj55 y=149 x=80 tile=0cf attr=f7a0
+obj56 y=149 x=16 tile=0ca attr=f7a2
+bg1 16: 087 088 089 08a 08b 08b 08b 08b 08b 08b 08b 08b 08b 08b 08b 08b 08a 089 088 087
+bg1 17: 091 092 093 094 095 095 095 095 095 095 095 095 095 095 095 095 094 093 092 091
+bg1 18: 09b 09c 09d 09e 09f 09f 09f 09f 09f 09f 09f 09f 09f 09f 09f 09f 09e 09d 09c 09b
+bg2 16: 000 267 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 27d 000
+bg2 17: 000 267 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 27d 000
+bg2 18: 000 267 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 27d 000
