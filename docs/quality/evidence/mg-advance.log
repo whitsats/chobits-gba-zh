@@ -1,0 +1,32 @@
+== start disp=1740
+  ...i=10 disp=1740
+  ...i=20 disp=1740
+  ...i=30 disp=1740
+  ...i=40 disp=1740
+  ...i=50 disp=1740
+  ...i=60 disp=1740
+end disp=1740
+== start disp=1760
+ 1 A disp=1560 (was 1760)
+16 A disp=3560 (was 1560)
+17 A disp=1760 (was 3560)
+  ...i=20 disp=1760
+23 A disp=7760 (was 1760)
+24 A disp=1740 (was 7760)
+  ...i=40 disp=1740
+52 A disp=7760 (was 1740)
+53 A disp=1740 (was 7760)
+  ...i=60 disp=1740
+70 A disp=1760 (was 1740)
+78 A disp=1340 (was 1760)
+79 A disp=1760 (was 1340)
+  ...i=80 disp=1760
+  ...i=100 disp=1760
+107 A disp=1740 (was 1760)
+108 A disp=1760 (was 1740)
+109 A disp=7760 (was 1760)
+110 A disp=1740 (was 7760)
+119 A disp=7760 (was 1740)
+120 A disp=1740 (was 7760)
+  ...i=120 disp=1740
+end disp=1740
