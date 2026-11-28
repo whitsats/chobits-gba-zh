@@ -1,54 +1,67 @@
--- mg-phase.lua：记录一次"按对一轮"之后画面的相位序列，用来把按键时机挂到状态量上。
+-- mg-phase.lua：单键相位标定。间隔固定，只按"第 1 格"的字母，偏移 d 相对开拍信号（OAM 精灵出现）。
+-- 每档记录：slot1 颜色、结果帧是否仍有计数精灵（排除演示重放）、SENT 键数。
 local dir="D:/Code/Chobits/gba/local/full-qa/mg/"
-local f=assert(io.open(dir.."phase.log","w"))
+local f=assert(io.open(dir.."phase.log","a"))
 local function W(s) f:write(s.."\n"); f:flush() end
-local MAP,CHR=0xE000,0x8000
-local function glyph(x0,y0)
+local FR=0
+local function ff(n) for i=1,n do emu.frameadvance(); FR=FR+1 end end
+local function press(k,h,r) for i=1,h do joypad.set({[k]=true}); emu.frameadvance(); FR=FR+1 end
+  for i=1,r do joypad.set({}); emu.frameadvance(); FR=FR+1 end end
+local function bgpx(bg,x,y)
+  local cnt=memory.read_u16_le(0x04000008+bg*2)
+  local map=((cnt>>8)&0x1f)*0x800; local chr=((cnt>>2)&0xf)*0x4000
   local hofs=memory.read_u16_le(0x04000024); local vofs=memory.read_u16_le(0x04000026)
-  local o={}
-  for dy=0,11 do for dx=0,11 do
-    local mx=(x0+dx+hofs)%512; local my=(y0+dy+vofs)%512
-    local ent=memory.read_u16_le(MAP+((my//8)*32+(mx//8))*2,"VRAM")
-    local px,py=mx%8,my%8
-    local b=memory.read_u8(CHR+(ent&0x3FF)*32+py*4+(px//2),"VRAM")
-    o[#o+1]=string.format("%x",(px%2==0) and (b&0xF) or ((b>>4)&0xF))
-  end end
-  return table.concat(o)
+  local mx=(x+hofs)%512; local my=(y+vofs)%512
+  local ent=memory.read_u16_le(map+(((my//8)%32)*32+(mx//8)%32)*2,"VRAM")
+  local tx,ty=mx%8,my%8
+  local b=memory.read_u8(chr+(ent&0x3FF)*32+ty*4+(tx//2),"VRAM")
+  return (tx%2==0) and (b&0xF) or ((b>>4)&0xF)
 end
-local function bar() local g={} for i=0,7 do g[i]=glyph(59+15*i,134) end return g end
-local function allf(g) for i=0,7 do if g[i]:match("^0+$") then return false end end return true end
-local function filled(g) local n=0 for i=0,7 do if not g[i]:match("^0+$") then n=n+1 else break end end return n end
-local function green(g) for i=0,7 do for c in g[i]:gmatch("%x") do if tonumber(c,16)>6 then return true end end end return false end
-local function state()
-  local g=bar()
-  local cls="B"
-  if allf(g) then cls = green(g) and "G" or "R" end
-  return cls, filled(g)
+local function glyph(x0,y0) local o={} for dy=0,11 do for dx=0,11 do o[#o+1]=string.format("%x",bgpx(3,x0+dx,y0+dy)) end end return table.concat(o) end
+local function blank(g) return g:match("^0+$")~=nil end
+local function norm(g) local v,o2={},{} for c in g:gmatch("%x") do if c~="0" and not v[c] then v[c]=true end end
+  for c in pairs(v) do o2[#o2+1]=c end table.sort(o2)
+  local r={} for i,c in ipairs(o2) do r[c]=string.format("%x",i) end
+  return (g:gsub("%x",function(c) if c=="0" then return "0" end return r[c] end)) end
+local TA="222111122220221111112220221122112220211222211220211222211220211111111220211111111220211222211220211222211220211222211220222222222200000000000000"
+local TB="211111112220211111111220211222211220211222211220211111112220211111111220211222211220211222211220211111111220211111112220222222222200000000000000"
+local function dist(a,b) local d=0 for i=1,#a do if a:sub(i,i)~=b:sub(i,i) then d=d+1 end end return d end
+local function cls(g) local m=norm(g) local da,db=dist(m,TA),dist(m,TB)
+  if da<db and da<=36 then return "A" end if db<=da and db<=36 then return "B" end return "?" end
+local function color(x0,y0) local red,grn=0,0
+  for dy=0,11 do for dx=0,11 do local v=bgpx(3,x0+dx,y0+dy)
+    if v>0 and v<=6 then red=red+1 elseif v>=7 then grn=grn+1 end end end
+  if red==0 and grn==0 then return "." end return red>=grn and "R" or "G" end
+local function slot(i) local x=59+15*i; local g=glyph(x,134)
+  if blank(g) then return ".","." end return cls(g), color(x,134) end
+local function readbar() local a,b="","" for i=0,7 do local c,k=slot(i); a=a..c; b=b..k end return a,b end
+local function oamfind(px,py) for i=0,127 do local a=i*8
+  local y=memory.read_u16_le(a,"OAM")&0xff; local x=memory.read_u16_le(a+2,"OAM")&0x1ff
+  if x==px and y==py then return memory.read_u16_le(a+4,"OAM")&0x3ff end end return -1 end
+client.speedmode(0); client.SetSoundOn(false)
+savestate.load(dir.."live-1b40.state"); ff(20)
+for i=1,6 do press("A",5,120) end
+W(string.format("== run start f=%d", FR))
+for _,d in ipairs({0,6,12,18,24,30}) do
+  -- 等演示满 8 格
+  local seq,wt=nil,0
+  while wt<4000 do local s=readbar(); if s:find("^[AB]+$") and #s==8 then seq=s break end ff(8); wt=wt+8 end
+  if not seq then W(string.format("d=%d no demo f=%d bar=%s", d, FR, (readbar()))) break end
+  -- 等开拍信号（计数精灵出现）
+  local w=0
+  while w<1200 do if oamfind(226,22)>0 then break end ff(2); w=w+2 end
+  local open=FR
+  local t1,t2=oamfind(215,22),oamfind(226,22)
+  W(string.format("d=%d open_f=%d ctr=%d,%d seq=%s", d, open, t1, t2, seq))
+  ff(d)
+  local c=seq:sub(1,1)
+  W(string.format("d=%d SENT=%s (1 key) press_f=%d (+%d)", d, c, FR, FR-open))
+  press(c,2,2)
+  ff(90)
+  local g,col=slot(0)
+  local r1,r2=oamfind(215,22),oamfind(226,22)
+  W(string.format("d=%d slot1 letter=%s color=%s ctr_at_result=%d,%d (sprites %s)", d, g, col, r1, r2, (r1>0 and r2>0) and "PRESENT" or "GONE"))
+  client.screenshot(dir..string.format("ph-d%02d.png", d))
 end
-local function frame(n) for i=1,n do emu.frameadvance() end end
-
-savestate.load(dir.."s09.state"); frame(10)
--- 1) 等红字题目
-local n=0
-while n<1200 do local c=state(); if c=="R" then break end; frame(20); n=n+20 end
--- 读题
-local g={} for i=0,7 do g[i]=glyph(59+15*i,134) end
-W("question read at frame "..n)
--- 2) 等消失
-local m=0 while m<1200 do local c=state(); if c~="R" then break end; frame(20); m=m+20 end
-W("hidden after "..m)
--- 3) 按已知序列 AABBAABB
-local seq="AABBAABB"; local t=0
-for c in seq:gmatch(".") do
-  joypad.set({[c]=true}); frame(4); joypad.set({}); frame(10); t=t+14
-end
-W("pressed, t="..t)
--- 4) 采样 3000 帧，记录相位
-local last= nil
-for i=0,300 do
-  local c,fl=state()
-  local hofs=memory.read_u16_le(0x04000024)
-  if c~=last then W(string.format("f=%4d phase=%s filled=%d BG3HOFS=%04x", i*10, c, fl, hofs)); last=c end
-  frame(10)
-end
-f:close(); client.exit()
+W(string.format("== run end f=%d", FR))
+W("done"); client.exit()

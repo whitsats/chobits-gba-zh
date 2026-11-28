@@ -1,0 +1,31 @@
+question read at frame 100
+hidden after 60
+pressed, t=112
+f=   0 phase=B filled=1 BG3HOFS=0001
+f= 460 phase=G filled=8 BG3HOFS=0001
+f= 570 phase=B filled=0 BG3HOFS=0001
+f= 940 phase=R filled=8 BG3HOFS=0001
+f= 990 phase=B filled=1 BG3HOFS=0001
+f=1570 phase=G filled=8 BG3HOFS=0001
+f=1790 phase=B filled=1 BG3HOFS=0001
+== run start f=770
+d=0 open_f=1094 ctr=700,684 seq=AABBAABB
+d=0 SENT=A (1 key) press_f=1094 (+0)
+d=0 slot1 letter=A color=G ctr_at_result=700,-1 (sprites GONE)
+d=6 open_f=1524 ctr=700,700 seq=AABBAABB
+d=6 SENT=A (1 key) press_f=1530 (+6)
+d=6 slot1 letter=A color=G ctr_at_result=700,700 (sprites PRESENT)
+d=12 open_f=1624 ctr=700,700 seq=AABBAABB
+d=12 SENT=A (1 key) press_f=1636 (+12)
+d=12 slot1 letter=B color=R ctr_at_result=-1,-1 (sprites GONE)
+d=18 open_f=2206 ctr=700,684 seq=BBAABBAA
+d=18 SENT=B (1 key) press_f=2224 (+18)
+d=18 slot1 letter=B color=G ctr_at_result=700,-1 (sprites GONE)
+d=24 open_f=2630 ctr=700,698 seq=BBAABBAA
+d=24 SENT=B (1 key) press_f=2654 (+24)
+d=24 slot1 letter=B color=G ctr_at_result=700,700 (sprites PRESENT)
+d=30 open_f=2748 ctr=700,700 seq=BBAABBAA
+d=30 SENT=B (1 key) press_f=2778 (+30)
+d=30 slot1 letter=? color=R ctr_at_result=-1,-1 (sprites GONE)
+== run end f=2872
+done

@@ -1,0 +1,10 @@
+base f=770 lvsig=00036c5f bar=AABBA...
+r1 window f=1146 ctr=700,684 seq=AABBAABB b557=2 b558=63 lvsig=00036c5f
+r1 SENT=AABBAABB (8 keys) end_f=1386
+r1 after f=1546 bar=AABBAABB col=RGGGGGGG greens=7 ctr=700,700 b557=2 b558=63 lvsig=00036c5f
+r2 window f=2258 ctr=700,684 seq=BBAABBAA b557=2 b558=62 lvsig=00036c5f
+r2 SENT=BBAABBAA (8 keys) end_f=2498
+r2 after f=2658 bar=BBAABBAA col=RGGGGGGG greens=7 ctr=700,700 b557=2 b558=62 lvsig=00036c5f
+r3 no demo f=6858 bar=?????...
+final f=6858 lvsig=00036c5f bar=?????...
+done
