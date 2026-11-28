@@ -100,6 +100,9 @@ h1 .jp { display: block; margin-top: 14px; font-size: clamp(1.05rem, 2.2vw, 1.35
 .work h3 span { display: block; font: 11px/1.9 var(--mono); letter-spacing: .14em; color: var(--accent-dark); }
 .work p { font-size: .9rem; color: var(--muted); margin-top: .45em; }
 .work p b { color: var(--ink); font-weight: 600; }
+.src { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--line); font: 12px/1.9 var(--mono); color: var(--muted); }
+.src b { color: var(--ink); font-weight: 600; letter-spacing: .04em; }
+.src a { color: var(--accent-dark); }
 
 /* 下载 */
 .download { background: var(--wash); border: 1px solid var(--line); padding: 26px 28px; }
@@ -344,6 +347,7 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
           <p>日版 ROM 里有一段未压缩的 Shift-JIS 剧本区，位于 <code>0x4ee00–0x84e72</code>：字符串以 NUL 结尾、按 4 字节对齐。整段扫描出 10,447 条候选（≥4 字，194,950 字节），再按指针表与调用点筛出真正会被引擎读取的 7,037 条主线／系统文本。</p>
           <p>改写时按日文原句的占位长度落位：能原地替换的就地写 6,223 条；原句太短、中文放不下的迁移 814 条到空槽并改指针。最终溢出 0 条。另有 172 条剧本在旧流程里丢了原版控制符（换行、停顿、立绘切换），这一版逐条补回，并用静态检查确认没有空槽与越界。</p>
           <div class="facts"><span>10,447 条候选</span><span>7,037 条写入</span><span>就地 6,223</span><span>迁移 814</span><span>补回 172 条控制符</span></div>
+          <p class="src"><b>原始记录</b>　<a href="https://github.com/whitsats/chobits-gba-zh/blob/master/docs/HANDOFF.md">docs/HANDOFF.md</a> · <a href="https://github.com/whitsats/chobits-gba-zh/blob/master/docs/plans/2026-11-26-localization.md">docs/plans/2026-11-26-localization.md</a> · <a href="https://github.com/whitsats/chobits-gba-zh/blob/master/tools/text_scan.py">tools/text_scan.py</a></p>
         </div>
       </article>
 
@@ -353,6 +357,7 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
           <p>这个引擎不是按码表查字，而是从固定地址取 12×12 字模。所以不能新开一块字库，只能复用原字库的记录：一共写入 1,833 个字模。中文字形来自缝合像素字体 <b>Fusion Pixel</b>（OFL-1.1），用它的原生设计尺寸——正文 12 px、胶囊按钮 10 px、按下态 8 px，而不是把同一份字形缩来缩去。</p>
           <p>早期版本整部文本画在 3 号色上，笔画比原版假名细，屏幕上发虚。改成原版 12×12 字库惯用的 2 号色后，笔画重量才和日文一致。存档气泡里曾残留一个 2 px 的粉色小点：旧字形重涂只覆盖「仍是白色」的像素，原版「はい」的尾笔正好落在面板接缝上；后来按整行白面板范围擦除，接缝两侧补到边。</p>
           <div class="facts"><span>1,833 个字模</span><span>Fusion Pixel 12/10/8 px</span><span>2 号色笔画</span></div>
+          <p class="src"><b>原始记录</b>　<a href="https://github.com/whitsats/chobits-gba-zh/blob/master/docs/analysis/acceptance-report.md">docs/analysis/acceptance-report.md</a> · <a href="https://github.com/whitsats/chobits-gba-zh/blob/master/docs/quality/2026-11-28-acceptance-report.md">docs/quality/2026-11-28-acceptance-report.md</a> · <a href="https://github.com/whitsats/chobits-gba-zh/blob/master/tools/font.py">tools/font.py</a></p>
         </div>
       </article>
 
@@ -362,6 +367,7 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
           <p>界面文字不全是文本，很多是烘在图块里的：标题 logo、版权行、姓名输入标签、日期牌与时段牌、地图店招、存读档胶囊按钮、CG 鉴赏详情页。这些按 4bpp 图块重绘，并把容量卡在原图块的字节预算内（例如标题 logo 2,110 B，预算 2,590 B）。</p>
           <p>踩得最深的一个坑：存/读档气泡的图块是从压缩块 <code>0x6E4E40</code> 上传到 VRAM 的。只改解压后的图集，进游戏会被压缩块重新覆盖，看起来像「补丁没生效」。正确做法是同时改写压缩块里的副本，两边都改才稳定。</p>
           <div class="facts"><span>4bpp 图块</span><span>图集 + 压缩块双写</span><span>logo 2,110 / 2,590 B</span></div>
+          <p class="src"><b>原始记录</b>　<a href="https://github.com/whitsats/chobits-gba-zh/blob/master/docs/analysis/interface-force-attempts.md">docs/analysis/interface-force-attempts.md</a> · <a href="https://github.com/whitsats/chobits-gba-zh/blob/master/tools/tiles4.py">tools/tiles4.py</a> · <a href="https://github.com/whitsats/chobits-gba-zh/blob/master/tools/ui_tiles.py">tools/ui_tiles.py</a></p>
         </div>
       </article>
 
@@ -371,6 +377,7 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
           <p>整个汉化由仓库内的构建脚本生成：读取干净日版、定位槽位、写入文本与图块、重新压缩，最后做覆盖率、控制符、空槽和越界检查。相同输入的两次构建逐字节一致；把产物与日版做差分得到 380,368 字节的 IPS，再把 IPS 打回干净日版，得到的文件与构建产物逐字节相同。</p>
           <p>发布物因此只有补丁：ROM 本体受版权保护，不进仓库、不进 Release。一键工具会先校验原盘 SHA-256，再校验成品 SHA-256，任何一步不符都不会写出文件。</p>
           <div class="facts"><span>逐字节可复现</span><span>IPS 380,368 B</span><span>双端哈希校验</span></div>
+          <p class="src"><b>原始记录</b>　<a href="https://github.com/whitsats/chobits-gba-zh/blob/master/tools/build.py">tools/build.py</a> · <a href="https://github.com/whitsats/chobits-gba-zh/blob/master/tools/ips.py">tools/ips.py</a> · <a href="https://github.com/whitsats/chobits-gba-zh/blob/master/dist/README.md">dist/README.md</a> · <a href="https://github.com/whitsats/chobits-gba-zh/blob/master/dist/SHA256SUMS">dist/SHA256SUMS</a></p>
         </div>
       </article>
 
@@ -380,6 +387,7 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
           <p>验收跑在 BizHawk（mGBA 核心）上：Lua 脚本逐帧读 WRAM／SRAM、按攻略表走路、在小游戏里读字符块并回放按键。30 格验收矩阵（尾声 1–10 的自然解锁 × 晨练 Lv 1–20）最终是 <b>23 pass / 0 fail / 7 未覆盖</b>：Lv 1–20 每级两组各 16/16，从第 5 天连续推进到第 14 天并在满级结算后回到主线；尾声 8、9、10 用四局完整通关的存档字段与章节回顾逐行确认。</p>
           <p>没做到的部分也照实写：尾声 1–7 对应 <code>SRAM 0x30</code> 的 bit0–6，受控写入能点亮，但在 ROM 里没找到自然写入源，现有全部自然路线都没有写过这几位。所以矩阵里它们是「未覆盖」，不是「通过」。</p>
           <div class="facts"><span>BizHawk + Lua</span><span>23 / 30 pass</span><span>0 fail</span><span>7 未覆盖</span></div>
+          <p class="src"><b>原始记录</b>　<a href="https://github.com/whitsats/chobits-gba-zh/blob/master/docs/quality/2026-11-28-acceptance-report.md">验收报告</a> · <a href="https://github.com/whitsats/chobits-gba-zh/blob/master/docs/quality/2026-11-28-acceptance-matrix.md">验收矩阵（30 格）</a> · <a href="https://github.com/whitsats/chobits-gba-zh/blob/master/docs/quality/2026-11-28-handover.md">交接</a> · <a href="https://github.com/whitsats/chobits-gba-zh/tree/master/docs/quality/evidence">逐帧日志与截图</a></p>
         </div>
       </article>
     </div>
@@ -434,6 +442,7 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
       <dt>v0.9.1</dt><dd><b>确认气泡</b>：「是／否」两态重绘，含压缩块内副本。</dd>
       <dt>v0.9.0</dt><dd><b>首个可打补丁版本</b>：7,037 条文本、1,833 个字模、标题与姓名输入与 HUD 图块。</dd>
     </dl>
+    <p class="src" style="max-width:none"><b>原始记录</b>　<a href="https://github.com/whitsats/chobits-gba-zh/blob/master/dist/README.md">dist/README.md</a> · <a href="https://github.com/whitsats/chobits-gba-zh/blob/master/dist/SHA256SUMS">SHA256SUMS</a> · <a href="https://github.com/whitsats/chobits-gba-zh/commits/master">提交历史</a></p>
   </section>
 </main>
 
