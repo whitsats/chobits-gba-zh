@@ -1,0 +1,62 @@
+# Original cleared save, normal menu input
+load original-title-a-opened 1665
+gallery-v095-list 1921
+CG 001 date=6 place=96 id=96 1971
+gallery-v095-detail001 1971
+CG 002 date=6 place=96 id=96 2131
+gallery-v095-detail002 2131
+CG 003 date=6 place=96 id=96 2291
+CG 004 date=6 place=96 id=96 2451
+CG 005 date=6 place=96 id=96 2611
+CG 006 date=6 place=96 id=96 2771
+CG 007 date=6 place=96 id=96 2931
+no detail on Select 3091
+CG 009 date=6 place=96 id=96 3202
+CG 010 date=6 place=96 id=96,108 3362
+CG 011 date=6 place=96 id=96,108 3522
+CG 012 date=6 place=96 id=96,108 3682
+CG 013 date=6 place=96 id=96,108 3842
+CG 014 date=6 place=96 id=96,108 4002
+CG 015 date=6 place=96 id=96,108 4162
+CG 016 date=6 place=96 id=96,108 4322
+gallery-v095-detail016 4322
+CG 017 date=6 place=96 id=96,108 4482
+CG 018 date=6 place=96 id=96,108 4642
+CG 019 date=6 place=96 id=96,108 4802
+no detail on Select 4962
+CG 021 date=6 place=96 id=96,108 5073
+CG 022 date=6 place=96 id=96,108 5233
+CG 023 date=6 place=96 id=96,108 5393
+CG 024 date=6 place=96 id=96,108 5553
+CG 025 date=6 place=96 id=96,108 5713
+CG 030 date=6 place=96 id=96,108 5873
+CG 031 date=6 place=96 id=96,108 6033
+CG 033 date=6 place=96 id=96,108 6193
+CG 034 date=6 place=96 id=96,108 6353
+CG 040 date=6 place=96 id=96,108 6513
+CG 042 date=6 place=96 id=96,108 6673
+CG 043 date=6 place=96 id=96,108 6833
+CG 063 date=6 place=96 id=96,108 6993
+CG 071 date=6 place=96 id=96,108 7153
+CG 088 date=6 place=96 id=96,108 7313
+CG 090 date=6 place=96 id=96,108 7473
+gallery-v095-detail090 7473
+gallery-v095-dismiss 7682
+gallery-v095-prev 7768
+gallery-v095-return 7934
+passed on 34 selectable CGs 7934
+done 7934
+
+# Separate CG 117 test fixture
+load original-title-a-opened 1665
+fixture CG 1 mem=0300398c flag=11 1665
+fixture CG 2 mem=0300398d flag=11 1665
+fixture CG 8 mem=03003995 flag=11 1665
+fixture CG 90 mem=03003a26 flag=11 1665
+fixture CG 100 mem=03003a04 flag=00 1665
+fixture CG 117 mem=030039f9 flag=00 1665
+gallery-v095-locked-fixture-last 2057
+gallery-v095-detail117 2193
+controlled CG 117 verified id=96,108,120 2193
+gallery-v095-fixture-return 2460
+done 2460

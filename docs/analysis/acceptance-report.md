@@ -1,5 +1,7 @@
 # GBA 简体中文汉化完整验收报告
 
+11 月 28 日交接复核后的判定、分支证据和复测命令见[当前验收报告](../quality/2026-11-28-acceptance-report.md)。
+
 **验收版本：v0.9.4（发布标记日期 2026-11-28）**
 
 **项目：**《ちょびっツ ～アタシだけのヒト～》（AOCJ / CHOBITS-MMV1）
@@ -10,14 +12,15 @@
 
 ## 一、验收结论
 
-**结论：v0.9.4 的已覆盖单机流程通过验收，可作为公开测试版交付；尚不能宣称全路线、全平台、双机联机均已完整验收。**
+**结论：v0.9.4 的已覆盖单机流程通过验收，可作为公开测试版交付。**
 
-- 已有从新游戏起步、经过第 1–14 天、到达结局并返回标题的分段游玩记录；尾声 8、9 经最终选择的两条分支正常解锁。
+- 已从新游戏分段推进至第 14 天结局并返回标题。自然解锁和章节回顾实测覆盖尾声 8、9、10。
+- 默认晨练按第 5–14 天日程完成 Lv 1–20，逐级取得 16/16，确认满级结算后正常返回主线。[逐键日志](../quality/evidence/mg-score-journey.log)
 - 通关后从正常 `Option` 入口进入附加内容，已核对换装、CG 鉴赏、声音鉴赏、章节回顾和通信菜单。CG 鉴赏的详情、翻页及返回已验证，不再仅依赖诊断入口。
 - 用户反馈的存档提示叠字、持有金与金额行重叠、`6000` 补零字形不齐均已修复，并有存档及冷启动读档证据。
 - **按用户要求，标题标志、版权行和标题入口按钮保留日版原样。** 标题上的日文和 `Game Start` / `Data Load` / `Option` 属于明确保留项，不再列为漏译。
 - 当前源码重新构建两次、发布 ROM、干净日版应用 IPS 的结果逐字节相同。已核对 7,037 个剧本条目及 298 项补充文本的成品字节。
-- 尚未实测其余八个尾声的自然解锁路线、真实双机数据传输、GBA 真机与其他模拟器兼容性；也不把文本覆盖检查等同于全部对白人工校译或所有界面无残字证明。
+- 尾声 1–7 的自然解锁待实测。用户确认双机传输和 GBA 真机兼容性免测。本次运行验收环境为 BizHawk 的 mGBA 核心。对白的构建核验和画面抽查范围见当前报告。
 
 ### 验收状态口径
 
@@ -67,19 +70,19 @@
 | F02 | 新游戏与姓名输入 | 通过（运行）；有输入及提交记录，不等于穷举所有可输入字符 | [姓名界面](../../local/full-qa/cold-day1-name.png)、[提交](../../local/full-qa/d01-name-submitted.png) |
 | F03 | 第 1 天教学 | 通过（运行）；公寓教学须按 R，原“反复停住”不是已证实的 ROM 卡死 | [R 教学](../../local/full-qa/fresh-d01-conversation-r.png)、[写档后](../../local/full-qa/fresh-file-key1.png) |
 | F04 | 第 2–14 天行动与日程 | 通过（运行）；攻略选定路线分段推进，非所有地点事件穷举 | [路线续跑](../../local/full-qa/complete-route-continue.log)、[中段](../../local/full-qa/complete-route-middle.log)、[终段](../../local/full-qa/cleanfinish.log) |
-| F05 | 最终选择与结局 | 通过（运行）；覆盖尾声 8、9，其他八个尾声仅静态覆盖 | [最终选择](../../local/full-qa/real-ending-choice.png)、[分支日志](../../local/full-qa/real-endings.log)、[尾声 9](../../local/full-qa/final-primary-episode9.png)、[尾声 8](../../local/full-qa/final-alternate-episode8.png) |
+| F05 | 最终选择与结局 | 通过（运行），覆盖尾声 8、9、10。尾声 1–7 的自然解锁待实测 | [最终选择](../../local/full-qa/real-ending-choice.png) · [存档位和可播行](../quality/2026-11-28-acceptance-matrix.md#22-矩阵) |
 | F06 | 正文与留言履历 | 通过（运行抽查＋静态）；抽查对白及履历标题，不声称全部对白逐帧审核 | [留言履历](../../local/full-qa/history-release.png)；文本核对见第五节 |
 | F07 | 存档、覆盖及完成提示 | 通过（运行）；确认框、写入及“唧，记住了。”可读，无重复叠字 | [0 元](../../local/full-qa/retail-title-save-zero.png)、[6000 元](../../local/full-qa/retail-title-save-6000.png)、[日志](../../local/full-qa/retail-title-save-verify.log) |
 | F08 | 冷启动读档与空槽 | 通过（运行）；0 元、6000 元，读回第 2 天、第 8 天；空槽显示无记录 | [0 元槽位](../../local/full-qa/retail-load-zero-slot.png)、[6000 元槽位](../../local/full-qa/retail-load-6000-slot.png)、[空槽](../../local/full-qa/retail-load-zero-empty.png)、[恢复游戏](../../local/full-qa/retail-load-6000-resumed.png) |
 | F09 | 换装列表 | 通过（运行＋受控状态）；正常入口可进，四页及 16 个已获得名称由服装标志覆盖测试补足 | [正常入口](../../local/full-qa/final-extra-wardrobe.png)、[四页拼图](../../local/wardrobe-qa/wardrobe-pages.png) |
 | F10 | 服装提示 | 通过（受控状态）；逐项覆盖 16 个选项、空态／正文态及未获得遮罩，不等于正常收齐 16 套 | [提示拼图](../../local/wardrobe-qa/hint-sweep.png)、§32 的触发和隔离方法 |
-| F11 | CG 鉴赏 | 通过（运行）；通关后正常入口、详情、翻页、关闭详情及返回 | [列表](../../local/full-qa/final-extra-gallery.png)、[详情](../../local/full-qa/final-extra-gallery-detail.png)、[翻页](../../local/full-qa/final-extra-gallery-2.png)、[返回](../../local/full-qa/final-extra-gallery-return.png) |
+| F11 | CG 鉴赏 | 通过（运行），从正常入口打开详情、翻页、关闭详情并返回 | [列表](../../local/full-qa/release-gallery-01.png) · [详情](../../local/full-qa/release-gallery-detail.png) · [翻页](../../local/full-qa/release-gallery-02.png) · [返回](../../local/full-qa/release-gallery-menu-return.png) |
 | F12 | 附加内容菜单 | 通过（运行）；从原标题 Option 进入五项中文菜单 | [最终标题进入](../../local/full-qa/original-title-a-opened.png)、[菜单](../../local/full-qa/final-extra-menu.png) |
 | F13 | 声音鉴赏 | 通过（运行界面）；中文标题与菜单已取帧，不构成全部曲目听音验收 | [声音鉴赏](../../local/full-qa/final-extra-sound.png) |
 | F14 | 章节回顾 | 通过（运行抽查）；列表及已解锁章节播放有证据，不等于所有尾声自然解锁 | [章节列表](../../local/full-qa/final-extra-episode-9.png)、[章节播放](../../local/full-qa/final-extra-episode-play.png) |
-| F15 | 早操小游戏 | 通过（运行）；Lv 1 两段操作和结果，未证明所有等级／成绩分支 | [操作](../../local/full-qa/aerobic-progress.png)、[结果](../../local/full-qa/mini-result-14.png) |
+| F15 | 早操小游戏 | 通过（运行），默认项目 Lv 1–20 各取得 16/16，确认满级结算后返回主线 | [晨练计分与等级](../quality/2026-11-28-acceptance-report.md#四晨练计分与等级) |
 | F16 | 日期与场景图块 | 通过（运行抽查）；工作日、周末日期及上课、打工、居酒屋店招 | [第 3 天](../../local/full-qa/day3-card-zh.png)、[周六](../../local/full-qa/release-d07-saturday.png)、[周日](../../local/full-qa/release-d08-sunday.png)、[上课](../../local/full-qa/current-study-sign.png)、[打工](../../local/full-qa/current-work-sign.png)、[店招](../../local/full-qa/release-pub-entered-pub.png) |
-| F17 | 通信 | 菜单通过（运行）；实际发送／接收及异常分支待验收 | [通信页](../../local/full-qa/final-extra-link.png)、[发送页取证](../../local/full-qa/extra-comm-send.png)、[接收页取证](../../local/full-qa/extra-comm-receive.png) |
+| F17 | 通信 | 菜单通过（运行），可分享服装和 CG 的收集提示。双机传输免测 | [通信页](../../local/full-qa/report-option-link.png) · [原版提示文本与译文](../../data/translation-extra.jsonl#L38) |
 
 ## 五、文本、字库与构建完整性
 
@@ -133,12 +136,10 @@
 
 | 待验项 | 当前缺口 | 完整关闭所需证据 |
 |---|---|---|
-| 其他八个尾声 | 译文已纳入成品核验，但没有对应自然解锁流程 | 各路线触发条件、分支选项、结局播放、解锁与读档后的结果 |
-| 双机通信 | 已核对菜单；无两端成功交换数据证据 | 两台支持 GBA 联机的设备／模拟器，发送接收成功、取消、断线及数据持久化测试 |
-| 真机与其他模拟器 | 当前主要为 BizHawk mGBA 核心 | GBA／兼容硬件及其他目标模拟器的开机、字形、存读档与关键流程记录 |
+| 尾声 1–7 | 译文已纳入成品核验，各自的自然触发条件待实测 | 各路线触发条件、分支选项、结局播放、解锁与读档后的结果 |
 | 全量语义校译 | 编码／覆盖检查不审查译文自然程度和语义准确性 | 全部译文人工对照、术语一致性和上下文复审记录 |
 | 全事件、全 CG、全服装自然收集 | 有选定路线与受控覆盖，不是全收集存档 | 未覆盖事件和收集条件的自然触发、显示、返回与保存证据 |
-| 小游戏全等级及异常输入 | 现有证据只到早操 Lv 1 两段与结果 | 各等级、成绩边界、失败与重试分支的运行记录 |
+| 小游戏成绩边界与其他项目 | 默认晨练已跑完 Lv 1–20，另有零输入失败对照 | 部分命中、重试和其他晨练项目的运行记录 |
 | 声音完整性 | 有声音鉴赏画面，无全曲听音结论 | 所有目标曲目播放、切换与停止的实际听音验收 |
 
 因此，“完整报告”表示完整披露已完成项、方法、证据和缺口，**不表示把未测试项目改记为通过**。当前版本不应宣传为“全部结局／联机／真机 100% 验收完成”。

@@ -1,0 +1,51 @@
+# Full-score route ending
+load journey-mg-d14-exit 305469
+after Lv 20 0x30=00 0x3f=00 305469
+journey-finish-1-d14-01-map 305669
+save journey-finish-1-d14-01-map 305669
+map schedule=08 phase=00 mode=01 day=07 305669
+save journey-finish-1-d14-02-map 305669
+load journey-finish-1-d14-02-map 305669
+journey-finish-1-d14-02-at-apartment 306547
+journey-finish-1-d14-02-entered-apartment 306708
+save journey-finish-1-d14-02-entered 306708
+route day 14 phase 1: apartment 306708
+journey-finish-1-d14-03-confirm-7 308108
+journey-finish-1-d14-03-confirm-12 309214
+journey-finish-1-d14-03-map 309320
+save journey-finish-1-d14-03-map 309320
+map schedule=05 phase=01 mode=01 day=02 309320
+save journey-finish-1-d14-04-map 309320
+load journey-finish-1-d14-04-map 309320
+journey-finish-1-d14-04-at-minoru 310278
+journey-finish-1-d14-04-entered-minoru 310439
+save journey-finish-1-d14-04-entered 310439
+route day 14 phase 2: minoru 310439
+journey-finish-1-d14-05-confirm-6 311639
+journey-finish-1-d14-05-confirm-12 312945
+journey-finish-1-d14-05-map 313051
+save journey-finish-1-d14-05-map 313051
+map schedule=09 phase=02 mode=01 day=03 313051
+save journey-finish-1-d14-06-map 313051
+load journey-finish-1-d14-06-map 313051
+journey-finish-1-d14-06-at-station 314169
+journey-finish-1-d14-06-entered-station 314330
+save journey-finish-1-d14-06-entered 314330
+route day 14 phase 3: station 314330
+journey-finish-1-d14-07-confirm-8 315930
+journey-finish-1-d14-07-confirm-40 322436
+unlock change 0x30=00 0x3f=01 322575
+journey-finish-1-d14-07-limit 328542
+save journey-finish-1-d14-07-limit 328542
+paused at limit 328542
+ending title 0x30=00 0x3f=01 328542
+journey-finish-title 328542
+save journey-finish-title 328542
+done 328542
+
+# Chapter replay
+load journey-finish-title 328542
+journey-replay-row09 329957
+journey-replay-start09 330139
+epilogue 9 playable 330139
+done 330139

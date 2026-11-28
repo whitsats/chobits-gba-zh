@@ -240,7 +240,7 @@
 {"offset": 635428, "byte_len": 12, "ja": "山谷書店", "zh": "山谷书店"}
 {"offset": 638212, "byte_len": 16, "ja": "ＣＧナンバー", "zh": "CG编号", "fullwidth_ascii": true}
 {"offset": 638228, "byte_len": 12, "ja": "発生時間", "zh": "发生时间"}
-{"offset": 638240, "byte_len": 16, "ja": "｜　発生場所", "zh": "｜　发生地点"}
+{"offset": 638240, "byte_len": 16, "ja": "｜　発生場所", "zh": "发生地点"}
 {"offset": 639360, "byte_len": 16, "ja": "ヒント情報なし", "zh": "没有提示信息"}
 {"offset": 639376, "byte_len": 44, "ja": "３日目の昼によろこんでで＄貰えるかもです！", "zh": "第3天下午在乐意之至＄或许能拿到！", "fullwidth_ascii": true}
 {"offset": 639420, "byte_len": 48, "ja": "４日目の朝に、ガブ城ヶ崎で＄貰えるかもです！", "zh": "第4天早上在咬城崎＄或许能拿到！", "fullwidth_ascii": true}

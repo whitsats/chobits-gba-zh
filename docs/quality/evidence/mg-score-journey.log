@@ -1,0 +1,738 @@
+# v0.9.4 ROM SHA-256 9d1e89b5a2e035d3ed294d2a63822405d61822de029c182b5f8da2ede9960667
+
+# Day 5: journey-mg-d05.log
+f=88886 morning entry confirmed after 17 A presses
+f=90156 cue Lv 1 set 1 note 1 A
+f=90157 hit Lv 1 set 1 score=1 field=02014733
+f=90216 cue Lv 1 set 1 note 2 A
+f=90217 hit Lv 1 set 1 score=2 field=02014733
+f=90268 cue Lv 1 set 1 note 3 B
+f=90269 hit Lv 1 set 1 score=3 field=02014733
+f=90320 cue Lv 1 set 1 note 4 B
+f=90321 hit Lv 1 set 1 score=4 field=02014733
+f=90372 cue Lv 1 set 1 note 5 A
+f=90373 hit Lv 1 set 1 score=5 field=02014733
+f=90424 cue Lv 1 set 1 note 6 A
+f=90425 hit Lv 1 set 1 score=6 field=02014733
+f=90476 cue Lv 1 set 1 note 7 B
+f=90477 hit Lv 1 set 1 score=7 field=02014733
+f=90528 cue Lv 1 set 1 note 8 B
+f=90529 hit Lv 1 set 1 score=8 field=02014733
+f=91267 cue Lv 1 set 2 note 1 B
+f=91268 hit Lv 1 set 2 score=1 field=02014733
+f=91327 cue Lv 1 set 2 note 2 B
+f=91328 hit Lv 1 set 2 score=2 field=02014733
+f=91379 cue Lv 1 set 2 note 3 A
+f=91380 hit Lv 1 set 2 score=3 field=02014733
+f=91431 cue Lv 1 set 2 note 4 A
+f=91432 hit Lv 1 set 2 score=4 field=02014733
+f=91483 cue Lv 1 set 2 note 5 B
+f=91484 hit Lv 1 set 2 score=5 field=02014733
+f=91535 cue Lv 1 set 2 note 6 B
+f=91536 hit Lv 1 set 2 score=6 field=02014733
+f=91587 cue Lv 1 set 2 note 7 A
+f=91588 hit Lv 1 set 2 score=7 field=02014733
+f=91639 cue Lv 1 set 2 note 8 A
+f=91640 hit Lv 1 set 2 score=8 field=02014733
+f=91899 PASS Lv 1 hits=16/16 result=0d display=1b40
+f=92527 cue Lv 2 set 3 note 1 A
+f=92528 hit Lv 2 set 3 score=1 field=02014733
+f=92578 cue Lv 2 set 3 note 2 B
+f=92579 hit Lv 2 set 3 score=2 field=02014733
+f=92621 cue Lv 2 set 3 note 3 A
+f=92622 hit Lv 2 set 3 score=3 field=02014733
+f=92664 cue Lv 2 set 3 note 4 B
+f=92665 hit Lv 2 set 3 score=4 field=02014733
+f=92707 cue Lv 2 set 3 note 5 A
+f=92708 hit Lv 2 set 3 score=5 field=02014733
+f=92750 cue Lv 2 set 3 note 6 B
+f=92751 hit Lv 2 set 3 score=6 field=02014733
+f=92793 cue Lv 2 set 3 note 7 A
+f=92794 hit Lv 2 set 3 score=7 field=02014733
+f=92836 cue Lv 2 set 3 note 8 B
+f=92837 hit Lv 2 set 3 score=8 field=02014733
+f=93458 cue Lv 2 set 4 note 1 B
+f=93459 hit Lv 2 set 4 score=1 field=02014733
+f=93509 cue Lv 2 set 4 note 2 A
+f=93510 hit Lv 2 set 4 score=2 field=02014733
+f=93552 cue Lv 2 set 4 note 3 B
+f=93553 hit Lv 2 set 4 score=3 field=02014733
+f=93595 cue Lv 2 set 4 note 4 A
+f=93596 hit Lv 2 set 4 score=4 field=02014733
+f=93638 cue Lv 2 set 4 note 5 B
+f=93639 hit Lv 2 set 4 score=5 field=02014733
+f=93681 cue Lv 2 set 4 note 6 A
+f=93682 hit Lv 2 set 4 score=6 field=02014733
+f=93724 cue Lv 2 set 4 note 7 B
+f=93725 hit Lv 2 set 4 score=7 field=02014733
+f=93767 cue Lv 2 set 4 note 8 A
+f=93768 hit Lv 2 set 4 score=8 field=02014733
+f=94018 PASS Lv 2 hits=16/16 result=0d display=1b40
+f=94253 complete levels=2 last_level=2 notes=32
+f=94253 done
+# journey-route-d05.log
+journey-route-d05-1-d05-08-saved 108994
+save journey-day06-card 109276
+
+# Day 6: journey-mg-d06.log
+f=110956 morning entry confirmed after 22 A presses
+f=112046 cue Lv 3 set 1 note 1 A
+f=112047 hit Lv 3 set 1 score=1 field=02014733
+f=112091 cue Lv 3 set 1 note 2 B
+f=112092 hit Lv 3 set 1 score=2 field=02014733
+f=112128 cue Lv 3 set 1 note 3 B
+f=112129 hit Lv 3 set 1 score=3 field=02014733
+f=112165 cue Lv 3 set 1 note 4 A
+f=112166 hit Lv 3 set 1 score=4 field=02014733
+f=112202 cue Lv 3 set 1 note 5 A
+f=112203 hit Lv 3 set 1 score=5 field=02014733
+f=112239 cue Lv 3 set 1 note 6 B
+f=112240 hit Lv 3 set 1 score=6 field=02014733
+f=112276 cue Lv 3 set 1 note 7 B
+f=112277 hit Lv 3 set 1 score=7 field=02014733
+f=112313 cue Lv 3 set 1 note 8 A
+f=112314 hit Lv 3 set 1 score=8 field=02014733
+f=112857 cue Lv 3 set 2 note 1 B
+f=112858 hit Lv 3 set 2 score=1 field=02014733
+f=112902 cue Lv 3 set 2 note 2 A
+f=112903 hit Lv 3 set 2 score=2 field=02014733
+f=112939 cue Lv 3 set 2 note 3 A
+f=112940 hit Lv 3 set 2 score=3 field=02014733
+f=112976 cue Lv 3 set 2 note 4 B
+f=112977 hit Lv 3 set 2 score=4 field=02014733
+f=113013 cue Lv 3 set 2 note 5 B
+f=113014 hit Lv 3 set 2 score=5 field=02014733
+f=113050 cue Lv 3 set 2 note 6 A
+f=113051 hit Lv 3 set 2 score=6 field=02014733
+f=113087 cue Lv 3 set 2 note 7 A
+f=113088 hit Lv 3 set 2 score=7 field=02014733
+f=113124 cue Lv 3 set 2 note 8 B
+f=113125 hit Lv 3 set 2 score=8 field=02014733
+f=113369 PASS Lv 3 hits=16/16 result=0d display=1b40
+f=114180 cue Lv 4 set 3 note 1 L
+f=114181 hit Lv 4 set 3 score=1 field=02014733
+f=114240 cue Lv 4 set 3 note 2 R
+f=114241 hit Lv 4 set 3 score=2 field=02014733
+f=114292 cue Lv 4 set 3 note 3 L
+f=114293 hit Lv 4 set 3 score=3 field=02014733
+f=114344 cue Lv 4 set 3 note 4 R
+f=114345 hit Lv 4 set 3 score=4 field=02014733
+f=114396 cue Lv 4 set 3 note 5 B
+f=114397 hit Lv 4 set 3 score=5 field=02014733
+f=114448 cue Lv 4 set 3 note 6 A
+f=114449 hit Lv 4 set 3 score=6 field=02014733
+f=114500 cue Lv 4 set 3 note 7 B
+f=114501 hit Lv 4 set 3 score=7 field=02014733
+f=114552 cue Lv 4 set 3 note 8 A
+f=114553 hit Lv 4 set 3 score=8 field=02014733
+f=115291 cue Lv 4 set 4 note 1 A
+f=115292 hit Lv 4 set 4 score=1 field=02014733
+f=115351 cue Lv 4 set 4 note 2 B
+f=115352 hit Lv 4 set 4 score=2 field=02014733
+f=115403 cue Lv 4 set 4 note 3 A
+f=115404 hit Lv 4 set 4 score=3 field=02014733
+f=115455 cue Lv 4 set 4 note 4 B
+f=115456 hit Lv 4 set 4 score=4 field=02014733
+f=115507 cue Lv 4 set 4 note 5 L
+f=115508 hit Lv 4 set 4 score=5 field=02014733
+f=115559 cue Lv 4 set 4 note 6 R
+f=115560 hit Lv 4 set 4 score=6 field=02014733
+f=115611 cue Lv 4 set 4 note 7 L
+f=115612 hit Lv 4 set 4 score=7 field=02014733
+f=115663 cue Lv 4 set 4 note 8 R
+f=115664 hit Lv 4 set 4 score=8 field=02014733
+f=115923 PASS Lv 4 hits=16/16 result=0d display=1b40
+f=116158 complete levels=2 last_level=4 notes=32
+f=116158 done
+# journey-route-d06.log
+journey-route-d06-1-d06-08-saved 131191
+save journey-day07-card 131473
+
+# Day 7: journey-mg-d07.log
+f=133378 morning entry confirmed after 25 A presses
+f=134540 cue Lv 5 set 1 note 1 A
+f=134541 hit Lv 5 set 1 score=1 field=02014733
+f=134591 cue Lv 5 set 1 note 2 B
+f=134592 hit Lv 5 set 1 score=2 field=02014733
+f=134634 cue Lv 5 set 1 note 3 L
+f=134635 hit Lv 5 set 1 score=3 field=02014733
+f=134677 cue Lv 5 set 1 note 4 R
+f=134678 hit Lv 5 set 1 score=4 field=02014733
+f=134720 cue Lv 5 set 1 note 5 A
+f=134721 hit Lv 5 set 1 score=5 field=02014733
+f=134763 cue Lv 5 set 1 note 6 B
+f=134764 hit Lv 5 set 1 score=6 field=02014733
+f=134806 cue Lv 5 set 1 note 7 L
+f=134807 hit Lv 5 set 1 score=7 field=02014733
+f=134849 cue Lv 5 set 1 note 8 R
+f=134850 hit Lv 5 set 1 score=8 field=02014733
+f=135471 cue Lv 5 set 2 note 1 L
+f=135472 hit Lv 5 set 2 score=1 field=02014733
+f=135522 cue Lv 5 set 2 note 2 R
+f=135523 hit Lv 5 set 2 score=2 field=02014733
+f=135565 cue Lv 5 set 2 note 3 B
+f=135566 hit Lv 5 set 2 score=3 field=02014733
+f=135608 cue Lv 5 set 2 note 4 A
+f=135609 hit Lv 5 set 2 score=4 field=02014733
+f=135651 cue Lv 5 set 2 note 5 L
+f=135652 hit Lv 5 set 2 score=5 field=02014733
+f=135694 cue Lv 5 set 2 note 6 R
+f=135695 hit Lv 5 set 2 score=6 field=02014733
+f=135737 cue Lv 5 set 2 note 7 B
+f=135738 hit Lv 5 set 2 score=7 field=02014733
+f=135780 cue Lv 5 set 2 note 8 A
+f=135781 hit Lv 5 set 2 score=8 field=02014733
+f=136031 PASS Lv 5 hits=16/16 result=0d display=1b40
+f=136587 cue Lv 6 set 3 note 1 L
+f=136588 hit Lv 6 set 3 score=1 field=02014733
+f=136632 cue Lv 6 set 3 note 2 L
+f=136633 hit Lv 6 set 3 score=2 field=02014733
+f=136669 cue Lv 6 set 3 note 3 R
+f=136670 hit Lv 6 set 3 score=3 field=02014733
+f=136706 cue Lv 6 set 3 note 4 R
+f=136707 hit Lv 6 set 3 score=4 field=02014733
+f=136743 cue Lv 6 set 3 note 5 A
+f=136744 hit Lv 6 set 3 score=5 field=02014733
+f=136780 cue Lv 6 set 3 note 6 A
+f=136781 hit Lv 6 set 3 score=6 field=02014733
+f=136817 cue Lv 6 set 3 note 7 B
+f=136818 hit Lv 6 set 3 score=7 field=02014733
+f=136854 cue Lv 6 set 3 note 8 B
+f=136855 hit Lv 6 set 3 score=8 field=02014733
+f=137398 cue Lv 6 set 4 note 1 A
+f=137399 hit Lv 6 set 4 score=1 field=02014733
+f=137443 cue Lv 6 set 4 note 2 A
+f=137444 hit Lv 6 set 4 score=2 field=02014733
+f=137480 cue Lv 6 set 4 note 3 B
+f=137481 hit Lv 6 set 4 score=3 field=02014733
+f=137517 cue Lv 6 set 4 note 4 B
+f=137518 hit Lv 6 set 4 score=4 field=02014733
+f=137554 cue Lv 6 set 4 note 5 L
+f=137555 hit Lv 6 set 4 score=5 field=02014733
+f=137591 cue Lv 6 set 4 note 6 R
+f=137592 hit Lv 6 set 4 score=6 field=02014733
+f=137628 cue Lv 6 set 4 note 7 L
+f=137629 hit Lv 6 set 4 score=7 field=02014733
+f=137665 cue Lv 6 set 4 note 8 R
+f=137666 hit Lv 6 set 4 score=8 field=02014733
+f=137910 PASS Lv 6 hits=16/16 result=0d display=1b40
+f=138145 complete levels=2 last_level=6 notes=32
+f=138145 done
+# journey-route-d07.log
+journey-route-d07-1-d07-08-saved 151440
+save journey-day08-card 151722
+
+# Day 8: journey-mg-d08.log
+f=152802 morning entry confirmed after 14 A presses
+f=154072 cue Lv 7 set 1 note 1 Up
+f=154073 hit Lv 7 set 1 score=1 field=02014733
+f=154132 cue Lv 7 set 1 note 2 Down
+f=154133 hit Lv 7 set 1 score=2 field=02014733
+f=154184 cue Lv 7 set 1 note 3 Up
+f=154185 hit Lv 7 set 1 score=3 field=02014733
+f=154236 cue Lv 7 set 1 note 4 Down
+f=154237 hit Lv 7 set 1 score=4 field=02014733
+f=154288 cue Lv 7 set 1 note 5 A
+f=154289 hit Lv 7 set 1 score=5 field=02014733
+f=154340 cue Lv 7 set 1 note 6 B
+f=154341 hit Lv 7 set 1 score=6 field=02014733
+f=154392 cue Lv 7 set 1 note 7 A
+f=154393 hit Lv 7 set 1 score=7 field=02014733
+f=154444 cue Lv 7 set 1 note 8 B
+f=154445 hit Lv 7 set 1 score=8 field=02014733
+f=155183 cue Lv 7 set 2 note 1 L
+f=155184 hit Lv 7 set 2 score=1 field=02014733
+f=155243 cue Lv 7 set 2 note 2 R
+f=155244 hit Lv 7 set 2 score=2 field=02014733
+f=155295 cue Lv 7 set 2 note 3 L
+f=155296 hit Lv 7 set 2 score=3 field=02014733
+f=155347 cue Lv 7 set 2 note 4 R
+f=155348 hit Lv 7 set 2 score=4 field=02014733
+f=155399 cue Lv 7 set 2 note 5 Up
+f=155400 hit Lv 7 set 2 score=5 field=02014733
+f=155451 cue Lv 7 set 2 note 6 Down
+f=155452 hit Lv 7 set 2 score=6 field=02014733
+f=155503 cue Lv 7 set 2 note 7 Up
+f=155504 hit Lv 7 set 2 score=7 field=02014733
+f=155555 cue Lv 7 set 2 note 8 Down
+f=155556 hit Lv 7 set 2 score=8 field=02014733
+f=155815 PASS Lv 7 hits=16/16 result=0d display=1b40
+f=156443 cue Lv 8 set 3 note 1 Up
+f=156444 hit Lv 8 set 3 score=1 field=02014733
+f=156494 cue Lv 8 set 3 note 2 Down
+f=156495 hit Lv 8 set 3 score=2 field=02014733
+f=156537 cue Lv 8 set 3 note 3 L
+f=156538 hit Lv 8 set 3 score=3 field=02014733
+f=156580 cue Lv 8 set 3 note 4 R
+f=156581 hit Lv 8 set 3 score=4 field=02014733
+f=156623 cue Lv 8 set 3 note 5 Up
+f=156624 hit Lv 8 set 3 score=5 field=02014733
+f=156666 cue Lv 8 set 3 note 6 Down
+f=156667 hit Lv 8 set 3 score=6 field=02014733
+f=156709 cue Lv 8 set 3 note 7 L
+f=156710 hit Lv 8 set 3 score=7 field=02014733
+f=156752 cue Lv 8 set 3 note 8 R
+f=156753 hit Lv 8 set 3 score=8 field=02014733
+f=157374 cue Lv 8 set 4 note 1 B
+f=157375 hit Lv 8 set 4 score=1 field=02014733
+f=157425 cue Lv 8 set 4 note 2 A
+f=157426 hit Lv 8 set 4 score=2 field=02014733
+f=157468 cue Lv 8 set 4 note 3 Down
+f=157469 hit Lv 8 set 4 score=3 field=02014733
+f=157511 cue Lv 8 set 4 note 4 Up
+f=157512 hit Lv 8 set 4 score=4 field=02014733
+f=157554 cue Lv 8 set 4 note 5 B
+f=157555 hit Lv 8 set 4 score=5 field=02014733
+f=157597 cue Lv 8 set 4 note 6 A
+f=157598 hit Lv 8 set 4 score=6 field=02014733
+f=157640 cue Lv 8 set 4 note 7 Down
+f=157641 hit Lv 8 set 4 score=7 field=02014733
+f=157683 cue Lv 8 set 4 note 8 Up
+f=157684 hit Lv 8 set 4 score=8 field=02014733
+f=157934 PASS Lv 8 hits=16/16 result=0d display=1b40
+f=158169 complete levels=2 last_level=8 notes=32
+f=158169 done
+# journey-route-d08.log
+journey-route-d08-1-d08-08-saved 202066
+save journey-day09-card 202348
+
+# Day 9: journey-mg-d09.log
+f=203653 morning entry confirmed after 17 A presses
+f=204743 cue Lv 9 set 1 note 1 Up
+f=204744 hit Lv 9 set 1 score=1 field=02014733
+f=204788 cue Lv 9 set 1 note 2 Up
+f=204789 hit Lv 9 set 1 score=2 field=02014733
+f=204825 cue Lv 9 set 1 note 3 Down
+f=204826 hit Lv 9 set 1 score=3 field=02014733
+f=204862 cue Lv 9 set 1 note 4 Down
+f=204863 hit Lv 9 set 1 score=4 field=02014733
+f=204899 cue Lv 9 set 1 note 5 A
+f=204900 hit Lv 9 set 1 score=5 field=02014733
+f=204936 cue Lv 9 set 1 note 6 B
+f=204937 hit Lv 9 set 1 score=6 field=02014733
+f=204973 cue Lv 9 set 1 note 7 A
+f=204974 hit Lv 9 set 1 score=7 field=02014733
+f=205010 cue Lv 9 set 1 note 8 B
+f=205011 hit Lv 9 set 1 score=8 field=02014733
+f=205554 cue Lv 9 set 2 note 1 L
+f=205555 hit Lv 9 set 2 score=1 field=02014733
+f=205599 cue Lv 9 set 2 note 2 R
+f=205600 hit Lv 9 set 2 score=2 field=02014733
+f=205636 cue Lv 9 set 2 note 3 L
+f=205637 hit Lv 9 set 2 score=3 field=02014733
+f=205673 cue Lv 9 set 2 note 4 R
+f=205674 hit Lv 9 set 2 score=4 field=02014733
+f=205710 cue Lv 9 set 2 note 5 Down
+f=205711 hit Lv 9 set 2 score=5 field=02014733
+f=205747 cue Lv 9 set 2 note 6 Down
+f=205748 hit Lv 9 set 2 score=6 field=02014733
+f=205784 cue Lv 9 set 2 note 7 Up
+f=205785 hit Lv 9 set 2 score=7 field=02014733
+f=205821 cue Lv 9 set 2 note 8 Up
+f=205822 hit Lv 9 set 2 score=8 field=02014733
+f=206066 PASS Lv 9 hits=16/16 result=0d display=1b40
+f=206877 cue Lv 10 set 3 note 1 Up
+f=206878 hit Lv 10 set 3 score=1 field=02014733
+f=206937 cue Lv 10 set 3 note 2 Right
+f=206938 hit Lv 10 set 3 score=2 field=02014733
+f=206989 cue Lv 10 set 3 note 3 Down
+f=206990 hit Lv 10 set 3 score=3 field=02014733
+f=207041 cue Lv 10 set 3 note 4 Left
+f=207042 hit Lv 10 set 3 score=4 field=02014733
+f=207093 cue Lv 10 set 3 note 5 Up
+f=207094 hit Lv 10 set 3 score=5 field=02014733
+f=207145 cue Lv 10 set 3 note 6 Right
+f=207146 hit Lv 10 set 3 score=6 field=02014733
+f=207197 cue Lv 10 set 3 note 7 Down
+f=207198 hit Lv 10 set 3 score=7 field=02014733
+f=207249 cue Lv 10 set 3 note 8 Left
+f=207250 hit Lv 10 set 3 score=8 field=02014733
+f=207988 cue Lv 10 set 4 note 1 Right
+f=207989 hit Lv 10 set 4 score=1 field=02014733
+f=208048 cue Lv 10 set 4 note 2 Left
+f=208049 hit Lv 10 set 4 score=2 field=02014733
+f=208100 cue Lv 10 set 4 note 3 Right
+f=208101 hit Lv 10 set 4 score=3 field=02014733
+f=208152 cue Lv 10 set 4 note 4 Left
+f=208153 hit Lv 10 set 4 score=4 field=02014733
+f=208204 cue Lv 10 set 4 note 5 A
+f=208205 hit Lv 10 set 4 score=5 field=02014733
+f=208256 cue Lv 10 set 4 note 6 A
+f=208257 hit Lv 10 set 4 score=6 field=02014733
+f=208308 cue Lv 10 set 4 note 7 B
+f=208309 hit Lv 10 set 4 score=7 field=02014733
+f=208360 cue Lv 10 set 4 note 8 B
+f=208361 hit Lv 10 set 4 score=8 field=02014733
+f=208620 PASS Lv 10 hits=16/16 result=0d display=1b40
+f=208855 complete levels=2 last_level=10 notes=32
+f=208855 done
+# journey-route-d09.log
+journey-route-d09-1-d09-08-saved 220276
+save journey-day10-card 220558
+
+# Day 10: journey-mg-d10.log
+f=222238 morning entry confirmed after 22 A presses
+f=223400 cue Lv 11 set 1 note 1 Up
+f=223401 hit Lv 11 set 1 score=1 field=02014733
+f=223451 cue Lv 11 set 1 note 2 Up
+f=223452 hit Lv 11 set 1 score=2 field=02014733
+f=223494 cue Lv 11 set 1 note 3 Down
+f=223495 hit Lv 11 set 1 score=3 field=02014733
+f=223537 cue Lv 11 set 1 note 4 Down
+f=223538 hit Lv 11 set 1 score=4 field=02014733
+f=223580 cue Lv 11 set 1 note 5 Right
+f=223581 hit Lv 11 set 1 score=5 field=02014733
+f=223623 cue Lv 11 set 1 note 6 Right
+f=223624 hit Lv 11 set 1 score=6 field=02014733
+f=223666 cue Lv 11 set 1 note 7 Left
+f=223667 hit Lv 11 set 1 score=7 field=02014733
+f=223709 cue Lv 11 set 1 note 8 Left
+f=223710 hit Lv 11 set 1 score=8 field=02014733
+f=224331 cue Lv 11 set 2 note 1 Left
+f=224332 hit Lv 11 set 2 score=1 field=02014733
+f=224382 cue Lv 11 set 2 note 2 Up
+f=224383 hit Lv 11 set 2 score=2 field=02014733
+f=224425 cue Lv 11 set 2 note 3 Right
+f=224426 hit Lv 11 set 2 score=3 field=02014733
+f=224468 cue Lv 11 set 2 note 4 Down
+f=224469 hit Lv 11 set 2 score=4 field=02014733
+f=224511 cue Lv 11 set 2 note 5 L
+f=224512 hit Lv 11 set 2 score=5 field=02014733
+f=224554 cue Lv 11 set 2 note 6 R
+f=224555 hit Lv 11 set 2 score=6 field=02014733
+f=224597 cue Lv 11 set 2 note 7 L
+f=224598 hit Lv 11 set 2 score=7 field=02014733
+f=224640 cue Lv 11 set 2 note 8 R
+f=224641 hit Lv 11 set 2 score=8 field=02014733
+f=224891 PASS Lv 11 hits=16/16 result=0d display=1b40
+f=225447 cue Lv 12 set 3 note 1 Left
+f=225448 hit Lv 12 set 3 score=1 field=02014733
+f=225492 cue Lv 12 set 3 note 2 Left
+f=225493 hit Lv 12 set 3 score=2 field=02014733
+f=225529 cue Lv 12 set 3 note 3 Right
+f=225530 hit Lv 12 set 3 score=3 field=02014733
+f=225566 cue Lv 12 set 3 note 4 Right
+f=225567 hit Lv 12 set 3 score=4 field=02014733
+f=225603 cue Lv 12 set 3 note 5 Up
+f=225604 hit Lv 12 set 3 score=5 field=02014733
+f=225640 cue Lv 12 set 3 note 6 Up
+f=225641 hit Lv 12 set 3 score=6 field=02014733
+f=225677 cue Lv 12 set 3 note 7 Down
+f=225678 hit Lv 12 set 3 score=7 field=02014733
+f=225714 cue Lv 12 set 3 note 8 Down
+f=225715 hit Lv 12 set 3 score=8 field=02014733
+f=226258 cue Lv 12 set 4 note 1 L
+f=226259 hit Lv 12 set 4 score=1 field=02014733
+f=226303 cue Lv 12 set 4 note 2 L
+f=226304 hit Lv 12 set 4 score=2 field=02014733
+f=226340 cue Lv 12 set 4 note 3 Left
+f=226341 hit Lv 12 set 4 score=3 field=02014733
+f=226377 cue Lv 12 set 4 note 4 Left
+f=226378 hit Lv 12 set 4 score=4 field=02014733
+f=226414 cue Lv 12 set 4 note 5 R
+f=226415 hit Lv 12 set 4 score=5 field=02014733
+f=226451 cue Lv 12 set 4 note 6 R
+f=226452 hit Lv 12 set 4 score=6 field=02014733
+f=226488 cue Lv 12 set 4 note 7 Right
+f=226489 hit Lv 12 set 4 score=7 field=02014733
+f=226525 cue Lv 12 set 4 note 8 Right
+f=226526 hit Lv 12 set 4 score=8 field=02014733
+f=226770 PASS Lv 12 hits=16/16 result=0d display=1b40
+f=227005 complete levels=2 last_level=12 notes=32
+f=227005 done
+# journey-route-d10.log
+journey-route-d10-1-d10-08-saved 239112
+save journey-day11-card 239394
+
+# Day 11: journey-mg-d11.log
+f=241299 morning entry confirmed after 25 A presses
+f=242569 cue Lv 13 set 1 note 1 Up
+f=242570 hit Lv 13 set 1 score=1 field=02014733
+f=242629 cue Lv 13 set 1 note 2 Down
+f=242630 hit Lv 13 set 1 score=2 field=02014733
+f=242681 cue Lv 13 set 1 note 3 Left
+f=242682 hit Lv 13 set 1 score=3 field=02014733
+f=242733 cue Lv 13 set 1 note 4 Right
+f=242734 hit Lv 13 set 1 score=4 field=02014733
+f=242785 cue Lv 13 set 1 note 5 A
+f=242786 hit Lv 13 set 1 score=5 field=02014733
+f=242837 cue Lv 13 set 1 note 6 B
+f=242838 hit Lv 13 set 1 score=6 field=02014733
+f=242889 cue Lv 13 set 1 note 7 B
+f=242890 hit Lv 13 set 1 score=7 field=02014733
+f=242941 cue Lv 13 set 1 note 8 A
+f=242942 hit Lv 13 set 1 score=8 field=02014733
+f=243680 cue Lv 13 set 2 note 1 Right
+f=243681 hit Lv 13 set 2 score=1 field=02014733
+f=243740 cue Lv 13 set 2 note 2 Right
+f=243741 hit Lv 13 set 2 score=2 field=02014733
+f=243792 cue Lv 13 set 2 note 3 Left
+f=243793 hit Lv 13 set 2 score=3 field=02014733
+f=243844 cue Lv 13 set 2 note 4 Left
+f=243845 hit Lv 13 set 2 score=4 field=02014733
+f=243896 cue Lv 13 set 2 note 5 L
+f=243897 hit Lv 13 set 2 score=5 field=02014733
+f=243948 cue Lv 13 set 2 note 6 L
+f=243949 hit Lv 13 set 2 score=6 field=02014733
+f=244000 cue Lv 13 set 2 note 7 R
+f=244001 hit Lv 13 set 2 score=7 field=02014733
+f=244052 cue Lv 13 set 2 note 8 R
+f=244053 hit Lv 13 set 2 score=8 field=02014733
+f=244312 PASS Lv 13 hits=16/16 result=0d display=1b40
+f=244940 cue Lv 14 set 3 note 1 L
+f=244941 hit Lv 14 set 3 score=1 field=02014733
+f=244991 cue Lv 14 set 3 note 2 R
+f=244992 hit Lv 14 set 3 score=2 field=02014733
+f=245034 cue Lv 14 set 3 note 3 A
+f=245035 hit Lv 14 set 3 score=3 field=02014733
+f=245077 cue Lv 14 set 3 note 4 B
+f=245078 hit Lv 14 set 3 score=4 field=02014733
+f=245120 cue Lv 14 set 3 note 5 Up
+f=245121 hit Lv 14 set 3 score=5 field=02014733
+f=245163 cue Lv 14 set 3 note 6 Down
+f=245164 hit Lv 14 set 3 score=6 field=02014733
+f=245206 cue Lv 14 set 3 note 7 Right
+f=245207 hit Lv 14 set 3 score=7 field=02014733
+f=245249 cue Lv 14 set 3 note 8 Left
+f=245250 hit Lv 14 set 3 score=8 field=02014733
+f=245871 cue Lv 14 set 4 note 1 L
+f=245872 hit Lv 14 set 4 score=1 field=02014733
+f=245922 cue Lv 14 set 4 note 2 L
+f=245923 hit Lv 14 set 4 score=2 field=02014733
+f=245965 cue Lv 14 set 4 note 3 Right
+f=245966 hit Lv 14 set 4 score=3 field=02014733
+f=246008 cue Lv 14 set 4 note 4 Right
+f=246009 hit Lv 14 set 4 score=4 field=02014733
+f=246051 cue Lv 14 set 4 note 5 R
+f=246052 hit Lv 14 set 4 score=5 field=02014733
+f=246094 cue Lv 14 set 4 note 6 R
+f=246095 hit Lv 14 set 4 score=6 field=02014733
+f=246137 cue Lv 14 set 4 note 7 Left
+f=246138 hit Lv 14 set 4 score=7 field=02014733
+f=246180 cue Lv 14 set 4 note 8 Left
+f=246181 hit Lv 14 set 4 score=8 field=02014733
+f=246431 PASS Lv 14 hits=16/16 result=0d display=1b40
+f=246666 complete levels=2 last_level=14 notes=32
+f=246666 done
+# journey-route-d11.log
+journey-route-d11-1-d11-08-saved 260193
+save journey-day12-card 260475
+
+# Day 12: journey-mg-d12.log
+f=261555 morning entry confirmed after 14 A presses
+f=262645 cue Lv 15 set 1 note 1 Down
+f=262646 hit Lv 15 set 1 score=1 field=02014733
+f=262690 cue Lv 15 set 1 note 2 Down
+f=262691 hit Lv 15 set 1 score=2 field=02014733
+f=262727 cue Lv 15 set 1 note 3 B
+f=262728 hit Lv 15 set 1 score=3 field=02014733
+f=262764 cue Lv 15 set 1 note 4 B
+f=262765 hit Lv 15 set 1 score=4 field=02014733
+f=262801 cue Lv 15 set 1 note 5 Up
+f=262802 hit Lv 15 set 1 score=5 field=02014733
+f=262838 cue Lv 15 set 1 note 6 Up
+f=262839 hit Lv 15 set 1 score=6 field=02014733
+f=262875 cue Lv 15 set 1 note 7 A
+f=262876 hit Lv 15 set 1 score=7 field=02014733
+f=262912 cue Lv 15 set 1 note 8 A
+f=262913 hit Lv 15 set 1 score=8 field=02014733
+f=263456 cue Lv 15 set 2 note 1 Left
+f=263457 hit Lv 15 set 2 score=1 field=02014733
+f=263501 cue Lv 15 set 2 note 2 Up
+f=263502 hit Lv 15 set 2 score=2 field=02014733
+f=263538 cue Lv 15 set 2 note 3 Right
+f=263539 hit Lv 15 set 2 score=3 field=02014733
+f=263575 cue Lv 15 set 2 note 4 Down
+f=263576 hit Lv 15 set 2 score=4 field=02014733
+f=263612 cue Lv 15 set 2 note 5 A
+f=263613 hit Lv 15 set 2 score=5 field=02014733
+f=263649 cue Lv 15 set 2 note 6 B
+f=263650 hit Lv 15 set 2 score=6 field=02014733
+f=263686 cue Lv 15 set 2 note 7 L
+f=263687 hit Lv 15 set 2 score=7 field=02014733
+f=263723 cue Lv 15 set 2 note 8 R
+f=263724 hit Lv 15 set 2 score=8 field=02014733
+f=263968 PASS Lv 15 hits=16/16 result=0d display=1b40
+f=264779 cue Lv 16 set 3 note 1 Right
+f=264780 hit Lv 16 set 3 score=1 field=02014733
+f=264839 cue Lv 16 set 3 note 2 Up
+f=264840 hit Lv 16 set 3 score=2 field=02014733
+f=264891 cue Lv 16 set 3 note 3 Left
+f=264892 hit Lv 16 set 3 score=3 field=02014733
+f=264943 cue Lv 16 set 3 note 4 Down
+f=264944 hit Lv 16 set 3 score=4 field=02014733
+f=264995 cue Lv 16 set 3 note 5 Right
+f=264996 hit Lv 16 set 3 score=5 field=02014733
+f=265047 cue Lv 16 set 3 note 6 Up
+f=265048 hit Lv 16 set 3 score=6 field=02014733
+f=265099 cue Lv 16 set 3 note 7 Left
+f=265100 hit Lv 16 set 3 score=7 field=02014733
+f=265151 cue Lv 16 set 3 note 8 Down
+f=265152 hit Lv 16 set 3 score=8 field=02014733
+f=265890 cue Lv 16 set 4 note 1 A
+f=265891 hit Lv 16 set 4 score=1 field=02014733
+f=265950 cue Lv 16 set 4 note 2 B
+f=265951 hit Lv 16 set 4 score=2 field=02014733
+f=266002 cue Lv 16 set 4 note 3 L
+f=266003 hit Lv 16 set 4 score=3 field=02014733
+f=266054 cue Lv 16 set 4 note 4 R
+f=266055 hit Lv 16 set 4 score=4 field=02014733
+f=266106 cue Lv 16 set 4 note 5 R
+f=266107 hit Lv 16 set 4 score=5 field=02014733
+f=266158 cue Lv 16 set 4 note 6 L
+f=266159 hit Lv 16 set 4 score=6 field=02014733
+f=266210 cue Lv 16 set 4 note 7 B
+f=266211 hit Lv 16 set 4 score=7 field=02014733
+f=266262 cue Lv 16 set 4 note 8 A
+f=266263 hit Lv 16 set 4 score=8 field=02014733
+f=266522 PASS Lv 16 hits=16/16 result=0d display=1b40
+f=266757 complete levels=2 last_level=16 notes=32
+f=266757 done
+# journey-route-d12.log
+journey-route-d12-1-d12-08-saved 280164
+save journey-day13-card 280446
+
+# Day 13: journey-mg-d13.log
+f=281526 morning entry confirmed after 14 A presses
+f=282688 cue Lv 17 set 1 note 1 A
+f=282689 hit Lv 17 set 1 score=1 field=02014733
+f=282739 cue Lv 17 set 1 note 2 B
+f=282740 hit Lv 17 set 1 score=2 field=02014733
+f=282782 cue Lv 17 set 1 note 3 L
+f=282783 hit Lv 17 set 1 score=3 field=02014733
+f=282825 cue Lv 17 set 1 note 4 R
+f=282826 hit Lv 17 set 1 score=4 field=02014733
+f=282868 cue Lv 17 set 1 note 5 Up
+f=282869 hit Lv 17 set 1 score=5 field=02014733
+f=282911 cue Lv 17 set 1 note 6 Down
+f=282912 hit Lv 17 set 1 score=6 field=02014733
+f=282954 cue Lv 17 set 1 note 7 Left
+f=282955 hit Lv 17 set 1 score=7 field=02014733
+f=282997 cue Lv 17 set 1 note 8 Right
+f=282998 hit Lv 17 set 1 score=8 field=02014733
+f=283619 cue Lv 17 set 2 note 1 Left
+f=283620 hit Lv 17 set 2 score=1 field=02014733
+f=283670 cue Lv 17 set 2 note 2 Right
+f=283671 hit Lv 17 set 2 score=2 field=02014733
+f=283713 cue Lv 17 set 2 note 3 Up
+f=283714 hit Lv 17 set 2 score=3 field=02014733
+f=283756 cue Lv 17 set 2 note 4 Down
+f=283757 hit Lv 17 set 2 score=4 field=02014733
+f=283799 cue Lv 17 set 2 note 5 R
+f=283800 hit Lv 17 set 2 score=5 field=02014733
+f=283842 cue Lv 17 set 2 note 6 L
+f=283843 hit Lv 17 set 2 score=6 field=02014733
+f=283885 cue Lv 17 set 2 note 7 R
+f=283886 hit Lv 17 set 2 score=7 field=02014733
+f=283928 cue Lv 17 set 2 note 8 L
+f=283929 hit Lv 17 set 2 score=8 field=02014733
+f=284179 PASS Lv 17 hits=16/16 result=0d display=1b40
+f=284735 cue Lv 18 set 3 note 1 L
+f=284736 hit Lv 18 set 3 score=1 field=02014733
+f=284780 cue Lv 18 set 3 note 2 R
+f=284781 hit Lv 18 set 3 score=2 field=02014733
+f=284817 cue Lv 18 set 3 note 3 L
+f=284818 hit Lv 18 set 3 score=3 field=02014733
+f=284854 cue Lv 18 set 3 note 4 R
+f=284855 hit Lv 18 set 3 score=4 field=02014733
+f=284891 cue Lv 18 set 3 note 5 Left
+f=284892 hit Lv 18 set 3 score=5 field=02014733
+f=284928 cue Lv 18 set 3 note 6 Right
+f=284929 hit Lv 18 set 3 score=6 field=02014733
+f=284965 cue Lv 18 set 3 note 7 Left
+f=284966 hit Lv 18 set 3 score=7 field=02014733
+f=285002 cue Lv 18 set 3 note 8 Right
+f=285003 hit Lv 18 set 3 score=8 field=02014733
+f=285546 cue Lv 18 set 4 note 1 Up
+f=285547 hit Lv 18 set 4 score=1 field=02014733
+f=285591 cue Lv 18 set 4 note 2 Down
+f=285592 hit Lv 18 set 4 score=2 field=02014733
+f=285628 cue Lv 18 set 4 note 3 A
+f=285629 hit Lv 18 set 4 score=3 field=02014733
+f=285665 cue Lv 18 set 4 note 4 B
+f=285666 hit Lv 18 set 4 score=4 field=02014733
+f=285702 cue Lv 18 set 4 note 5 Up
+f=285703 hit Lv 18 set 4 score=5 field=02014733
+f=285739 cue Lv 18 set 4 note 6 Down
+f=285740 hit Lv 18 set 4 score=6 field=02014733
+f=285776 cue Lv 18 set 4 note 7 A
+f=285777 hit Lv 18 set 4 score=7 field=02014733
+f=285813 cue Lv 18 set 4 note 8 B
+f=285814 hit Lv 18 set 4 score=8 field=02014733
+f=286058 PASS Lv 18 hits=16/16 result=0d display=1b40
+f=286293 complete levels=2 last_level=18 notes=32
+f=286293 done
+# journey-route-d13.log
+journey-route-d13-1-d13-08-saved 299280
+save journey-day14-card 299562
+
+# Day 14: journey-mg-d14.log
+f=300867 morning entry confirmed after 17 A presses
+f=301957 cue Lv 19 set 1 note 1 Up
+f=301958 hit Lv 19 set 1 score=1 field=02014733
+f=302002 cue Lv 19 set 1 note 2 Right
+f=302003 hit Lv 19 set 1 score=2 field=02014733
+f=302039 cue Lv 19 set 1 note 3 Left
+f=302040 hit Lv 19 set 1 score=3 field=02014733
+f=302076 cue Lv 19 set 1 note 4 Down
+f=302077 hit Lv 19 set 1 score=4 field=02014733
+f=302113 cue Lv 19 set 1 note 5 A
+f=302114 hit Lv 19 set 1 score=5 field=02014733
+f=302150 cue Lv 19 set 1 note 6 B
+f=302151 hit Lv 19 set 1 score=6 field=02014733
+f=302187 cue Lv 19 set 1 note 7 A
+f=302188 hit Lv 19 set 1 score=7 field=02014733
+f=302224 cue Lv 19 set 1 note 8 B
+f=302225 hit Lv 19 set 1 score=8 field=02014733
+f=302768 cue Lv 19 set 2 note 1 Down
+f=302769 hit Lv 19 set 2 score=1 field=02014733
+f=302813 cue Lv 19 set 2 note 2 Up
+f=302814 hit Lv 19 set 2 score=2 field=02014733
+f=302850 cue Lv 19 set 2 note 3 A
+f=302851 hit Lv 19 set 2 score=3 field=02014733
+f=302887 cue Lv 19 set 2 note 4 B
+f=302888 hit Lv 19 set 2 score=4 field=02014733
+f=302924 cue Lv 19 set 2 note 5 L
+f=302925 hit Lv 19 set 2 score=5 field=02014733
+f=302961 cue Lv 19 set 2 note 6 R
+f=302962 hit Lv 19 set 2 score=6 field=02014733
+f=302998 cue Lv 19 set 2 note 7 A
+f=302999 hit Lv 19 set 2 score=7 field=02014733
+f=303035 cue Lv 19 set 2 note 8 B
+f=303036 hit Lv 19 set 2 score=8 field=02014733
+f=303280 PASS Lv 19 hits=16/16 result=0d display=1b40
+f=303911 cue Lv 20 set 3 note 1 A
+f=303912 hit Lv 20 set 3 score=1 field=02014733
+f=303956 cue Lv 20 set 3 note 2 B
+f=303957 hit Lv 20 set 3 score=2 field=02014733
+f=303993 cue Lv 20 set 3 note 3 Up
+f=303994 hit Lv 20 set 3 score=3 field=02014733
+f=304030 cue Lv 20 set 3 note 4 Down
+f=304031 hit Lv 20 set 3 score=4 field=02014733
+f=304067 cue Lv 20 set 3 note 5 L
+f=304068 hit Lv 20 set 3 score=5 field=02014733
+f=304104 cue Lv 20 set 3 note 6 Left
+f=304105 hit Lv 20 set 3 score=6 field=02014733
+f=304141 cue Lv 20 set 3 note 7 R
+f=304142 hit Lv 20 set 3 score=7 field=02014733
+f=304178 cue Lv 20 set 3 note 8 Right
+f=304179 hit Lv 20 set 3 score=8 field=02014733
+f=304722 cue Lv 20 set 4 note 1 Left
+f=304723 hit Lv 20 set 4 score=1 field=02014733
+f=304767 cue Lv 20 set 4 note 2 L
+f=304768 hit Lv 20 set 4 score=2 field=02014733
+f=304804 cue Lv 20 set 4 note 3 Right
+f=304805 hit Lv 20 set 4 score=3 field=02014733
+f=304841 cue Lv 20 set 4 note 4 R
+f=304842 hit Lv 20 set 4 score=4 field=02014733
+f=304878 cue Lv 20 set 4 note 5 Up
+f=304879 hit Lv 20 set 4 score=5 field=02014733
+f=304915 cue Lv 20 set 4 note 6 A
+f=304916 hit Lv 20 set 4 score=6 field=02014733
+f=304952 cue Lv 20 set 4 note 7 Down
+f=304953 hit Lv 20 set 4 score=7 field=02014733
+f=304989 cue Lv 20 set 4 note 8 B
+f=304990 hit Lv 20 set 4 score=8 field=02014733
+f=305234 PASS Lv 20 hits=16/16 result=0d display=1b40
+f=305469 complete levels=2 last_level=20 notes=32
+f=305469 done
