@@ -50,7 +50,8 @@ Godot_v4.7.2-stable_win64_console.exe --headless --path port \
 
 ## 素材与超分
 
-真素材来源：`local/port/vram.bin` + `pal.bin`（BizHawk 在 `local/full-qa/mg/n18.state` 上 dump），
+真素材来源：`local/port/vram.bin` + `pal.bin`（BizHawk 在小游戏画面上 dump；当时的 `local/full-qa/mg/n18.state`
+已在 2026-11-28 清理，截图 `n18.png` 与两份 bin 保留，重建方式见验收矩阵 §5.1），
 由 `tools/port/extract_bg.py` 还原 BG 层。
 
 ```bash

@@ -161,7 +161,8 @@ python -B -m tools.build --verify-complete --out local/build/verify-b.gba --repo
 python -B -m tools.ips apply 0623_-_Chobits_-_Atashi_Dake_no_Hito_JP__64Mb.gba dist/chobits-gba-zh-hans.ips local/build/verify-ips.gba
 ```
 
-比较三个 ROM 的 SHA-256，与上表成品值一致即通过。发布目录提供 IPS、校验清单、安装说明和变更记录。参见[校验清单](../../dist/SHA256SUMS)、[安装说明](../../dist/README.md)和[变更记录](../../dist/CHANGELOG.md)。
+比较三个 ROM 的 SHA-256，与上表成品值一致即通过。命令写出的 `local/...` 文件都是一次性产物，
+2026-11-28 清理后需重跑上面的命令生成；入库证据在 `docs/quality/evidence/`，不受影响。发布目录提供 IPS、校验清单、安装说明和变更记录。参见[校验清单](../../dist/SHA256SUMS)、[安装说明](../../dist/README.md)和[变更记录](../../dist/CHANGELOG.md)。
 
 ## 七、覆盖边界
 

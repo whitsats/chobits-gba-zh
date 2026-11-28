@@ -829,6 +829,7 @@ Lua 只调用 `memory.usememorydomain(...)` + `memory.readbyte(...)` 把 EWRAM/I
    即画面是**边按边回显**，不是先给答案文本。
 2. **内存落盘**：`local/analysis/ram_ewram.txt`（256 KB）、`ram_iwram.txt`（32 KB）、
    以及三轮差分 `fb_pre/fb_postA/fb_postB`（IWRAM 32 KB + EWRAM 128 KB）。
+   这些 dump 已在 2026-11-28 清理（见验收矩阵 §5.1），本节结论不依赖文件在手。
 3. **差分结果**：IWRAM 的差异集中在 `0x7BD4–0x7C40`，逐个看是**栈帧**（里面是指向 `0x0200xxxx` 的指针），
    不是答案数组；EWRAM 一侧按 A 与按 B 的差异各 3 千多处，全是动画/计时器噪声。
 4. **定向搜索失败**：在 IWRAM/EWRAM 里按 `[0,1]`、`[1,2]`、`[0x41,0x42]` 等编码找长度 ≥5 的连续数组，

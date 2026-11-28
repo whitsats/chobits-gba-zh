@@ -180,6 +180,26 @@ tail -4 local/full-qa/mg/driver.log
 
 ---
 
+### 5.1 本地产物现状（2026-11-28 清理后）
+
+`local/` 与 `emulator/` 都被 `.gitignore` 排除，从来不进仓库。收尾时删除了可再生的实验中间物，
+入库证据（`docs/quality/evidence/`）不受影响。正文里引用下表路径的旧段落不再能直接打开文件，
+但结论所依据的入库日志与截图仍在，按"再生方式"可重建同名产物。
+
+| 路径 | 现状 | 再生方式 |
+| --- | --- | --- |
+| `local/full-qa/mg/s09.state`（小游戏入口，`DISPCNT=0x1b40`） | **已重新生成**（2026-11-28 校验 `disp=1b40`） | `tools/qa/minigame-play.lua`：从 `f1-f1-d05-044-new-day.state` 纯 A 推至 `0x1b40`，再 `savestate.save` |
+| `local/full-qa/mg/live-1b40.state` | 保留 | 同上 |
+| `local/full-qa/mg/{r.state, live2-prompt.state, route-x1b40.state, verify-prompt.state}` | 保留 | — |
+| `local/full-qa/mg/{n*, w*}.state`、`adv-end.state` | 已删 | `tools/qa/mg-rounds.lua` 的 `mode=probe` 重跑；`adv-end.state` 是早期从标题乱试的中间态，已由 §17 的攻略入口取代 |
+| `local/full-qa/mg/*.bin`（`tm-f*`、`iw-*`、`st-*`、`sc-*`、`s2/s6-f*`、`lr-f*`、`r8a-*` / `r8b-*`） | 已删 | 对应轮次脚本重跑（`tilecheck.lua`、`mg-phase.lua`、`mg-8r.lua`）；关键结论已固化在 `evidence/` |
+| `local/full-qa/mg/n18.state` | 已删（截图 `n18.png` 与 `local/port/vram.bin`、`pal.bin` 保留） | `tools/qa/mg-rounds.lua` 的 `mode=probe` |
+| `local/full-qa/mg/*.lua` 归档探针（`mg-auto-v1.lua`、`watch.lua`、`dump-savebuf.lua`、`tilecheck.lua`、`inputtest*.lua` 等） | 保留 | — |
+| `local/build/verify-*.gba`、`local/acceptance-*.gba`、`patched.gba`、`repro.gba`、`local/full-qa/minigame-proof.gba` | 已删（构建/拷贝的一次性产物） | 各章节给出的 `tools.build`、`tools.ips.py apply`、`Copy-Item` 命令会重新生成 |
+| `local/analysis/ram_*.txt`（内存全量 dump） | 已删 | 用当时的内存转储脚本重跑；相关结论已写进报告正文 |
+
+---
+
 ## 6. 全路线验收状态
 
 | 条件 | 状态 |
@@ -208,7 +228,7 @@ tail -4 local/full-qa/mg/driver.log
 
 | 信号 | 实测 | 依据 |
 | --- | --- | --- |
-| 状态入口 | `s09.state` 是唯一仍停留在小游戏的存档（`DISPCNT=0x1b40`）；`n*.state`、`r.state`、`w*.state` 已被后续 probe 覆盖成地图（`0x1f40`） | `mg-disp.log` |
+| 状态入口 | `s09.state` 是唯一仍停留在小游戏的存档（`DISPCNT=0x1b40`；2026-11-28 重新生成，见 §5.1）；`n*.state`、`r.state`、`w*.state` 已被后续 probe 覆盖成地图（`0x1f40`） | `mg-disp.log` |
 | 揭示耗时 | 从 round 开始约 **720–780 帧**字母条才出满 8 个 | `mg-wait.log` 的 `frames=780` 行 |
 | 输入窗口 | 提示出现后约 **780 帧内**必须按完；再等字母条会被清空（同一状态 36 帧时 OCR=8，780 帧时 OCR=0） | `q1` 与 `w1n` 两次抓取对比 |
 | 一轮被接受 | 序列 `AABBAABB → BBAABBAA`，`DISPCNT` 保持 `1b40` | `mg-chain.log` run6 round1 PASS |
@@ -389,7 +409,7 @@ python -B tools/rom/func_trace.py --rom local/build/v094a.gba \
 `tools/qa/run-route.lua` + `tools/qa/route-policy.lua` → `f*-title.state`；
 `tools/qa/minigame-play.lua` → 进入小游戏（`DISPCNT=0x1b40`）；
 `tools/qa/mg-rounds.lua` 的 `mode=probe` → `n*.state` / `n*.png`。
-**注意**：`n*.state` 会被后续 probe 覆盖，需要固定时先另存；`s09.state` 是目前唯一仍停在小游戏的状态。
+**注意**：`n*.state` 会被后续 probe 覆盖，需要固定时先另存；`s09.state` 是当前唯一仍停在小游戏的状态（2026-11-28 按 §5.1 重新生成）。
 
 ---
 
@@ -407,7 +427,8 @@ python -B tools/rom/func_trace.py --rom local/build/v094a.gba \
 BG0 三帧: 124 124 …（平坦填充，无字母）
 ```
 
-（`local/full-qa/mg/tm-f020.txt`、`tm-f0300.txt`、`tm-f0800.txt`，脚本 `local/full-qa/mg/tilecheck.lua`）
+（`local/full-qa/mg/tm-f020.txt`、`tm-f0300.txt`、`tm-f0800.txt`，脚本 `local/full-qa/mg/tilecheck.lua`；
+这些一次性 dump 已在 2026-11-28 清理，结论不变，重跑方式见 §5.1）
 
 第 800 帧的画面（`tm-f0800.png`）明确显示 `AABBAABB` 八个字母，而同一帧的 tilemap 仍然是
 0x080–0x0B5 的连续序列。**结论：字母不通过 tile id 表达**——tilemap 是静态边框，
@@ -488,7 +509,8 @@ round4 guess=BBAABBAA (read after 40  frames)  hidden_after=180 REJECT（无新�
 
 - **Lv 2–20 仍无 pass**：3 轮连过后画面仍是 `Lv 1`（`auto-r3-accept.png`），
   第 4 轮失败；因此"等级提升前/后 IWRAM 差分"没有触发条件，等级字段仍未定位。
-  已保存每轮前后 IWRAM 快照（`local/full-qa/mg/iw-before-r{1..4}.bin`、`iw-after-r{1..3}.bin`）。
+  已保存每轮前后 IWRAM 快照（`local/full-qa/mg/iw-before-r{1..4}.bin`、`iw-after-r{1..3}.bin`；
+  这些 dump 已在 2026-11-28 清理，见 §5.1。该轮的"0 字节差分"结论不成立，已由 §25 的实际计分证据取代）。
 - 决定性的下一步：第 4 轮必须先拿到"这一轮真正的新题"。做法是把"红字题目出现"与"绿色回放结束"
   两个状态用**调色板区间**严格区分（题目 max index ≤ 6，回放 ≥ 7），读到红字后**再等一次完整隐藏**，
   并把按键时机改为"每次按键后确认回显位置+1"，失败就整轮重来而不是继续按。
@@ -834,7 +856,8 @@ Right+A / A+A / Start+A / Down+A / Up+A / B+A  → 全部仍为 1740
 
 ### 16.4 下一步
 
-从 `local/full-qa/mg/adv-end.state`（`0x1740`，对话中）继续，用 `A` 推进并在出现**选项**时按方向键选择；
+从 `local/full-qa/mg/adv-end.state`（`0x1740`，对话中；该存档已在 2026-11-28 清理，见 §5.1；
+本轮方向已被 §17 的攻略入口取代）继续，用 `A` 推进并在出现**选项**时按方向键选择；
 把 `DISPCNT` 序列（`7760` 对话 / `1340` 日次卡 / `1740`·`1760` 文本 / `1B40` 小游戏）
 写成状态机，直到进入 `1B40`；到达后立刻用 §15 的两条稳定量（`DISPCNT` + BG1 进度区）
 验证"按键是否生效"，再做过关信号与等级字段。
@@ -914,7 +937,7 @@ rounds=3 final lvhash=553bf809
   说明清空并不等于输入开始；在超时的情况下按下的是"还没到你的回合"。
 - **0 字节内存差分**：跳过教学后与跑完三轮后的
   `IWRAM(0x03000000,16K)` 与 `EWRAM(0x02000000,256K)` 全量比对 **0 字节不同**
-  （`local/full-qa/mg/st-iw0.bin` vs `st-iw1.bin`），说明这三轮没有被计分。
+  （`local/full-qa/mg/st-iw0.bin` vs `st-iw1.bin`；两份 dump 已在 2026-11-28 清理，见 §5.1），说明这三轮没有被计分。
 - `lvhash` 恒为 `553bf809`（右上 Lv 框，BG1 区域）。
 
 结论：**读屏这关过了，按键相位这关还没过**。下一步只做一件事：把"输入窗口"的判据从
@@ -944,7 +967,7 @@ rounds=3 final lvhash=553bf809
 
 - 第 2 轮**八位全部回显正确**，`lvhash` 仍是 `553bf809`，左侧进度区 `strip` 恒为 `2977`。
 - 跑完三轮后与开始时的 `IWRAM(16K)`、`EWRAM(256K)` 全量比对：**0 字节不同**
-  （`local/full-qa/mg/sc-iw0.bin` vs `sc-iw1.bin`、`sc-ew0.bin` vs `sc-ew1.bin`）。
+  （`local/full-qa/mg/sc-iw0.bin` vs `sc-iw1.bin`、`sc-ew0.bin` vs `sc-ew1.bin`；这些 dump 已在 2026-11-28 清理，见 §5.1）。
 - 因此：**指令条是"显示/回显面"，不是判定面**。八位全对却没有分数、没有回合计数、
   没有任何内存改动，说明判定不在"条上出现 8 个字母"这件事上。
 
@@ -1267,7 +1290,8 @@ r5..r8 SENT=??? (3 keys)                 ← 红阶段提前结束，未凑满 8
 
 ### 24.3 全域差分（8 回合前后，含首次 SRAM dump）
 
-文件：`local/full-qa/mg/r8a-*.bin`（开始）vs `r8b-*.bin`（结束）。
+文件：`local/full-qa/mg/r8a-*.bin`（开始）vs `r8b-*.bin`（结束）；两份 dump 已在 2026-11-28 清理，重跑命令见
+[交接文档 §5-A](2026-11-28-handover.md)，下表数值是该次产物冻结的记录。
 
 | 域 | 大小 | 变化字节 | 地址样例 | 判断 |
 |---|---|---|---|---|
@@ -1301,7 +1325,7 @@ r5..r8 SENT=??? (3 keys)                 ← 红阶段提前结束，未凑满 8
 - 该次实验未取得等级提升证据。复核结果见 §25。
 - 本轮证据：`evidence/mg-8rounds.log`（r1 f=770..894、r3 f=1638..2004 合规满 8 键；
   r2/r4 invalid；r5–r8 只 3 键）、`evidence/mg-8rounds-final.png`（f≈12864，disp 仍 1b40）、
-  `r8a-sram.bin` vs `r8b-sram.bin`（0 字节差异）。
+  `r8a-sram.bin` vs `r8b-sram.bin`（0 字节差异；dump 已清理，重跑见交接文档 §5-A）。
 - 未发版。
 - 交接给第二位验收者的文档：`docs/quality/2026-11-28-handover.md`，后续复核见 §25。
 
