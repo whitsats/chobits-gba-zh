@@ -1,0 +1,10 @@
+f=770 base bar=AABBA... lvsig=00036c5f ctr=-1,-1
+cfg sp=52 dl=0 f=1146 seq=AABBAABB OPEN_at_f=1146(+256) ctr=700,684
+cfg sp=52 dl=0 SENT=AABBAABB (8 keys)
+cfg sp=52 dl=0 RESULT f=1762 bar=BBA..... colors=RRR..... greens=0 lvsig=00036c5f
+cfg sp=52 dl=52 f=2257 seq=BBAABBAA OPEN_at_f=2257(+255) ctr=700,684
+cfg sp=52 dl=52 SENT=BBAABBAA (8 keys)
+cfg sp=52 dl=52 RESULT f=2925 bar=?????... colors=RRRRR... greens=0 lvsig=00036c5f
+cfg sp=50 dl=26: no instruction f=5985 bar=?????...
+end f=5985 bar=?????... lvsig=00036c5f
+done

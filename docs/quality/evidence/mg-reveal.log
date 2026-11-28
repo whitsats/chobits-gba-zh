@@ -1,0 +1,43 @@
+base f=770 bar=AABBA...
+r1 f=770 bar=AABBA... ctr=-1,-1
+r1 f=785 bar=AABBAA.. ctr=-1,-1
+r1 f=837 bar=AABBAAB. ctr=-1,-1
+r1 f=889 bar=AABBAABB ctr=-1,-1
+r1 f=938 bar=?....... ctr=-1,-1
+r1 counter sprites appear f=1094 ctr=700,684 bar=??......
+r1 f=1094 bar=??...... ctr=700,684
+r1 f=1146 bar=........ ctr=700,684
+r1 seq= revealFrames=770,785,837,889,938,1094,1146
+r1 press base f=1146
+   beat1 f=1146 target=770 press=
+   beat2 f=1150 target=785 press=
+   beat3 f=1154 target=837 press=
+   beat4 f=1158 target=889 press=
+   beat5 f=1162 target=938 press=
+   beat6 f=1166 target=1094 press=
+   beat7 f=1170 target=1146 press=
+   beat8 f=1386 target=1386 press=
+r1 RESULT f=1590 bar=AABBAABB colors=GGGGGGGG greens=8
+r2 f=1710 bar=BB...... ctr=-1,-1
+r2 f=1740 bar=BBA..... ctr=-1,-1
+r2 f=1792 bar=BBAA.... ctr=-1,-1
+r2 f=1844 bar=BBAAB... ctr=-1,-1
+r2 f=1896 bar=BBAABB.. ctr=-1,-1
+r2 f=1948 bar=BBAABBA. ctr=-1,-1
+r2 f=2000 bar=BBAABBAA ctr=-1,-1
+r2 f=2049 bar=?....... ctr=-1,-1
+r2 counter sprites appear f=2205 ctr=700,684 bar=??......
+r2 f=2205 bar=??...... ctr=700,684
+r2 f=2257 bar=........ ctr=700,684
+r2 seq= revealFrames=1710,1740,1792,1844,1896,1948,2000,2049,2205,2257
+r2 press base f=2257
+   beat1 f=2257 target=1710 press=
+   beat2 f=2261 target=1740 press=
+   beat3 f=2265 target=1792 press=
+   beat4 f=2269 target=1844 press=
+   beat5 f=2273 target=1896 press=
+   beat6 f=2277 target=1948 press=
+   beat7 f=2281 target=2000 press=
+   beat8 f=2285 target=2049 press=
+r2 RESULT f=2489 bar=BBAAB... colors=GGGGG... greens=5
+done
