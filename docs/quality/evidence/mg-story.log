@@ -1,0 +1,24 @@
+== story start state=adv-end.state target=1b40
+start disp=0000
+  1 A     disp=0140 (was 0000)
+  5 A     disp=1f40 (was 0140)
+  7 A     disp=1340 (was 1f40)
+ 36 Right disp=0740 (was 1340)
+ 37 A     disp=0340 (was 0740)
+ 38 A     disp=1340 (was 0340)
+ 47 A     disp=1540 (was 1340)
+  ...i=50 disp=1540
+ 52 A     disp=1340 (was 1540)
+ 66 Down  disp=0340 (was 1340)
+ 69 A     disp=1340 (was 0340)
+  ...i=100 disp=1340
+113 A     disp=1540 (was 1340)
+116 A     disp=1340 (was 1540)
+141 A     disp=1f40 (was 1340)
+  ...i=150 disp=1f40
+  ...i=200 disp=1f40
+  ...i=250 disp=1f40
+  ...i=300 disp=1f40
+  ...i=350 disp=1f40
+  ...i=400 disp=1f40
+end disp=1f40
