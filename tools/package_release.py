@@ -16,6 +16,7 @@ NAME = f"chobits-gba-zh-hans-{VERSION}"
 DIST = ROOT / "dist"
 PATCH = DIST / f"chobits-gba-zh-hans-{VERSION}.ips"
 GUIDE = DIST / "使用说明.txt"
+SCRIPT = ROOT / "patcher" / "patcher.py"
 DEFAULT_EXE = ROOT / "local" / "dist" / "Chobits-GBA-Patcher.exe"
 
 
@@ -31,13 +32,14 @@ def main(argv: list[str]) -> int:
     exe = DEFAULT_EXE
     if "--exe" in argv:
         exe = Path(argv[argv.index("--exe") + 1])
-    for path in (PATCH, GUIDE, exe):
+    for path in (PATCH, GUIDE, SCRIPT, exe):
         if not path.is_file():
             raise SystemExit(f"缺少文件：{path}")
 
     members = [
         (PATCH, PATCH.name),
         (exe, exe.name),
+        (SCRIPT, "patcher.py"),
         (GUIDE, GUIDE.name),
     ]
     sums = "".join(f"{sha256(path)}  {arcname}\n" for path, arcname in members)
