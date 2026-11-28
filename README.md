@@ -11,6 +11,8 @@ GBA《ちょびっツ ～アタシだけのヒト～》（AOCJ / `CHOBITS-MMV1`�
 
 - 项目主页（汉化过程技术分享、实机截图）：<https://whitsats.github.io/chobits-gba-zh/>
 - 下载：<https://github.com/whitsats/chobits-gba-zh/releases/latest>
+- 同作 PS2 简体中文汉化：<https://whitsats.github.io/chobits-ps2-zh/> · [GitHub](https://github.com/whitsats/chobits-ps2-zh)
+- 同作 PS2 → WebGAL / Android 移植：<https://whitsats.github.io/chobits-ps2-port/> · [GitHub](https://github.com/whitsats/chobits-ps2-port)
 
 ## 汉化范围
 
