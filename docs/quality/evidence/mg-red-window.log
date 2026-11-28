@@ -1,0 +1,33 @@
+base f=770 b558=63 lvsig=00036c5f ctr=false
+press slot1 f=770 letter=A ctr_present=false
+press slot2 f=774 letter=A ctr_present=false
+press slot3 f=778 letter=B ctr_present=false
+press slot4 f=782 letter=B ctr_present=false
+press slot5 f=786 letter=A ctr_present=false
+press slot6 f=790 letter=A ctr_present=false
+press slot7 f=838 letter=B ctr_present=false
+press slot8 f=890 letter=B ctr_present=false
+all 8 pressed at f=894
+SENT=AABBAABB (8 keys) invalid=false end_f=894
+after8 f=894 b558=63 lvsig=00036c5f ctr=false
+after_extraA f=957 b558=63 lvsig=00036c5f ctr=false
+after_extraStart f=1020 b558=63 lvsig=00036c5f ctr=false
+wait f=1050 b558=63 lvsig=00036c5f ctr=false
+wait f=1080 b558=63 lvsig=00036c5f ctr=false
+wait f=1110 b558=63 lvsig=00036c5f ctr=true
+wait f=1140 b558=63 lvsig=00036c5f ctr=true
+wait f=1170 b558=63 lvsig=00036c5f ctr=true
+wait f=1200 b558=63 lvsig=00036c5f ctr=true
+demo_start f=1200 b558=63 lvsig=00036c5f ctr=true
+timeout f=1240 b558=63 lvsig=00036c5f ctr=true
+timeout f=1280 b558=63 lvsig=00036c5f ctr=true
+timeout f=1320 b558=63 lvsig=00036c5f ctr=true
+timeout f=1360 b558=63 lvsig=00036c5f ctr=true
+timeout f=1400 b558=63 lvsig=00036c5f ctr=true
+timeout f=1440 b558=63 lvsig=00036c5f ctr=true
+timeout f=1480 b558=63 lvsig=00036c5f ctr=true
+timeout f=1520 b558=63 lvsig=00036c5f ctr=true
+timeout f=1560 b558=63 lvsig=00036c5f ctr=true
+timeout f=1600 b558=62 lvsig=00036c5f ctr=true
+final f=1600 b558=62 lvsig=00036c5f
+done

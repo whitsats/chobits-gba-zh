@@ -1158,3 +1158,78 @@ r2 after  f=2658 bar=BBAABBAA greens=7 ctr=700,700 b557=2 b558=62
 - 体操等级分支：**未成立**（Lv 1 未变、无被判定的回合），未发版。
 - 本轮作废结论：§20/§21 的"绿=对/红=错 判定面"。
 - 新增可归因字段：`IWRAM 0x03000558`，每回合 −1（63→62→…）。
+
+---
+
+## 23. 第十八轮：八键全部落在红窗口内（有帧号证据），并用三组对照定位了真正的提交点
+
+> 保留 §18/§19 的作废声明。
+
+### 23.1 合规的一轮：8 键全在红窗口（计数精灵缺席）
+
+`evidence/mg-red-window.log`（`tools/qa/mg-red.lua`）逐键记录帧号与精灵在场状态：
+
+```
+base f=770 b558=63 lvsig=00036c5f ctr=false
+press slot1 f=770 letter=A ctr_present=false
+press slot2 f=774 letter=A ctr_present=false
+press slot3 f=778 letter=B ctr_present=false
+press slot4 f=782 letter=B ctr_present=false
+press slot5 f=786 letter=A ctr_present=false
+press slot6 f=790 letter=A ctr_present=false
+press slot7 f=838 letter=B ctr_present=false
+press slot8 f=890 letter=B ctr_present=false
+all 8 pressed at f=894
+SENT=AABBAABB (8 keys) invalid=false end_f=894
+```
+
+`SENT=… (8 keys)`、每键帧号、每键 `ctr_present=false` 三项齐全，`invalid=false`。
+截帧 `evidence/mg-red-8keys.png`（f=894）。
+
+**但状态零变化**：`b558` 仍是 63，`lvsig` 仍是 `00036c5f`。
+域偏移全量差分（`rd2-iw0/1.bin` 等）：IWRAM 1 字节（`0x558`，且是下一节证明的
+"回合循环计数"，不是本轮按键造成）、VRAM 1119、OAM 263、EWRAM 3081、PALRAM 0 —— 全是画面。
+
+### 23.2 对照组 1：八格之后再加提交键 → 毫无反应
+
+```
+after8           f=894  b558=63 lvsig=00036c5f ctr=false
+after_extraA     f=957  b558=63 lvsig=00036c5f ctr=false
+after_extraStart f=1020 b558=63 lvsig=00036c5f ctr=false
+```
+
+再按一次 A、再按 Start，画面/状态一字不动（`evidence/mg-red-submit-probe.png`）。
+→ **不存在"八格之后的确认键"**，这条假设排除。
+
+### 23.3 对照组 2：整轮不按（超时）→ 反而出现了那个递减
+
+```
+wait f=1560 b558=63 ctr=true
+wait f=1600 b558=62 ctr=true     ← 递减发生在这里
+```
+
+不按任何键，`b558` 一样从 63 掉到 62。再结合 §22 的两轮数据（每轮 −1），
+**`IWRAM 0x03000558` 是回合循环计数，与输入内容无关**，因此在 §22.3 里把它当成
+"跑了回合的证据"只能说"跑了一回合"，不能当分数。
+
+### 23.4 本轮的硬结论（提交/计分触发点）
+
+1. 红窗口内按满 8 个正确字母，**没有任何状态变化**，也没有结算画面
+   （`evidence/mg-red-8keys.png` / `mg-red-timeout.png` 对比：两者画面同构）。
+2. 没有额外提交键（A/Start 无效，f=957/1020）。
+3. 整轮不按与按满 8 格，回合循环走向完全一致，`b558` 都 −1。
+4. 由此：**这个场景状态（`0x1B40` 教学后首回合）不会因为输入而产生分数/等级变化**，
+   等级 `00036c5f` 全程未动。按键确实进了红窗口，但游戏没有把它记到任何 RAM 字段里。
+
+### 23.5 还没排查的一条（下轮唯一方向）
+
+分数/等级若存在，最可能在**回合结束整段结束**（8 格全过完 → 结算 → 回剧情）时写入，
+或直接进 SRAM（存档）。本轮一直停在"循环播放"阶段，从未走到结算段。
+下一步：连续跟完**整段 8 个回合**（红窗口逐键作答），观察是否出现结算画面，
+并对 SRAM（`0x0E000000`，域偏移 0）与 IWRAM 做前后差分。
+
+### 23.6 状态
+
+- 体操等级分支：**未成立**（Lv 1 未变；无分数/等级字段变化），未发版。
+- 已排除：颜色条=判定面（§22）、dl/sp 相位微扫（§22.1）、八格后提交键（§23.2）。
+- 已定性：`IWRAM 0x03000558` = 回合循环计数，每回合 −1，与输入无关。
