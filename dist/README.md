@@ -7,6 +7,7 @@
 | 文件 | 说明 |
 |---|---|
 | `chobits-gba-zh-hans-v0.9.5.ips` | 日版 → 简中的 IPS 补丁（380,368 字节） |
+| `chobits-gba-zh-hans-v0.9.5.zip` | 汉化包：IPS + 一键工具 + 使用说明（不含 ROM） |
 | `chobits-gba-zh-hans-v0.9.4.zip` | v0.9.4 归档 |
 | `SHA256SUMS` | 干净日版、成品 ROM、补丁本身的 SHA-256 |
 
@@ -22,6 +23,20 @@
    - 本仓库自带：`python -B tools/ips.py apply <日版ROM> dist/chobits-gba-zh-hans-v0.9.5.ips <输出.gba>`
 3. 校验成品：
    SHA-256 应为 `97b80e8f86b702857e970c18cdb862dbfdfdc274b0818cf151d30e53c5343da9`。
+
+## 汉化包（Release 附件）
+
+`chobits-gba-zh-hans-v0.9.5.zip` 是发给玩家的完整包，**不含 ROM**：
+
+```
+chobits-gba-zh-hans-v0.9.5/
+  chobits-gba-zh-hans-v0.9.5.ips
+  Chobits-GBA-Patcher.exe      把干净日版拖上去即可，先校验原盘再校验成品
+  使用说明.txt
+  SHA256SUMS
+```
+
+打包命令：`python -B tools/package_release.py`（EXE 由 `patcher/patcher.spec` 构建）。
 
 ## 成品 ROM（单一文件）
 

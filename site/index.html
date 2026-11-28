@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="GBA《人形电脑天使心》（ちょびっツ ～アタシだけのヒト～）简体中文汉化：技术记录、实机截图与不含 ROM 的 IPS 补丁包。">
+<title>人形电脑天使心｜GBA 简体中文汉化</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #fbf7f2;
+  --card: #fffdfa;
+  --ink: #2b2523;
+  --muted: #6b625c;
+  --line: #e4d9cd;
+  --accent: #b8465f;
+  --accent-dark: #8d2f45;
+  --wash: #f6ece5;
+  --serif: "Songti SC", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.85 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-dark); text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, figure, dl, dd, table { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.35; }
+.wrap { width: min(100% - 48px, 1080px); margin-inline: auto; }
+.skip { position: absolute; left: 1rem; top: -5rem; padding: .5rem 1rem; background: var(--paper); }
+.skip:focus { top: 1rem; }
+
+/* 页眉 */
+.mast {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px 32px; padding: 26px 0 14px; border-bottom: 2px solid var(--ink);
+}
+.brand { font: 24px/1.2 var(--serif); color: var(--ink); text-decoration: none; letter-spacing: .02em; }
+.brand small { display: block; font: 12px/1.6 var(--sans); color: var(--muted); letter-spacing: .18em; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: .9rem; }
+nav a { color: var(--ink); text-decoration: none; }
+nav a:hover { color: var(--accent-dark); text-decoration: underline; }
+
+/* 首屏 */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 384px); gap: 30px clamp(32px, 6vw, 72px); align-items: start; padding: 54px 0 46px; }
+.eyebrow { font-size: .78rem; letter-spacing: .22em; color: var(--accent-dark); text-transform: uppercase; margin-bottom: 18px; }
+h1 { font-size: clamp(2.7rem, 7.2vw, 4.6rem); line-height: 1.02; letter-spacing: -.03em; color: var(--ink); }
+h1 .jp { display: block; margin-top: 14px; font-size: clamp(1.05rem, 2.2vw, 1.35rem); letter-spacing: .12em; color: var(--muted); font-weight: 400; }
+.lead { max-width: 36em; margin-top: 22px; font-size: 1.05rem; }
+.lead b { color: var(--accent-dark); font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 28px; }
+.button {
+  display: inline-block; padding: .55em 1.15em; background: var(--accent); color: #fff;
+  text-decoration: none; font-size: .95rem; border: 1px solid var(--accent);
+}
+.button:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.button.ghost { background: transparent; color: var(--accent-dark); }
+.button.ghost:hover { background: var(--wash); }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 24px; color: var(--muted); font-size: .82rem; }
+.meta span::before { content: "·"; margin-right: 8px; color: var(--line); }
+.meta span:first-child::before { content: ""; margin: 0; }
+
+.screen {
+  background: var(--card); padding: 10px; border: 1px solid var(--line);
+  box-shadow: 0 18px 40px -30px rgba(43, 37, 35, .55);
+}
+.screen img { width: 100%; image-rendering: pixelated; border: 1px solid #2b2523; }
+.hero figure figcaption { margin-top: 8px; color: var(--muted); font-size: .8rem; }
+
+/* 通用区间 */
+.section { padding: 44px 0 46px; border-bottom: 1px solid var(--line); }
+.kicker { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; }
+.kicker .no { font: 13px/1 var(--mono); color: var(--accent-dark); letter-spacing: .1em; padding-top: 4px; }
+.kicker h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); }
+.kicker p { margin-left: auto; color: var(--muted); font-size: .86rem; text-align: right; }
+
+/* 下载 */
+.download { background: var(--wash); border: 1px solid var(--line); padding: 26px 28px; }
+.download h3 { font-size: 1.12rem; margin-bottom: 8px; }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-bottom: 26px; }
+.cols p { font-size: .92rem; }
+.cols .step { font: 12px/1 var(--mono); color: var(--accent-dark); letter-spacing: .12em; display: block; margin-bottom: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; font-size: .8rem; letter-spacing: .06em; color: var(--muted); }
+td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,35,.06); padding: .12em .4em; word-break: break-all; }
+.table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); }
+.table-wrap th:first-child, .table-wrap td:first-child { white-space: nowrap; }
+
+/* 截图 */
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.gallery figure { margin: 0; }
+.gallery .screen { padding: 8px; }
+.gallery figcaption { margin-top: 8px; color: var(--muted); font-size: .8rem; }
+.gallery figcaption b { display: block; color: var(--ink); font-weight: 600; font-size: .86rem; }
+
+/* 技术记录 */
+.tech { display: grid; gap: 0; }
+.entry { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 24px 40px; padding: 26px 0; border-top: 1px solid var(--line); }
+.entry:first-child { border-top: 0; padding-top: 4px; }
+.entry h3 { font-size: 1.1rem; }
+.entry h3 span { display: block; font: 12px/1.8 var(--mono); color: var(--accent-dark); letter-spacing: .1em; margin-bottom: 4px; }
+.entry p + p { margin-top: .7em; }
+.entry ul { margin: .5em 0 0; padding-left: 1.2em; }
+.entry li { margin: .2em 0; }
+.entry .facts { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 12px; }
+.entry .facts span { font-size: .76rem; border: 1px solid var(--line); background: var(--card); padding: .15em .55em; color: var(--muted); }
+.note { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; color: var(--muted); font-size: .9rem; margin-top: 16px; }
+
+/* 验收状态 */
+.status { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 30px 44px; align-items: start; }
+.status h3 { font-size: 1.05rem; margin-bottom: 10px; }
+.status ul { margin: 0; padding-left: 1.2em; font-size: .92rem; }
+.status li { margin: .3em 0; }
+.big { font: 600 2.1rem/1.1 var(--serif); color: var(--accent-dark); }
+.status .score { background: var(--card); border: 1px solid var(--line); padding: 20px 22px; }
+.status .score dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: .88rem; margin-top: 8px; }
+.status .score dt { color: var(--muted); }
+.status .score dd { margin: 0; text-align: right; }
+
+/* 版本 */
+.log { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px 22px; font-size: .9rem; }
+.log dt { font: 12px/1.9 var(--mono); color: var(--accent-dark); }
+.log dd { margin: 0; color: var(--muted); }
+.log dd b { color: var(--ink); font-weight: 600; }
+
+/* 页脚 */
+.foot { padding: 34px 0 46px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 20px 40px; font-size: .84rem; color: var(--muted); }
+.foot p + p { margin-top: .6em; }
+.foot .fine { font-size: .78rem; }
+.foot nav { justify-content: flex-end; align-content: start; }
+.foot nav a { font-size: .84rem; }
+
+@media (max-width: 900px) {
+  .hero, .status, .foot { grid-template-columns: 1fr; }
+  .hero .cover { order: -1; max-width: 420px; }
+  .cols, .gallery { grid-template-columns: 1fr 1fr; }
+  .entry { grid-template-columns: 1fr; gap: 8px; }
+  .kicker p { display: none; }
+  .foot nav { justify-content: flex-start; }
+}
+@media (max-width: 600px) {
+  .cols, .gallery { grid-template-columns: 1fr; }
+  .wrap { width: min(100% - 32px, 1080px); }
+  .mast { flex-direction: column; gap: 10px; }
+  .download { padding: 20px; }
+  .log { grid-template-columns: 70px minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="wrap mast">
+  <a class="brand" href="./">人形电脑天使心<small>CHOBITS · GBA 汉化</small></a>
+  <nav aria-label="页面导航">
+    <a href="#download">下载补丁</a>
+    <a href="#shots">实机画面</a>
+    <a href="#tech">技术记录</a>
+    <a href="#status">验收状态</a>
+    <a href="https://github.com/whitsats/chobits-gba-zh">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Game Boy Advance · 简体中文汉化 v0.9.5</p>
+      <h1>人形电脑天使心<span class="jp">ちょびっツ ～アタシだけのヒト～</span></h1>
+      <p class="lead">
+        2001 年 GBA 上的《Chobits》，在 2026 年 11 月被整部译成简体中文：
+        <b>7,037 条</b>主线与系统文本、<b>1,833 个字模</b>，换装、日期牌、姓名输入与 CG 鉴赏界面一并重绘。
+        补丁以 IPS 差分发布，<b>不包含 ROM</b>；用自己合法持有的日版转储打上补丁即可游玩。
+      </p>
+      <div class="links">
+        <a class="button" href="https://github.com/whitsats/chobits-gba-zh/releases/latest">下载汉化包</a>
+        <a class="button ghost" href="#tech">看汉化怎么做</a>
+      </div>
+      <p class="meta">
+        <span>补丁 380,368 字节</span>
+        <span>原盘 8 MiB</span>
+        <span>Windows 一键工具</span>
+        <span>也可用任意 IPS 工具</span>
+      </p>
+    </div>
+    <figure class="cover">
+      <div class="screen"><img src="images/story.png" alt="汉化后的主线对话画面：唧在房间里问「这有什么不一样的？」" width="240" height="160"></div>
+      <figcaption>第 14 天 · 主线对话（模拟器实机截图，未放大修饰）</figcaption>
+    </figure>
+  </div>
+
+  <section class="wrap section" id="download">
+    <div class="kicker">
+      <span class="no">01</span>
+      <h2>下载与打补丁</h2>
+      <p>汉化包不含 ROM，也不含存档</p>
+    </div>
+    <div class="download">
+      <div class="cols">
+        <div>
+          <span class="step">方式 A · 推荐</span>
+          <h3>一键工具</h3>
+          <p>解压汉化包，把干净日版 <code>.gba</code> 拖到 <code>Chobits-GBA-Patcher.exe</code> 上。程序校验原盘哈希、写补丁、再校验成品，原盘不会被修改。</p>
+        </div>
+        <div>
+          <span class="step">方式 B · 命令行</span>
+          <h3>Python 脚本</h3>
+          <p><code>python patcher.py &lt;日版.gba&gt;</code><br>只用标准库，跨平台。补丁放在同目录即可自动找到。</p>
+        </div>
+        <div>
+          <span class="step">方式 C · 任意工具</span>
+          <h3>Lunar IPS / Flips</h3>
+          <p>用常见 IPS 工具把 <code>chobits-gba-zh-hans-v0.9.5.ips</code> 打到原盘上，效果相同。</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>文件</th><th>用途</th><th>SHA-256</th></tr></thead>
+          <tbody>
+            <tr><td>干净日版 ROM</td><td>打补丁的输入（需自备）</td><td><code>443cd8ec…e6914591f</code></td></tr>
+            <tr><td>v0.9.5 IPS</td><td>差分补丁，380,368 B</td><td>见包内 <code>SHA256SUMS</code></td></tr>
+            <tr><td>打完补丁的 ROM</td><td>成品校验值</td><td><code>97b80e8f…c5343da9</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">补丁只覆盖文本、字模、界面图块与存读档金额行的布局坐标。若原盘哈希不符，工具会拒绝写入——请确认是 <code>AOCJ</code> / <code>CHOBITS-MMV1</code> 的日版转储。</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="shots">
+    <div class="kicker">
+      <span class="no">02</span>
+      <h2>实机画面</h2>
+      <p>全部截自打补丁后的成品 ROM</p>
+    </div>
+    <div class="gallery">
+      <figure>
+        <div class="screen"><img src="images/story.png" alt="主线对话：唧站在房间里，字幕为「这有什么不一样的？」" width="240" height="160"></div>
+        <figcaption><b>主线剧情</b>7,037 条文本全部中文，控制符逐条回填。</figcaption>
+      </figure>
+      <figure>
+        <div class="screen"><img src="images/minigame-brief.png" alt="小游戏说明画面：「记住丝茉茉的动作，然后照着做」" width="240" height="160"></div>
+        <figcaption><b>晨练小游戏</b>提示、判定与 20 个等级的结果画面。</figcaption>
+      </figure>
+      <figure>
+        <div class="screen"><img src="images/minigame-lv20.png" alt="小游戏 Lv20 结算画面：LEVEL UP，唧说「不愧是主人。真是天才」" width="240" height="160"></div>
+        <figcaption><b>Lv 20 结算</b>第 14 天满级，每组 16/16。</figcaption>
+      </figure>
+      <figure>
+        <div class="screen"><img src="images/day14.png" alt="日期牌画面：最终日 周六" width="240" height="160"></div>
+        <figcaption><b>日期牌</b>「最终日 / 周六」按原图块重绘，字距对齐。</figcaption>
+      </figure>
+      <figure>
+        <div class="screen"><img src="images/name.png" alt="姓名输入界面：字母表、假名切换与「这名字可以吗？」" width="240" height="160"></div>
+        <figcaption><b>姓名输入</b>字母表、平假／片假切换与确认气泡。</figcaption>
+      </figure>
+      <figure>
+        <div class="screen"><img src="images/gallery.png" alt="CG 鉴赏详情页：编号 90，时间与地点分列对齐" width="240" height="160"></div>
+        <figcaption><b>CG 鉴赏</b>编号、时间、地点三列对齐（v0.9.5）。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section" id="tech">
+    <div class="kicker">
+      <span class="no">03</span>
+      <h2>汉化过程技术记录</h2>
+      <p>从字符串扫描到逐帧验收</p>
+    </div>
+    <div class="tech">
+      <article class="entry">
+        <h3><span>01 / 文本</span>先找到剧本，再决定怎么改</h3>
+        <div>
+          <p>日版 ROM 里有一段未压缩的 Shift-JIS 剧本区，位于 <code>0x4ee00–0x84e72</code>：字符串以 NUL 结尾、按 4 字节对齐。整段扫描出 10,447 条候选（≥4 字，194,950 字节），再按指针表与调用点筛出真正会被引擎读取的 7,037 条主线／系统文本。</p>
+          <p>改写时按日文原句的占位长度落位：能原地替换的就地写 6,223 条；原句太短、中文放不下的迁移 814 条到空槽并改指针。最终溢出 0 条。另有 172 条剧本在旧流程里丢了原版控制符（换行、停顿、立绘切换），这一版逐条补回，并用静态检查确认没有空槽与越界。</p>
+          <div class="facts"><span>10,447 条候选</span><span>7,037 条写入</span><span>就地 6,223</span><span>迁移 814</span><span>补回 172 条控制符</span></div>
+        </div>
+      </article>
+
+      <article class="entry">
+        <h3><span>02 / 字库</span>引擎按固定地址读字库</h3>
+        <div>
+          <p>这个引擎不是按码表查字，而是从固定地址取 12×12 字模。所以不能新开一块字库，只能复用原字库的记录：一共写入 1,833 个字模。中文字形来自缝合像素字体 <b>Fusion Pixel</b>（OFL-1.1），用它的原生设计尺寸——正文 12 px、胶囊按钮 10 px、按下态 8 px，而不是把同一份字形缩来缩去。</p>
+          <p>早期版本整部文本画在 3 号色上，笔画比原版假名细，屏幕上发虚。改成原版 12×12 字库惯用的 2 号色后，笔画重量才和日文一致。存档气泡里曾残留一个 2 px 的粉色小点：旧字形重涂只覆盖「仍是白色」的像素，原版「はい」的尾笔正好落在面板接缝上；后来按整行白面板范围擦除，接缝两侧补到边。</p>
+          <div class="facts"><span>1,833 个字模</span><span>Fusion Pixel 12/10/8 px</span><span>2 号色笔画</span></div>
+        </div>
+      </article>
+
+      <article class="entry">
+        <h3><span>03 / 图形</span>图集改了，压缩块还会覆盖回来</h3>
+        <div>
+          <p>界面文字不全是文本，很多是烘在图块里的：标题 logo、版权行、姓名输入标签、日期牌与时段牌、地图店招、存读档胶囊按钮、CG 鉴赏详情页。这些按 4bpp 图块重绘，并把容量卡在原图块的字节预算内（例如标题 logo 2,110 B，预算 2,590 B）。</p>
+          <p>踩得最深的一个坑：存/读档气泡的图块是从压缩块 <code>0x6E4E40</code> 上传到 VRAM 的。只改解压后的图集，进游戏会被压缩块重新覆盖，看起来像「补丁没生效」。正确做法是同时改写压缩块里的副本，两边都改才稳定。</p>
+          <div class="facts"><span>4bpp 图块</span><span>图集 + 压缩块双写</span><span>logo 2,110 / 2,590 B</span></div>
+        </div>
+      </article>
+
+      <article class="entry">
+        <h3><span>04 / 构建</span>可复现的差分补丁</h3>
+        <div>
+          <p>整个汉化由仓库内的构建脚本生成：读取干净日版、定位槽位、写入文本与图块、重新压缩，最后做覆盖率、控制符、空槽和越界检查。相同输入的两次构建逐字节一致；把产物与日版做差分得到 380,368 字节的 IPS，再把 IPS 打回干净日版，得到的文件与构建产物逐字节相同。</p>
+          <p>发布物因此只有补丁：ROM 本体受版权保护，不进仓库、不进 Release。一键工具会先校验原盘 SHA-256，再校验成品 SHA-256，任何一步不符都不会写出文件。</p>
+          <div class="facts"><span>逐字节可复现</span><span>IPS 380,368 B</span><span>双端哈希校验</span></div>
+        </div>
+      </article>
+
+      <article class="entry">
+        <h3><span>05 / 验收</span>用 Lua 探针把画面读成数字</h3>
+        <div>
+          <p>验收跑在 BizHawk（mGBA 核心）上：Lua 脚本逐帧读 WRAM／SRAM、按攻略表走路、在小游戏里读字符块并回放按键。30 格验收矩阵（尾声 1–10 的自然解锁 × 晨练 Lv 1–20）最终是 <b>23 pass / 0 fail / 7 未覆盖</b>：Lv 1–20 每级两组各 16/16，从第 5 天连续推进到第 14 天并在满级结算后回到主线；尾声 8、9、10 用四局完整通关的存档字段与章节回顾逐行确认。</p>
+          <p>没做到的部分也照实写：尾声 1–7 对应 <code>SRAM 0x30</code> 的 bit0–6，受控写入能点亮，但在 ROM 里没找到自然写入源，现有全部自然路线都没有写过这几位。所以矩阵里它们是「未覆盖」，不是「通过」。</p>
+          <div class="facts"><span>BizHawk + Lua</span><span>23 / 30 pass</span><span>0 fail</span><span>7 未覆盖</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section" id="status">
+    <div class="kicker">
+      <span class="no">04</span>
+      <h2>验收状态与已知边界</h2>
+      <p>数字来自仓库内的逐帧日志与截图</p>
+    </div>
+    <div class="status">
+      <div>
+        <h3>已验证</h3>
+        <ul>
+          <li>从新游戏推进至第 14 天结局；存档后冷启动读回正常。</li>
+          <li>默认晨练 Lv 1–20，每级两组各 16/16；满级结算后正常返回主线。</li>
+          <li>尾声 8、9、10 自然解锁（站前三类选择），章节回顾可播放。</li>
+          <li>换装四页、16 件衣服名称与提示两态；附加内容与 CG 鉴赏排版。</li>
+          <li>存档提示「唧，记住了。」；<code>0 元</code>／<code>6000 元</code> 在存读档界面分别核对。</li>
+        </ul>
+        <h3 style="margin-top:22px">未覆盖</h3>
+        <ul>
+          <li>尾声 1–7 的自然解锁路线（<code>SRAM 0x30</code> bit0–6 未定位自然写入源）。</li>
+          <li>双机传输与 GBA 真机兼容性：按项目约定免测。</li>
+        </ul>
+      </div>
+      <div class="score">
+        <p class="big">23 / 30</p>
+        <p style="color:var(--muted);font-size:.88rem">验收矩阵通过格数，0 格失败</p>
+        <dl>
+          <dt>自然解锁（尾声 1–10）</dt><dd>3 pass / 7 未覆盖</dd>
+          <dt>晨练等级（Lv 1–20）</dt><dd>20 pass / 0 未覆盖</dd>
+          <dt>构建复现</dt><dd>逐字节一致</dd>
+          <dt>补丁回打</dt><dd>与成品同哈希</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="log">
+    <div class="kicker">
+      <span class="no">05</span>
+      <h2>版本记录</h2>
+      <p>2026-11-27 起，六次封版</p>
+    </div>
+    <dl class="log">
+      <dt>v0.9.5</dt><dd><b>CG 鉴赏详情页</b>：编号、时间、地点按列对齐，白色底板与列间留白。</dd>
+      <dt>v0.9.4</dt><dd><b>界面收尾</b>：标题画面沿日版原始素材；修存档完成提示叠字、金额行行距；换装、日期牌、店招、过场与附加内容全部汉化；补回 172 条控制符。</dd>
+      <dt>v0.9.3</dt><dd><b>残字修复</b>：存读档气泡接缝处 2 px 粉点清除；打通 EEPROM 存档取证。</dd>
+      <dt>v0.9.2</dt><dd><b>换字体</b>：改用 Fusion Pixel 原生 12/10/8 px，统一 2 号色笔画，重绘胶囊按钮。</dd>
+      <dt>v0.9.1</dt><dd><b>确认气泡</b>：「是／否」两态重绘，含压缩块内副本。</dd>
+      <dt>v0.9.0</dt><dd><b>首个可打补丁版本</b>：7,037 条文本、1,833 个字模、标题与姓名输入与 HUD 图块。</dd>
+    </dl>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <div>
+    <p><b>版权与授权。</b>本补丁不含 ROM 本体，仅以差分形式发布；请使用自己合法拥有的日版卡带转储，支持正版。日文原版文本、字模与图形素材版权归原著作权人所有，本项目只做汉化替换。</p>
+    <p>中文字形由缝合像素字体 <b>Fusion Pixel</b> 生成，字体版权为 SIL Open Font License 1.1。</p>
+    <p class="fine">仅供学习交流。页面截图均为打补丁后的模拟器画面。</p>
+  </div>
+  <nav aria-label="相关链接">
+    <a href="https://github.com/whitsats/chobits-gba-zh">源代码仓库</a>
+    <a href="https://github.com/whitsats/chobits-gba-zh/releases/latest">最新 Release</a>
+    <a href="https://github.com/whitsats/is-pure-zh">同作者的 PS2 汉化</a>
+  </nav>
+</footer>
+</body>
+</html>
