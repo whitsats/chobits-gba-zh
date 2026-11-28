@@ -3,6 +3,12 @@
 GBA《ちょびっツ ～アタシだけのヒト～》（AOCJ / `CHOBITS-MMV1`）的简体中文汉化。
 补丁以 IPS 差分发布，**不包含 ROM 本体**；请使用自己合法持有的日版卡带转储。
 
+原作是 CLAMP 的漫画《Chobits》（《周刊 Young Magazine》2000–2002 年连载，全 8 卷 88 话）：
+落榜生本须和秀树在垃圾堆里捡到一台只会说「唧」的人型电脑，把她带回家教她认识世界，
+也一步步触到「Chobits」的来历。2002 年 Madhouse 制作、浅香守生监督的 26 话动画同步播出；
+本作的 GBA 游戏由 Marvelous 于 2002-09-27 发行，是含对话、模仿与心理三条育成线的养成冒险，
+汉化覆盖其全部文本、字模与界面图块。
+
 - 项目主页（汉化过程技术分享、实机截图）：<https://whitsats.github.io/chobits-gba-zh/>
 - 下载：<https://github.com/whitsats/chobits-gba-zh/releases/latest>
 

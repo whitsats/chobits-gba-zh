@@ -83,6 +83,24 @@ h1 .jp { display: block; margin-top: 14px; font-size: clamp(1.05rem, 2.2vw, 1.35
 .kicker h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); }
 .kicker p { margin-left: auto; color: var(--muted); font-size: .86rem; text-align: right; }
 
+/* 作品介绍 */
+.about { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .85fr); gap: 28px 48px; align-items: start; }
+.about h3 { font-size: 1.2rem; margin-bottom: .55em; }
+.about p { font-size: 1rem; }
+.about p + p { margin-top: .85em; }
+.about .aside-note { color: var(--muted); font-size: .88rem; margin-top: 14px; }
+.facts-card { background: var(--card); border: 1px solid var(--line); padding: 20px 22px; }
+.facts-card h3 { font-size: .8rem; letter-spacing: .12em; color: var(--muted); font-family: var(--sans); margin-bottom: 12px; }
+.facts-card dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; font-size: .86rem; }
+.facts-card dt { color: var(--muted); white-space: nowrap; }
+.facts-card dd { margin: 0; }
+.works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: 32px; }
+.work { border-top: 2px solid var(--ink); padding-top: 14px; }
+.work h3 { font-size: 1.04rem; }
+.work h3 span { display: block; font: 11px/1.9 var(--mono); letter-spacing: .14em; color: var(--accent-dark); }
+.work p { font-size: .9rem; color: var(--muted); margin-top: .45em; }
+.work p b { color: var(--ink); font-weight: 600; }
+
 /* 下载 */
 .download { background: var(--wash); border: 1px solid var(--line); padding: 26px 28px; }
 .download h3 { font-size: 1.12rem; margin-bottom: 8px; }
@@ -141,7 +159,8 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
 .foot nav a { font-size: .84rem; }
 
 @media (max-width: 900px) {
-  .hero, .status, .foot { grid-template-columns: 1fr; }
+  .hero, .status, .foot, .about { grid-template-columns: 1fr; }
+  .works { grid-template-columns: 1fr 1fr; }
   .hero .cover { order: -1; max-width: 420px; }
   .cols, .gallery { grid-template-columns: 1fr 1fr; }
   .entry { grid-template-columns: 1fr; gap: 8px; }
@@ -149,7 +168,7 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
   .foot nav { justify-content: flex-start; }
 }
 @media (max-width: 600px) {
-  .cols, .gallery { grid-template-columns: 1fr; }
+  .cols, .gallery, .works { grid-template-columns: 1fr; }
   .wrap { width: min(100% - 32px, 1080px); }
   .mast { flex-direction: column; gap: 10px; }
   .download { padding: 20px; }
@@ -163,6 +182,7 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
 <header class="wrap mast">
   <a class="brand" href="./">人形电脑天使心<small>CHOBITS · GBA 汉化</small></a>
   <nav aria-label="页面导航">
+    <a href="#about">作品</a>
     <a href="#download">下载补丁</a>
     <a href="#shots">实机画面</a>
     <a href="#tech">技术记录</a>
@@ -198,9 +218,50 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
     </figure>
   </div>
 
-  <section class="wrap section" id="download">
+  <section class="wrap section" id="about">
     <div class="kicker">
       <span class="no">01</span>
+      <h2>作品介绍</h2>
+      <p>漫画 · 动画 · 这一作 GBA 游戏</p>
+    </div>
+    <div class="about">
+      <div>
+        <h3>一个落榜生，和一台从垃圾堆里捡来的人型电脑</h3>
+        <p>北海道来的<b>本须和秀树</b>没考上大学，留在东京一边打工一边准备重考。他穷得买不起一台人型电脑「Persocom」，却在回家路上的垃圾堆里捡到一台：没有系统、只会发出「唧」这一个音。他把机器抱回家，取名「唧」，从开关机、穿衣、认字开始，一点点教她认识这个世界。</p>
+        <p>唧学得很快，也越来越不像一台机器：她会吃醋、会走丢、会在夜里等他回家。与此同时，关于「Chobits」——传说中不需要外部设备、能自己思考的人型电脑——的线索逐渐浮出水面。新保与丝茉茉、国分寺稔与柚姬、日比谷小姐，几组人与电脑的关系把故事从日常恋爱推向「记忆、身体与爱」的追问：如果一台电脑能爱你，它算不算「人」？标题「アタシだけのヒト」的意思，是「只属于我的人」。</p>
+        <p class="aside-note">CLAMP 在 2000 年把这部作品放进青年向的《周刊 Young Magazine》，用恋爱喜剧的开头包装一个关于人造物与人如何相互定义的故事；2002 年的动画与 GBA 游戏，都是在这条主线还在连载时同步展开的。</p>
+      </div>
+      <aside class="facts-card">
+        <h3>作品档案</h3>
+        <dl>
+          <dt>原作</dt><dd>CLAMP</dd>
+          <dt>漫画连载</dt><dd>讲谈社《周刊 Young Magazine》2000 年第 43 号 – 2002 年第 48 号</dd>
+          <dt>单行本</dt><dd>全 8 卷 / 88 话（2001-02 – 2002-11）</dd>
+          <dt>动画</dt><dd>Madhouse 制作，浅香守生监督，TBS 2002-04-02 – 09-24，全 26 话</dd>
+          <dt>GBA 游戏</dt><dd>Marvelous 2002-09-27 发行，养成冒险</dd>
+          <dt>本作汉化</dt><dd>GBA《ちょびっツ ～アタシだけのヒト～》</dd>
+        </dl>
+      </aside>
+    </div>
+    <div class="works">
+      <div class="work">
+        <h3><span>MANGA · 2000–2002</span>漫画</h3>
+        <p>CLAMP 作画，全 8 卷 88 话。从四格节奏的日常喜剧起手，越往后越安静：唧的来历、芙蕾雅留下的空白、日比谷小姐的选择，都在最后几卷收拢。单行本从 2001 年 2 月出到 2002 年 11 月。</p>
+      </div>
+      <div class="work">
+        <h3><span>ANIME · 2002</span>动画</h3>
+        <p>Madhouse 制作，浅香守生监督，大川七濑系列构成，阿部恒角色设计，田中理惠配唧、杉田智和配秀树。全 26 话，其中两话为总集篇；DVD 另收一话总集 OVA。片头曲是 Round Table 的《Let Me Be With You》。</p>
+      </div>
+      <div class="work">
+        <h3><span>GAME · 2002</span>GBA 游戏</h3>
+        <p>2002 年 9 月 27 日由 Marvelous 发行，5,800 日元。玩法是养成冒险：<b>对话育成</b>、<b>模仿育成</b>（记住丝茉茉的动作再照做）和<b>心理育成</b>三条线，还能收集唧的各种衣服。本站汉化的正是这一作——验收里的晨练 Lv 1–20 就是模仿育成。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="download">
+    <div class="kicker">
+      <span class="no">02</span>
       <h2>下载与打补丁</h2>
       <p>汉化包不含 ROM，也不含存档</p>
     </div>
@@ -238,7 +299,7 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
 
   <section class="wrap section" id="shots">
     <div class="kicker">
-      <span class="no">02</span>
+      <span class="no">03</span>
       <h2>实机画面</h2>
       <p>全部截自打补丁后的成品 ROM</p>
     </div>
@@ -272,7 +333,7 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
 
   <section class="wrap section" id="tech">
     <div class="kicker">
-      <span class="no">03</span>
+      <span class="no">04</span>
       <h2>汉化过程技术记录</h2>
       <p>从字符串扫描到逐帧验收</p>
     </div>
@@ -326,7 +387,7 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
 
   <section class="wrap section" id="status">
     <div class="kicker">
-      <span class="no">04</span>
+      <span class="no">05</span>
       <h2>验收状态与已知边界</h2>
       <p>数字来自仓库内的逐帧日志与截图</p>
     </div>
@@ -361,7 +422,7 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
 
   <section class="wrap section" id="log">
     <div class="kicker">
-      <span class="no">05</span>
+      <span class="no">06</span>
       <h2>版本记录</h2>
       <p>2026-11-27 起，六次封版</p>
     </div>
