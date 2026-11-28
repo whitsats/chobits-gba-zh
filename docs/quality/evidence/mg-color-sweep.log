@@ -1,0 +1,9 @@
+gap=20 round 1 instruction=AABBAABB
+gap=20 result bar=AABBAABB colors=RGGRGGGR greens=5
+gap=22 round 2 instruction=AABBAABB
+gap=22 result bar=BB...... colors=GR...... greens=1
+gap=26 round 3 instruction=BBAABBAA
+gap=26 result bar=AABBA... colors=RRRRR... greens=0
+gap=28 round 4 instruction=AABBAABB
+gap=28 result bar=AABBAABB colors=RGGGGGGG greens=7
+done

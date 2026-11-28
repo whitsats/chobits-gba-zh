@@ -1,0 +1,9 @@
+base lvsig=00036c5f bar=AABBA...
+r1 instruction=AABBAABB delay=28 gap=28
+r1 result bar=AABBAABB colors=GRRGGGGG greens=6 lvsig=0ea84517
+r2 instruction=AABBAABB delay=14 gap=28
+r2 result bar=?....... colors=R....... greens=0 lvsig=00036c5f
+r3 instruction=BBAABBAA delay=28 gap=28
+r3 result bar=AABBAA.. colors=RRRRRR.. greens=0 lvsig=00036c5f
+end lvsig=00036c5f bar=AABBAA..
+done

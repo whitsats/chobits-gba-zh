@@ -47,7 +47,7 @@ client.speedmode(6400); client.SetSoundOn(false)
 savestate.load(dir.."live-1b40.state"); frame(20)
 for i=1,6 do press("A",5,120) end
 W(string.format("start bar=%s lv=%08x strip=%d", readbar(), lvhash(), strip()))
-dump("IWRAM",0x03000000,0x4000,dir.."sc-iw0.bin"); dump("EWRAM",0x02000000,0x40000,dir.."sc-ew0.bin")
+dump("IWRAM",0,0x4000,dir.."sc-iw0.bin"); dump("EWRAM",0,0x40000,dir.."sc-ew0.bin")
 for r=1,3 do
   local seq,wt=nil,0
   while wt<2400 do local s=readbar()
@@ -81,7 +81,7 @@ for r=1,3 do
   W(string.format("round%d done bar=%s strip=%d lv=%08x", r, readbar(), strip(), lvhash()))
   client.screenshot(dir..string.format("sc-r%d.png",r))
 end
-dump("IWRAM",0x03000000,0x4000,dir.."sc-iw1.bin"); dump("EWRAM",0x02000000,0x40000,dir.."sc-ew1.bin")
+dump("IWRAM",0,0x4000,dir.."sc-iw1.bin"); dump("EWRAM",0,0x40000,dir.."sc-ew1.bin")
 W(string.format("end bar=%s lv=%08x strip=%d", readbar(), lvhash(), strip()))
 client.screenshot(dir.."sc-end.png")
 W("done"); client.exit()
