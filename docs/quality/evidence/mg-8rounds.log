@@ -1,0 +1,88 @@
+base f=770 b558=63 lvsig=00036c5f disp=1b40
+oam index cached idx215=-1 idx226=-1 ok=false
+r1 red-window f=770 ctr=false
+r1 press slot1 f=770 letter=A ctr_present=false
+r1 press slot2 f=774 letter=A ctr_present=false
+r1 press slot3 f=778 letter=B ctr_present=false
+r1 press slot4 f=782 letter=B ctr_present=false
+r1 press slot5 f=786 letter=A ctr_present=false
+r1 press slot6 f=790 letter=A ctr_present=false
+r1 press slot7 f=838 letter=B ctr_present=false
+r1 press slot8 f=890 letter=B ctr_present=false
+r1 SENT=AABBAABB (8 keys) invalid=false end_f=894 b558=63 lvsig=00036c5f disp=1b40
+r1 obs f=924 disp=1b40 ctr=false b558=63 lvsig=00036c5f
+r1 obs f=954 disp=1b40 ctr=false b558=63 lvsig=00036c5f
+r1 obs f=984 disp=1b40 ctr=false b558=63 lvsig=00036c5f
+r2 red-window f=984 ctr=false
+r2 press slot1 f=984 letter=? ctr_present=false
+r2 press slot2 f=1094 letter=? ctr_present=true
+r2 press slot3 f=1260 letter=B ctr_present=true
+r2 press slot4 f=1312 letter=B ctr_present=true
+r2 press slot5 f=1364 letter=A ctr_present=true
+r2 press slot6 f=1416 letter=A ctr_present=true
+r2 press slot7 f=1468 letter=B ctr_present=true
+r2 press slot8 f=1520 letter=B ctr_present=true
+r2 SENT=??BBAABB (8 keys) invalid=true end_f=1524 b558=63 lvsig=00036c5f disp=1b40
+r2 obs f=1554 disp=1b40 ctr=true b558=63 lvsig=00036c5f
+r2 obs f=1584 disp=1b40 ctr=true b558=63 lvsig=00036c5f
+r2 obs f=1614 disp=1b40 ctr=true b558=63 lvsig=00036c5f
+r3 red-window f=1638 ctr=false
+r3 press slot1 f=1638 letter=B ctr_present=false
+r3 press slot2 f=1688 letter=B ctr_present=false
+r3 press slot3 f=1740 letter=A ctr_present=false
+r3 press slot4 f=1792 letter=A ctr_present=false
+r3 press slot5 f=1844 letter=B ctr_present=false
+r3 press slot6 f=1896 letter=B ctr_present=false
+r3 press slot7 f=1948 letter=A ctr_present=false
+r3 press slot8 f=2000 letter=A ctr_present=false
+r3 SENT=BBAABBAA (8 keys) invalid=false end_f=2004 b558=63 lvsig=00036c5f disp=1b40
+r3 obs f=2034 disp=1b40 ctr=false b558=63 lvsig=00036c5f
+r3 obs f=2064 disp=1b40 ctr=false b558=63 lvsig=00036c5f
+r3 obs f=2094 disp=1b40 ctr=false b558=63 lvsig=00036c5f
+r4 red-window f=2094 ctr=false
+r4 press slot1 f=2094 letter=? ctr_present=false
+r4 press slot2 f=2206 letter=? ctr_present=true
+r4 press slot3 f=2370 letter=A ctr_present=true
+r4 press slot4 f=2422 letter=A ctr_present=true
+r4 press slot5 f=2474 letter=B ctr_present=true
+r4 press slot6 f=2526 letter=B ctr_present=true
+r4 press slot7 f=2578 letter=A ctr_present=true
+r4 press slot8 f=2630 letter=A ctr_present=true
+r4 SENT=??AABBAA (8 keys) invalid=true end_f=2634 b558=63 lvsig=00036c5f disp=1b40
+r4 obs f=2664 disp=1b40 ctr=true b558=63 lvsig=00036c5f
+r4 obs f=2694 disp=1b40 ctr=true b558=62 lvsig=00036c5f
+r4 obs f=2724 disp=1b40 ctr=true b558=62 lvsig=00036c5f
+r5 red-window f=2856 ctr=false
+r5 press slot1 f=2856 letter=? ctr_present=false
+r5 press slot3 f=2868 letter=? ctr_present=false
+r5 press slot2 f=2900 letter=? ctr_present=false
+r5 SENT=??? (3 keys) invalid=false end_f=5268 b558=62 lvsig=00036c5f disp=1b40
+r5 obs f=5298 disp=1b40 ctr=false b558=62 lvsig=00036c5f
+r5 obs f=5328 disp=1b40 ctr=false b558=62 lvsig=00036c5f
+r5 obs f=5358 disp=1b40 ctr=false b558=62 lvsig=00036c5f
+r6 red-window f=5358 ctr=false
+r6 press slot1 f=5358 letter=? ctr_present=false
+r6 press slot2 f=5362 letter=? ctr_present=false
+r6 press slot3 f=5366 letter=? ctr_present=false
+r6 SENT=??? (3 keys) invalid=false end_f=7770 b558=62 lvsig=00036c5f disp=1b40
+r6 obs f=7800 disp=1b40 ctr=false b558=62 lvsig=00036c5f
+r6 obs f=7830 disp=1b40 ctr=false b558=62 lvsig=00036c5f
+r6 obs f=7860 disp=1b40 ctr=false b558=62 lvsig=00036c5f
+r7 red-window f=7860 ctr=false
+r7 press slot1 f=7860 letter=? ctr_present=false
+r7 press slot2 f=7864 letter=? ctr_present=false
+r7 press slot3 f=7868 letter=? ctr_present=false
+r7 SENT=??? (3 keys) invalid=false end_f=10272 b558=62 lvsig=00036c5f disp=1b40
+r7 obs f=10302 disp=1b40 ctr=false b558=62 lvsig=00036c5f
+r7 obs f=10332 disp=1b40 ctr=false b558=62 lvsig=00036c5f
+r7 obs f=10362 disp=1b40 ctr=false b558=62 lvsig=00036c5f
+r8 red-window f=10362 ctr=false
+r8 press slot1 f=10362 letter=? ctr_present=false
+r8 press slot2 f=10366 letter=? ctr_present=false
+r8 press slot3 f=10370 letter=? ctr_present=false
+r8 SENT=??? (3 keys) invalid=false end_f=12774 b558=62 lvsig=00036c5f disp=1b40
+r8 obs f=12804 disp=1b40 ctr=false b558=62 lvsig=00036c5f
+r8 obs f=12834 disp=1b40 ctr=false b558=62 lvsig=00036c5f
+r8 obs f=12864 disp=1b40 ctr=false b558=62 lvsig=00036c5f
+total keys=44 final f=12864 b558=62 lvsig=00036c5f disp=1b40
+done
