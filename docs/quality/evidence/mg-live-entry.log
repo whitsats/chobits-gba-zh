@@ -1,0 +1,7 @@
+== live start disp=1340
+after 22 A presses disp=1b40
+idle 600f: lit=3072 box=528945e2 changes=0
+press A     lit 3072->3072 box 528945e2->528945e2 changed=false
+press B     lit 3072->3072 box 528945e2->528945e2 changed=false
+press Start lit 3072->3072 box 528945e2->528945e2 changed=false
+done

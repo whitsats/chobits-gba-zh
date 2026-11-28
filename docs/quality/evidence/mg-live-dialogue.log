@@ -1,0 +1,19 @@
+start disp=1b40 letters=4
+ 1 A disp=1b40 letters=6
+ 2 A disp=1b40 letters=3
+ 3 A disp=1b40 letters=3
+ 4 A disp=1b40 letters=2
+ 5 A disp=1b40 letters=2
+ 6 A disp=1b40 letters=4
+ 7 A disp=1b40 letters=5
+ 8 A disp=1b40 letters=7
+ 9 A disp=1b40 letters=1
+10 A disp=1b40 letters=1
+11 A disp=1b40 letters=2
+12 A disp=1b40 letters=1
+13 A disp=1b40 letters=3
+14 A disp=1b40 letters=5
+15 A disp=1b40 letters=6
+16 A disp=1b40 letters=8
+PROMPT VISIBLE
+done
