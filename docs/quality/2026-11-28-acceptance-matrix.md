@@ -881,3 +881,44 @@ A/B/Start 均无变化，见 `evidence/mg-live-entry.log`）**是在教学对白
 从 `local/full-qa/mg/live-1b40.state` 继续按 A 直到教学对白结束（判据：y=134–145 区域出现
 **稳定的 8 字位、且为红/绿两态之一**，而不是文字抖动）；那之后才是真正的输入窗口，
 届时再做"按键 → 画面/内存变化"的交互性检验，然后才是过关信号与等级字段。
+
+---
+
+## 18. 第十三轮：读屏修正（BG3 漏加 HOFS/VOFS），丝茉茉指令终于能读对
+
+### 18.1 我先前错在哪
+
+1. **把 A 当"推进对话"乱按**：体操里 A 就是输入键之一，连按 A 等于在瞎答，所以永远出不来可读的指令条。
+2. **读屏漏了滚动**：`glyph()` 只用了 tilemap 坐标，没有加 `BG3HOFS(0x04000024)/BG3VOFS(0x04000026)`，
+   取到的像素整体错位，于是 8 个字位全部判成 `?`——这就是"按攻略读不到"的直接原因。
+
+### 18.2 修正后（`tools/qa/mg-verify2.lua`）
+
+按攻略顺序执行：`f1-f1-d05-044-new-day.state` → 22 次 A 到 `0x1B40` → 6 次 A 跳过教学对白 →
+**只读不按**，等丝茉茉把指令条显示满 8 位 → 读出序列 → 等它清空 → 按同一序列。
+
+实测（`evidence/mg-verify2.log`）：
+
+```
+dialogue skipped, bar=AABBA...
+round1 instruction=AABBAABB (waited 120 frames) lvhash=553bf809
+round2 instruction=BBAABBAA (waited 330 frames)
+round3 instruction=AABBAABB (waited 240 frames)
+rounds=3 final lvhash=553bf809
+```
+
+读屏在真实体操画面上**连续三轮读对**（截帧 `evidence/mg-instruction-aabbaabb.png`：
+绿色指令条 `AABBAABB`），这就是之前几轮一直没做到的。
+
+### 18.3 仍未成立的部分（本轮实测）
+
+- **输入窗口判定不可靠**：round1/round3 的"等清空"等满 1200 帧超时（round2 只用 210 帧），
+  说明清空并不等于输入开始；在超时的情况下按下的是"还没到你的回合"。
+- **0 字节内存差分**：跳过教学后与跑完三轮后的
+  `IWRAM(0x03000000,16K)` 与 `EWRAM(0x02000000,256K)` 全量比对 **0 字节不同**
+  （`local/full-qa/mg/st-iw0.bin` vs `st-iw1.bin`），说明这三轮没有被计分。
+- `lvhash` 恒为 `553bf809`（右上 Lv 框，BG1 区域）。
+
+结论：**读屏这关过了，按键相位这关还没过**。下一步只做一件事：把"输入窗口"的判据从
+"指令条清空"换成可观测信号——在指令条清空后按一次 A/B，观察是否立刻出现"判定反馈"
+（字符变红/闪烁，或进度条变化），用一个探测按键把窗口边界量出来，再按整串。
