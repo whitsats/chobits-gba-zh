@@ -1264,7 +1264,7 @@ r5..r8 SENT=??? (3 keys)                 ← 红阶段提前结束，未凑满 8
 ### 24.2 结算检测：从未出现
 
 `disp`（DISPCNT）在 8 回合全程保持 `1b40`，日志里没有一条 `DISPCNT CHANGED`；
-最后一帧 `evidence/mg-8rounds-final.png`（f=12774）仍是体操场景。
+最后一帧 `evidence/mg-8rounds-final.png`（截于 `total keys` 之后，f≈12864；最后一条观测日志是 f=12774）仍是体操场景。
 → **本场景不存在"回合结算画面"**，也就没有可以读分数的界面。
 
 ### 24.3 全域差分（8 回合前后，含首次 SRAM dump）
@@ -1306,6 +1306,7 @@ r5..r8 SENT=??? (3 keys)                 ← 红阶段提前结束，未凑满 8
 
 - 体操等级分支：**未成立（终态）** —— 入口不可达计分；Lv 2–20 全部未覆盖。
 - 本轮证据：`evidence/mg-8rounds.log`（r1 f=770..894、r3 f=1638..2004 合规满 8 键；
-  r2/r4 invalid；r5–r8 只 3 键）、`evidence/mg-8rounds-final.png`（f=12774，disp 仍 1b40）、
+  r2/r4 invalid；r5–r8 只 3 键）、`evidence/mg-8rounds-final.png`（f≈12864，disp 仍 1b40）、
   `r8a-sram.bin` vs `r8b-sram.bin`（0 字节差异）。
 - 未发版。
+- 交接给第二位验收者的文档：`docs/quality/2026-11-28-handover.md`（唯一合规入口、复跑命令、作废清单、7 条判断清单）。
