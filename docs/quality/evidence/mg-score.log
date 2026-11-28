@@ -1,0 +1,12 @@
+start bar=AABBA... lv=553bf809 strip=2977
+round1 instruction=AABBAABB
+round1 window opened at probe 1 (bar=A....... strip=2977)
+round1 done bar=B....... strip=2977 lv=553bf809
+round2 instruction=BBAABBAA
+round2 window opened at probe 1 (bar=B....... strip=2977)
+round2 done bar=BBAABBAA strip=2977 lv=553bf809
+round3 instruction=BBAABBAA
+round3 window opened at probe 1 (bar=?....... strip=2977)
+round3 done bar=?....... strip=2977 lv=553bf809
+end bar=?....... lv=553bf809 strip=2977
+done
