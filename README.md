@@ -1,6 +1,8 @@
-# 人形电脑天使心（GBA）简体中文汉化 v0.9.5
+# 人形电脑天使心（GBA）简体中文汉化（已暂停发布）
 
-GBA《ちょびっツ ～アタシだけのヒト～》（AOCJ / `CHOBITS-MMV1`）的简体中文汉化。
+> **停发公告（2026-11-29）**：经人工复核剧情译文，发现此前基于 `glm-4-flash` 批量翻译的文本存在较多错译、上下文错位串行及硬断行问题，整体阅读体验不达标。**现已将原 `v0.9.5` Release 撤回为草稿并暂停公开分发**，待全量文本重新翻译与人工精校后再另行发布。
+
+GBA《ちょびっツ ～アタシだけのヒト～》（AOCJ / `CHOBITS-MMV1`）的简体中文汉化工程。
 补丁以 IPS 差分发布，**不包含 ROM 本体**；请使用自己合法持有的日版卡带转储。
 
 原作是 CLAMP 的漫画《Chobits》（《周刊 Young Magazine》2000–2002 年连载，全 8 卷 88 话）：
@@ -9,8 +11,8 @@ GBA《ちょびっツ ～アタシだけのヒト～》（AOCJ / `CHOBITS-MMV1`�
 本作的 GBA 游戏由 Marvelous 于 2002-09-27 发行，是含对话、模仿与心理三条育成线的养成冒险，
 汉化覆盖其全部文本、字模与界面图块。
 
-- 项目主页（汉化过程技术分享、实机截图）：<https://whitsats.github.io/chobits-gba-zh/>
-- 下载：<https://github.com/whitsats/chobits-gba-zh/releases/latest>
+- 项目主页（技术记录与当前状态）：<https://whitsats.github.io/chobits-gba-zh/>
+- 发布状态：**暂停发布**（`v0.9.5` 已撤回草稿，等待文本全量返工）
 - 同作 PS2 简体中文汉化：<https://whitsats.github.io/chobits-ps2-zh/> · [GitHub](https://github.com/whitsats/chobits-ps2-zh)
 - 同作 PS2 → WebGAL / Android 移植：<https://whitsats.github.io/chobits-ps2-port/> · [GitHub](https://github.com/whitsats/chobits-ps2-port)
 
@@ -29,16 +31,10 @@ GBA《ちょびっツ ～アタシだけのヒト～》（AOCJ / `CHOBITS-MMV1`�
 详见 [验收报告](docs/quality/2026-11-28-acceptance-report.md) 与
 [验收矩阵](docs/quality/2026-11-28-acceptance-matrix.md)。
 
-## 打补丁
+## 停发与本地重建说明
 
-1. 到 [Releases](https://github.com/whitsats/chobits-gba-zh/releases/latest) 下载
-   `chobits-gba-zh-hans-v0.9.5.zip`（汉化包，不含 ROM）。
-2. 把干净日版 `.gba` 拖到包内的 `Chobits-GBA-Patcher.exe` 上；或运行
-   `python patcher.py <日版.gba>`；或把 `chobits-gba-zh-hans-v0.9.5.ips` 交给任意 IPS 工具。
-3. 原盘 SHA-256 必须是 `443cd8ece2124a9997283d8afb63cbdd95d17914424af65319f4b86e6914591f`，
-   成品 SHA-256 应为 `97b80e8f86b702857e970c18cdb862dbfdfdc274b0818cf151d30e53c5343da9`。
-
-工具源码与构建方式见 [`patcher/`](patcher/README.md)。
+当前公开 Release（`v0.9.5`）已撤回为草稿，不再对外提供汉化包下载，等待译稿全面返工校对。
+以下仅保留本地从仓库源码构建与校验的参考命令：
 
 ## 构建与验证
 
