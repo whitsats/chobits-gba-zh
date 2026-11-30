@@ -186,7 +186,7 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
   <a class="brand" href="./">人形电脑天使心<small>CHOBITS · GBA 汉化</small></a>
   <nav aria-label="页面导航">
     <a href="#about">作品</a>
-    <a href="#download">发布状态</a>
+    <a href="#download">下载补丁</a>
     <a href="#shots">实机画面</a>
     <a href="#tech">技术记录</a>
     <a href="#status">验收状态</a>
@@ -197,20 +197,23 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
 <main id="main">
   <div class="wrap hero">
     <div>
-      <p class="eyebrow">Game Boy Advance · 简体中文汉化 · 已暂停发布</p>
+      <p class="eyebrow">Game Boy Advance · 简体中文汉化 v0.9.6</p>
       <h1>人形电脑天使心<span class="jp">ちょびっツ ～アタシだけのヒト～</span></h1>
       <p class="lead">
-        <b>停发公告（2026-11-29）：</b>经人工复核剧情译文，此前基于 <code>glm-4-flash</code> 批量机翻的 7,037 条文本存在较多错译、上下文错位串行及硬断行问题，整体阅读质量不达标。
-        原 <code>v0.9.5</code> Release 已撤回为草稿并<b>暂停对外下载</b>，待全量文本重译与精校后再重新发布。
+        2001 年 GBA 上的《Chobits》，在 2026 年 11 月被整部译成简体中文：
+        <b>7,037 条</b>主线与系统文本、<b>1,938 个字模</b>，换装、日期牌、姓名输入与 CG 鉴赏界面一并重绘；
+        <code>v0.9.6</code> 已完成全量剧本上下文重译与断行重整。
+        补丁以 IPS 差分发布，<b>不包含 ROM</b>；用自己合法持有的日版转储打上补丁即可游玩。
       </p>
       <div class="links">
-        <a class="button ghost" href="#status">查看停发原因与现状</a>
-        <a class="button ghost" href="#tech">看技术记录</a>
+        <a class="button" href="https://github.com/whitsats/chobits-gba-zh/releases/latest">下载汉化包 v0.9.6</a>
+        <a class="button ghost" href="#tech">看汉化怎么做</a>
       </div>
       <p class="meta">
-        <span>Release v0.9.5 已撤回草稿</span>
-        <span>待译文全量返工</span>
+        <span>补丁 398,282 字节</span>
         <span>原盘 8 MiB</span>
+        <span>Windows 一键工具</span>
+        <span>也可用任意 IPS 工具</span>
       </p>
     </div>
     <figure class="cover">
@@ -263,23 +266,38 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
   <section class="wrap section" id="download">
     <div class="kicker">
       <span class="no">02</span>
-      <h2>发布状态</h2>
-      <p>当前暂停对外分发 · 文本返工中</p>
+      <h2>下载与打补丁</h2>
+      <p>汉化包不含 ROM，也不含存档</p>
     </div>
     <div class="download">
-      <h3>已撤回 v0.9.5 公开发布</h3>
-      <p style="margin-bottom:16px">由于此前自动化翻译阶段未经逐句审校，实际游玩存在大量误译、上下文错槽与断行问题，因此已于 <b>2026-11-29</b> 将 GitHub Release <code>v0.9.5</code> 转为草稿并下线补丁包下载。若你希望体验已完整精校的《Chobits》汉化，可先查看<a href="https://whitsats.github.io/chobits-ps2-zh/">同作 PS2 简体中文汉化</a>或<a href="https://whitsats.github.io/chobits-ps2-port/">WebGAL / 安卓移植版</a>。</p>
+      <div class="cols">
+        <div>
+          <span class="step">方式 A · 推荐</span>
+          <h3>一键工具</h3>
+          <p>解压汉化包，把干净日版 <code>.gba</code> 拖到 <code>Chobits-GBA-Patcher.exe</code> 上。程序校验原盘哈希、写补丁、再校验成品，原盘不会被修改。</p>
+        </div>
+        <div>
+          <span class="step">方式 B · 命令行</span>
+          <h3>Python 脚本</h3>
+          <p><code>python patcher.py &lt;日版.gba&gt;</code><br>只用标准库，跨平台。补丁放在同目录即可自动找到。</p>
+        </div>
+        <div>
+          <span class="step">方式 C · 任意工具</span>
+          <h3>Lunar IPS / Flips</h3>
+          <p>用常见 IPS 工具把 <code>chobits-gba-zh-hans-v0.9.6.ips</code> 打到原盘上，效果相同。</p>
+        </div>
+      </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>文件</th><th>状态</th><th>SHA-256（仅作历史核对）</th></tr></thead>
+          <thead><tr><th>文件</th><th>用途</th><th>SHA-256</th></tr></thead>
           <tbody>
-            <tr><td>干净日版 ROM</td><td>需自备原版转储</td><td><code>443cd8ec…e6914591f</code></td></tr>
-            <tr><td>v0.9.5 IPS（已撤回）</td><td>已转草稿停发，380,368 B</td><td>见仓库内 <code>dist/SHA256SUMS</code></td></tr>
-            <tr><td>v0.9.5 成品 ROM（已撤回）</td><td>待重译后重新构建</td><td><code>97b80e8f…c5343da9</code></td></tr>
+            <tr><td>干净日版 ROM</td><td>打补丁的输入（需自备）</td><td><code>443cd8ec…e6914591f</code></td></tr>
+            <tr><td>v0.9.6 IPS</td><td>差分补丁，398,282 B</td><td>见包内 <code>SHA256SUMS</code></td></tr>
+            <tr><td>打完补丁的 ROM</td><td>成品校验值</td><td><code>1063bbfc…206beae4</code></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">注：工程侧的字库、图块重绘、控制符保留与小游戏流程验证已完成基线；后续仅需集中重做 7,037 条译稿即可重新封版。</p>
+      <p class="note">补丁只覆盖文本、字模、界面图块与存读档金额行的布局坐标。若原盘哈希不符，工具会拒绝写入——请确认是 <code>AOCJ</code> / <code>CHOBITS-MMV1</code> 的日版转储。</p>
     </div>
   </section>
 
@@ -392,9 +410,8 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
           <li>换装四页、16 件衣服名称与提示两态；附加内容与 CG 鉴赏排版。</li>
           <li>存档提示「唧，记住了。」；<code>0 元</code>／<code>6000 元</code> 在存读档界面分别核对。</li>
         </ul>
-        <h3 style="margin-top:22px">未覆盖 / 待返工</h3>
+        <h3 style="margin-top:22px">未覆盖</h3>
         <ul>
-          <li><b>剧情文本翻译质量（阻断项）</b>：此前 7,037 条使用 <code>glm-4-flash</code> 批跑未做全量人工精校，存在错译、前后串槽与硬断行问题，已撤回 Release 返工。</li>
           <li>尾声 1–7 的自然解锁路线（<code>SRAM 0x30</code> bit0–6 未定位自然写入源）。</li>
           <li>双机传输与 GBA 真机兼容性：按项目约定免测。</li>
         </ul>
@@ -419,8 +436,8 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
       <p>2026-11-27 起，六次封版</p>
     </div>
     <dl class="log">
-      <dt>暂停发布</dt><dd><b>撤回 v0.9.5 公开发布</b>（2026-11-29）：复核发现剧本译文存在较多错译与错位串行，Release 已转为草稿暂停分发，文本待全量重译精校。</dd>
-      <dt>v0.9.5</dt><dd><b>CG 鉴赏详情页</b>：编号、时间、地点按列对齐，白色底板与列间留白（已撤回草稿）。</dd>
+      <dt>v0.9.6</dt><dd><b>全量剧本重译与排版重整</b>（2026-11-30）：按连续上下文分组重译全部 6,819 条可译文本，消除批处理错位串行、数字错译与术语混乱，重整 `≤15` 字标点避头尾断行，使用 1,938 个动态字模构建发布。</dd>
+      <dt>v0.9.5</dt><dd><b>CG 鉴赏详情页</b>：编号、时间、地点按列对齐，白色底板与列间留白。</dd>
       <dt>v0.9.4</dt><dd><b>界面收尾</b>：标题画面沿日版原始素材；修存档完成提示叠字、金额行行距；换装、日期牌、店招、过场与附加内容全部汉化；补回 172 条控制符。</dd>
       <dt>v0.9.3</dt><dd><b>残字修复</b>：存读档气泡接缝处 2 px 粉点清除；打通 EEPROM 存档取证。</dd>
       <dt>v0.9.2</dt><dd><b>换字体</b>：改用 Fusion Pixel 原生 12/10/8 px，统一 2 号色笔画，重绘胶囊按钮。</dd>
@@ -439,6 +456,7 @@ td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(43,37,3
   </div>
   <nav aria-label="相关链接">
     <a href="https://github.com/whitsats/chobits-gba-zh">源代码仓库</a>
+    <a href="https://github.com/whitsats/chobits-gba-zh/releases/latest">最新 Release</a>
     <a href="https://whitsats.github.io/chobits-ps2-zh/">同作 PS2 简体中文汉化</a>
     <a href="https://whitsats.github.io/chobits-ps2-port/">同作 PS2 → WebGAL / 安卓移植</a>
     <a href="https://github.com/whitsats/is-pure-zh">同作者的 PS2 汉化</a>
