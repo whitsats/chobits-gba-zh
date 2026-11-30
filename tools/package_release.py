@@ -11,7 +11,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "v0.9.5"
+VERSION = "v0.9.6"
 NAME = f"chobits-gba-zh-hans-{VERSION}"
 DIST = ROOT / "dist"
 PATCH = DIST / f"chobits-gba-zh-hans-{VERSION}.ips"

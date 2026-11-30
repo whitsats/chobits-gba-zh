@@ -1,15 +1,14 @@
-# 人形电脑天使心（GBA）简体中文补丁 v0.9.5（已暂停发布）
+# 人形电脑天使心（GBA）简体中文补丁 v0.9.6
 
-> **停发说明（2026-11-29）**：由于剧本译文存在较多错译、上下文错位串行及硬断行问题，`v0.9.5` 已从 GitHub Releases 撤回为草稿并暂停对外分发，待文本重译精校后重新打包发布。
-
-《ちょびっツ ～アタシだけのヒト～》（AOCJ / CHOBITS-MMV1）的简体中文 IPS 补丁（存档保留）。
+《ちょびっツ ～アタシだけのヒト～》（AOCJ / CHOBITS-MMV1）的简体中文 IPS 补丁。
 
 ## 内容
 
 | 文件 | 说明 |
 |---|---|
-| `chobits-gba-zh-hans-v0.9.5.ips` | 日版 → 简中的 IPS 补丁（380,368 字节） |
-| `chobits-gba-zh-hans-v0.9.5.zip` | 汉化包：IPS + 一键工具 + 使用说明（不含 ROM） |
+| `chobits-gba-zh-hans-v0.9.6.ips` | 日版 → 简中的 IPS 补丁（398,282 字节） |
+| `chobits-gba-zh-hans-v0.9.6.zip` | 汉化包：IPS + 一键工具 + 使用说明（不含 ROM） |
+| `chobits-gba-zh-hans-v0.9.5.zip` | v0.9.5 归档（已撤版） |
 | `chobits-gba-zh-hans-v0.9.4.zip` | v0.9.4 归档 |
 | `SHA256SUMS` | 干净日版、成品 ROM、补丁本身的 SHA-256 |
 
@@ -22,17 +21,17 @@
    SHA-256 必须是 `443cd8ece2124a9997283d8afb63cbdd95d17914424af65319f4b86e6914591f`。
 2. 应用补丁（任选其一）：
    - Lunar IPS / Floating IPS（Flips）等常见 IPS 工具；
-   - 本仓库自带：`python -B tools/ips.py apply <日版ROM> dist/chobits-gba-zh-hans-v0.9.5.ips <输出.gba>`
+   - 本仓库自带：`python -B tools/ips.py apply <日版ROM> dist/chobits-gba-zh-hans-v0.9.6.ips <输出.gba>`
 3. 校验成品：
-   SHA-256 应为 `97b80e8f86b702857e970c18cdb862dbfdfdc274b0818cf151d30e53c5343da9`。
+   SHA-256 应为 `1063bbfcf8a053a8bccc25d3f9e058458f658e98d93cc6d04d07ddd3206beae4`。
 
 ## 汉化包（Release 附件）
 
-`chobits-gba-zh-hans-v0.9.5.zip` 是发给玩家的完整包，**不含 ROM**：
+`chobits-gba-zh-hans-v0.9.6.zip` 是发给玩家的完整包，**不含 ROM**：
 
 ```
-chobits-gba-zh-hans-v0.9.5/
-  chobits-gba-zh-hans-v0.9.5.ips
+chobits-gba-zh-hans-v0.9.6/
+  chobits-gba-zh-hans-v0.9.6.ips
   Chobits-GBA-Patcher.exe      把干净日版拖上去即可，先校验原盘再校验成品
   使用说明.txt
   SHA256SUMS
