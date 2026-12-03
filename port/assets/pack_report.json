@@ -1,0 +1,82 @@
+{
+  "source_manifest": "local/port/assets_extracted/kaggle_pack/manifest.json",
+  "manifest_entries": 1636,
+  "base_files": 1634,
+  "hd_files": 291,
+  "duplicates_resolved": 310,
+  "cross_directory_duplicates": [
+    {
+      "rel": "03_c14_anim/g7_hideki_00.png",
+      "canonical": "03_c14/c14_24.png"
+    },
+    {
+      "rel": "03_c14_anim/g6a_chii_turn_05.png",
+      "canonical": "03_c14/c14_18.png"
+    },
+    {
+      "rel": "03_c14_anim/g6b_hideki_turn_03.png",
+      "canonical": "03_c14/c14_17.png"
+    },
+    {
+      "rel": "03_c14_anim/g6b_hideki_turn_05.png",
+      "canonical": "03_c14/c14_17.png"
+    },
+    {
+      "rel": "05_kao_rgba/KAO_smo_aob_f00.png",
+      "canonical": "01_ui_rgba/ui_kao_sumomo_f00.png"
+    }
+  ],
+  "skipped_placeholders": [
+    "01_bg/bb.png",
+    "02_cg/005_dammy.png"
+  ],
+  "excluded_tall_redraws": [],
+  "source_breakdown": {
+    "04_op_hands_anim_bg": 27,
+    "duplicate_copies": 310,
+    "input_4x": 1105,
+    "06_minigame_rgba": 192
+  },
+  "hd_aspect_worst": [
+    {
+      "rel": "02_cg/030_grp15.png",
+      "aspect_error": 0.0017391304347824654,
+      "size": [
+        2048,
+        1840
+      ]
+    },
+    {
+      "rel": "02_cg/117_grp102.png",
+      "aspect_error": 0.0008230452674897748,
+      "size": [
+        2048,
+        1944
+      ]
+    },
+    {
+      "rel": "02_cg/039_grp24.png",
+      "aspect_error": 0.0002929687500000666,
+      "size": [
+        1412,
+        2048
+      ]
+    },
+    {
+      "rel": "02_end/160_end1.png",
+      "aspect_error": 0.00024420024420024333,
+      "size": [
+        2048,
+        1365
+      ]
+    },
+    {
+      "rel": "02_end/161_end2.png",
+      "aspect_error": 0.00024420024420024333,
+      "size": [
+        2048,
+        1365
+      ]
+    }
+  ]
+}

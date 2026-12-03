@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "source": "port_layer_ending_registry",
+  "note": "10 个结局的注册/回放槽位，只引用原版 02_end 资源与序号。解锁位已由汉化验收报告 §35.14 实测：SRAM 0x30 bit0–7 = 尾声 1–8，SRAM 0x3F bit0–1 = 尾声 9–10；但“怎样自然到达这些 bit”的原生判定函数（ending 0x0802D8A8 / day* / SelectDay*）尚未反编译，condition 保持 null，不伪造阈值、旗标或路线。",
+  "endings": [
+    {
+      "id": "160_end1",
+      "title": "尾声 1",
+      "asset": [
+        "02_end",
+        "160_end1"
+      ],
+      "condition": null,
+      "registry": {
+        "storage": "sram",
+        "offset": "0x30",
+        "bit": 0
+      },
+      "condition_status": "unknown_native"
+    },
+    {
+      "id": "161_end2",
+      "title": "尾声 2",
+      "asset": [
+        "02_end",
+        "161_end2"
+      ],
+      "condition": null,
+      "registry": {
+        "storage": "sram",
+        "offset": "0x30",
+        "bit": 1
+      },
+      "condition_status": "unknown_native"
+    },
+    {
+      "id": "162_end3",
+      "title": "尾声 3",
+      "asset": [
+        "02_end",
+        "162_end3"
+      ],
+      "condition": null,
+      "registry": {
+        "storage": "sram",
+        "offset": "0x30",
+        "bit": 2
+      },
+      "condition_status": "unknown_native"
+    },
+    {
+      "id": "163_end4",
+      "title": "尾声 4",
+      "asset": [
+        "02_end",
+        "163_end4"
+      ],
+      "condition": null,
+      "registry": {
+        "storage": "sram",
+        "offset": "0x30",
+        "bit": 3
+      },
+      "condition_status": "unknown_native"
+    },
+    {
+      "id": "164_end5",
+      "title": "尾声 5",
+      "asset": [
+        "02_end",
+        "164_end5"
+      ],
+      "condition": null,
+      "registry": {
+        "storage": "sram",
+        "offset": "0x30",
+        "bit": 4
+      },
+      "condition_status": "unknown_native"
+    },
+    {
+      "id": "165_end6",
+      "title": "尾声 6",
+      "asset": [
+        "02_end",
+        "165_end6"
+      ],
+      "condition": null,
+      "registry": {
+        "storage": "sram",
+        "offset": "0x30",
+        "bit": 5
+      },
+      "condition_status": "unknown_native"
+    },
+    {
+      "id": "166_end7",
+      "title": "尾声 7",
+      "asset": [
+        "02_end",
+        "166_end7"
+      ],
+      "condition": null,
+      "registry": {
+        "storage": "sram",
+        "offset": "0x30",
+        "bit": 6
+      },
+      "condition_status": "unknown_native"
+    },
+    {
+      "id": "167_end8",
+      "title": "尾声 8",
+      "asset": [
+        "02_end",
+        "167_end8"
+      ],
+      "condition": null,
+      "registry": {
+        "storage": "sram",
+        "offset": "0x30",
+        "bit": 7
+      },
+      "condition_status": "unknown_native"
+    },
+    {
+      "id": "168_end9",
+      "title": "尾声 9",
+      "asset": [
+        "02_end",
+        "168_end9"
+      ],
+      "condition": null,
+      "registry": {
+        "storage": "sram",
+        "offset": "0x3F",
+        "bit": 0
+      },
+      "condition_status": "unknown_native"
+    },
+    {
+      "id": "169_end10",
+      "title": "尾声 10",
+      "asset": [
+        "02_end",
+        "169_end10"
+      ],
+      "condition": null,
+      "registry": {
+        "storage": "sram",
+        "offset": "0x3F",
+        "bit": 1
+      },
+      "condition_status": "unknown_native"
+    }
+  ]
+}

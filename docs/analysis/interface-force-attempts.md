@@ -880,3 +880,51 @@ MESSAGE HISTORY
 3. 20 个循环（A×12 + 等）后 f=17708 进入第 2 天下午地图（MAP_RELEASED.png）——小游戏失败不阻断日程。
 4. 地图光标枚举：DUKLYON(f=17664)/关预备校(17838)/站前(18070)/奇洛儿(18302)/山谷书店(18418)。
 5. 扫描中途被重置（GS_00/GS_11 标题、GS_20 取名界面），着せかえ 未走到。
+
+## 56. 第二十一轮（2026-12-01）：W1 复核——场景数据表/处理器表，不是事件 VM
+
+1. `0x731a04` 是 68 项场景数据表（每项 `u8 page_count` + `u32 param_ptr` + 页指针），`0x93074` 的 `B01_BGM01` 等只是“BGM 名 → 场景数据”的关联，不能据此把页面判成音乐序列。
+2. `0x731800` 是 56 项混合表（`(0, ptr)`）：entry 1 是 `0x39c` 数据、entry 10 是代码、entry 11 是数据、entry 13 `0x0803D14D` 是 CG handler；不能整体称为“场景处理器表”。
+3. 事件/日程/尾声由原生 Thumb 函数 `Event000…Event087`、`day01…day15`、`SelectDay01…15`、`ending` 实现，不是 `0x731a04` 的命令流；`local/analysis/vm/ops.txt` 全 0 与 `hits 0` 与此一致。
+4. 文本指针表 `0x84E74` 的 1,211 组已接入 `scenes.json`（故事段 1,103 组，仅第 1 天 22 组有证据定日）；VN 选择、旗标/数值、逐事件视听与 10 尾声条件仍未还原。地图 9 个地点已接到真实文本组，reason 不再是“等待解码”。
+
+## 57. 第二十二轮（2026-12-01）：文本组层与动态负结果
+
+1. `tools/port/extract_event_groups.py` 重建 1,211 组并写 `event_groups.json`；`build_scenes.py` 生成 `event_g0038…event_g1140` 共 1,103 个场景，`scenes=1108`、`say=8963`、`archive=262`。
+2. `0x800A084` 是场景/文本上下文初始化、`0x801F75C` 是 XOR 解密、`Talk004(ctx,-0x20)` 解密上下文，均不是事件 VM/对话绘制。
+3. `local/full-qa/*.state` 是 BizHawk ZIP，不是 mGBA state；`mGBA -t` 不会加载。BizHawk Lua 读到 `0x03003400=0x086FFFDC`（ROM 末尾的压缩脚本/图形数据），不是当前文本槽；IWRAM 里只找到文本表基址 `0x03003404=0x0804D140`。
+4. 因而没有把 QA 存档的 day 写进数据；第 2–14 天仍为 `unknown`，`choice=0`，`endings.json` 的 `condition` 全为 `null`。详见 [w1-native-events.md](w1-native-events.md)。
+
+## 58. 第二十三轮（2026-12-01）：脚本 VM 分发表与事件字节码已解出
+
+1. 修正第 56/57 轮结论：`Event000…Event087`、`day01…day15`、`SelectDay01…15`、`ending`
+   不是独立原生事件函数。每条符号的 `ident` 都指向 `0x32 <u24 body>` VM 入口，body
+   才是字节码；`Talk004`/`SetEventFlag`/`DrawEventBg` 等只是 VM 可调用的原生辅助。
+2. VM 解释循环 `0x08003dc4`：`0x3df0` 读 `ctx+0x2e74` cursor，`0x3df2` 加
+   `ctx+0x2e88` 脚本基址，`0x3df4` 取 opcode，`0x3e12` 取低 7 位，`0x3e18` 查
+   `0x93690` 的 128 项 handler 表。表项是 Thumb 地址，必须清 bit0（例
+   `0x080052d1 -> call handler 0x080052d0`）。
+3. 字节码基址 file `0x6fffdc` / CPU `0x086fffdc`；符号表 `0x4d140` 记录
+   `<IHHII>`（ident/flags/argc/param_desc/name_ptr），`p2` 是名字，如
+   `0x0804c03c "PlayMusic"`。`0x36 <u16>` 是 call，符号记录索引为 `operand+1`。
+4. 关键 opcode：`0x06` push u16、`0x01` load global、`0x02..05` arg0..3、
+   `0x24/25/26/27` eq/ne/lt/ge、`0x1c/1d` and/or、`0x30/31` jz/jnz u24、
+   `0x32` jmp/函数头 u24、`0x36` call、`0x37/38/39` enter/return_value/return。
+   符号表没有 `Event013/029/058`，数据显式 missing，不补造。
+5. 文本 id 是 `0x84e74` refs 索引，不是 `lines` 排序：`Print(221) -> refs[221]=149`；
+   `SelectDay01` 的 8861/8862/8863 -> refs ->「０００/００１/００２」。
+   `ending` 的 10 个 `ENDn` 在 VM 块内，条件来自 flag/trust/intelligence/affection
+   与 2/6/9/17/22 常量比较。
+6. 产物与复核：`tools/port/disasm_event_vm.py` -> `event_script_disasm.json`
+   （160 个 VM 函数、0 unknown block），`tools/port/build_event_vm.py` ->
+   `event_vm.json`（125 个运行期 Event/15 day/15 Select/10 ending），`build_scenes.py`
+   生成 `vm_*` 场景与 `days`/`endings`。四条验证命令与单测全 0。
+7. 已关闭（2026-12-02）：`AddChiParam0/1/2/3`、`Down`、`Data0/1/2/3`、`DataDown`
+   的 VM body（符号索引 204–213）按顺序调用 PlaySound/GetCurrentCloth/DrawChi/
+   DrawChiWindow/Print（文本 id 184–193），不写 global-41 属性槽，是纯表现反馈；真正的属性变更是紧邻的
+   `AddParam(channel,value)`，channel 0/1/2 映射 intelligence/trust/affection，
+   value 为有符号 16 位。数据中 236 条标 `kind:"chi_reaction"`、`cosmetic:true`、
+   `resolution:"body_events_verified"`，运行时按 body 顺序发出并显示事件；
+   `S10` 缺失标 `missing_asset`、DrawChi 贴图标 `pose_only`。仍保留的显式
+   unknown 只有资源 index：`DrawFace` 4,984、`DrawBg`/`DrawEventBg` 486、服装
+   30 处；数据保留 index/地址/reason，不猜资源 id。

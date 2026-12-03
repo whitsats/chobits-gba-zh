@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "source": {
+    "rom": "0623_-_Chobits_-_Atashi_Dake_no_Hito_JP__64Mb.gba",
+    "table": "0x8dcc8",
+    "note": "原版开发期符号名；成品音频由 extract_rom_audio.py 从 ROM 声音鉴赏数字直采。"
+  },
+  "notes": [
+    "B05 在原版符号表中不存在，未补造。",
+    "B06_BGM06_count 是计数器符号，不是曲目，已排除。",
+    "V04 有两个变体（Okaeri1 / Okaeri2），按完整名保留。"
+  ],
+  "bgm": [
+    {
+      "id": "B01",
+      "track": 1,
+      "name": "B01_BGM01"
+    },
+    {
+      "id": "B02",
+      "track": 2,
+      "name": "B02_BGM02"
+    },
+    {
+      "id": "B03",
+      "track": 3,
+      "name": "B03_BGM03"
+    },
+    {
+      "id": "B04",
+      "track": 4,
+      "name": "B04_BGM04"
+    },
+    {
+      "id": "B06",
+      "track": 6,
+      "name": "B06_BGM06"
+    },
+    {
+      "id": "B07",
+      "track": 7,
+      "name": "B07_BGM07"
+    },
+    {
+      "id": "B08",
+      "track": 8,
+      "name": "B08_BGM08"
+    },
+    {
+      "id": "B09",
+      "track": 9,
+      "name": "B09_BGM09"
+    },
+    {
+      "id": "B10",
+      "track": 10,
+      "name": "B10_BGM10"
+    },
+    {
+      "id": "B11",
+      "track": 11,
+      "name": "B11_BGM11"
+    },
+    {
+      "id": "B12",
+      "track": 12,
+      "name": "B12_BGM12"
+    },
+    {
+      "id": "B13",
+      "track": 13,
+      "name": "B13_BGM13"
+    },
+    {
+      "id": "B14",
+      "track": 14,
+      "name": "B14_BGM14"
+    },
+    {
+      "id": "B15",
+      "track": 15,
+      "name": "B15_BGM15"
+    },
+    {
+      "id": "B16",
+      "track": 16,
+      "name": "B16_BGM16"
+    },
+    {
+      "id": "B17",
+      "track": 17,
+      "name": "B17_BGM17"
+    },
+    {
+      "id": "B18",
+      "track": 18,
+      "name": "B18_BGM18"
+    },
+    {
+      "id": "B19",
+      "track": 19,
+      "name": "B19_BGM19"
+    },
+    {
+      "id": "B20",
+      "track": 20,
+      "name": "B20_BGM20"
+    }
+  ],
+  "se": [
+    {
+      "id": "S01",
+      "name": "S01_Whistle",
+      "label": "Whistle"
+    },
+    {
+      "id": "S02",
+      "name": "S02_Tan",
+      "label": "Tan"
+    },
+    {
+      "id": "S04",
+      "name": "S04_Click",
+      "label": "Click"
+    },
+    {
+      "id": "S05",
+      "name": "S05_OK",
+      "label": "OK"
+    },
+    {
+      "id": "S06",
+      "name": "S06_Cancel",
+      "label": "Cancel"
+    },
+    {
+      "id": "S07",
+      "name": "S07_Start",
+      "label": "Start"
+    },
+    {
+      "id": "S08",
+      "name": "S08_Cursor",
+      "label": "Cursor"
+    },
+    {
+      "id": "S09",
+      "name": "S09_Pause",
+      "label": "Pause"
+    },
+    {
+      "id": "S11",
+      "name": "S11_Param_Up",
+      "label": "Param_Up"
+    },
+    {
+      "id": "S12",
+      "name": "S12_Param_Down",
+      "label": "Param_Down"
+    },
+    {
+      "id": "S16",
+      "name": "S16_Casher",
+      "label": "Casher"
+    },
+    {
+      "id": "S18",
+      "name": "S18_Asioto1",
+      "label": "Asioto1"
+    },
+    {
+      "id": "S19",
+      "name": "S19_Asioto2",
+      "label": "Asioto2"
+    },
+    {
+      "id": "S20",
+      "name": "S20_Doorbell",
+      "label": "Doorbell"
+    },
+    {
+      "id": "S23",
+      "name": "S23_SetUp",
+      "label": "SetUp"
+    },
+    {
+      "id": "S24",
+      "name": "S24_Om_Good",
+      "label": "Om_Good"
+    },
+    {
+      "id": "S25",
+      "name": "S25_Om_Gaaan",
+      "label": "Om_Gaaan"
+    },
+    {
+      "id": "S26",
+      "name": "S26_Om_Fanfare",
+      "label": "Om_Fanfare"
+    },
+    {
+      "id": "S27",
+      "name": "S27_Window_Op",
+      "label": "Window_Op"
+    },
+    {
+      "id": "S28",
+      "name": "S28_Tobiratoji",
+      "label": "Tobiratoji"
+    },
+    {
+      "id": "S29",
+      "name": "S29_Om_Miss",
+      "label": "Om_Miss"
+    },
+    {
+      "id": "S30",
+      "name": "S30_MMV",
+      "label": "MMV"
+    },
+    {
+      "id": "S31",
+      "name": "S31_Whistle2",
+      "label": "Whistle2"
+    },
+    {
+      "id": "S32",
+      "name": "S32_Param_Up2",
+      "label": "Param_Up2"
+    }
+  ],
+  "voice": [
+    {
+      "id": "V01",
+      "name": "V01_Chi",
+      "label": "Chi"
+    },
+    {
+      "id": "V02",
+      "name": "V02_Chi_Gimon",
+      "label": "Chi_Gimon"
+    },
+    {
+      "id": "V03",
+      "name": "V03_Hideki",
+      "label": "Hideki"
+    },
+    {
+      "id": "V04",
+      "name": "V04_Okaeri1",
+      "label": "Okaeri1"
+    },
+    {
+      "id": "V04",
+      "name": "V04_Okaeri2",
+      "label": "Okaeri2"
+    },
+    {
+      "id": "V05",
+      "name": "V05_Oboeta",
+      "label": "Oboeta"
+    },
+    {
+      "id": "V06",
+      "name": "V06_Ai",
+      "label": "Ai"
+    },
+    {
+      "id": "V07",
+      "name": "V07_Denwadesu",
+      "label": "Denwadesu"
+    },
+    {
+      "id": "V08",
+      "name": "V08_Mail",
+      "label": "Mail"
+    },
+    {
+      "id": "V09",
+      "name": "V09_Kyoumo",
+      "label": "Kyoumo"
+    },
+    {
+      "id": "V10",
+      "name": "V10_Genkide",
+      "label": "Genkide"
+    },
+    {
+      "id": "V11",
+      "name": "V11_Itterasshai",
+      "label": "Itterasshai"
+    },
+    {
+      "id": "V12",
+      "name": "V12_Keikoku",
+      "label": "Keikoku"
+    },
+    {
+      "id": "V13",
+      "name": "V13_Panpakapan",
+      "label": "Panpakapan"
+    },
+    {
+      "id": "V14",
+      "name": "V14_100",
+      "label": "100"
+    },
+    {
+      "id": "V15",
+      "name": "V15_Sugoi",
+      "label": "Sugoi"
+    },
+    {
+      "id": "V16",
+      "name": "V16_Erai",
+      "label": "Erai"
+    },
+    {
+      "id": "V17",
+      "name": "V17_ChiiiYoro",
+      "label": "ChiiiYoro"
+    },
+    {
+      "id": "V18",
+      "name": "V18_ChiiiGakkari",
+      "label": "ChiiiGakkari"
+    },
+    {
+      "id": "V19",
+      "name": "V19_KyoumoGenkide",
+      "label": "KyoumoGenkide"
+    }
+  ],
+  "counts": {
+    "bgm": 19,
+    "se": 24,
+    "voice": 20,
+    "absent_bgm": [
+      "B05"
+    ]
+  },
+  "audio_files": "port/audio/{bgm,se,voice}/<name>.ogg，由 extract_rom_audio.py 从原版 ROM 数字直采"
+}

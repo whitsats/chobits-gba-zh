@@ -5,6 +5,9 @@
 # 本地工作区：解包、分析、样盘、截图
 /local/
 /.tmp/
+/port/.tmp/
+/port/screenshots/
+/redraw_out/
 
 # 模拟器（随项目目录提供，体积大不入库）
 /emulator/
@@ -15,4 +18,11 @@ __pycache__/
 .pytest_cache/
 port/.godot/
 port/build/
-port/*.import
+port/**/*.import
+
+# 合包生成资产（tools/port/pack_assets.py 可重建；manifest 与 pack_report 仍入库）
+/port/assets/base/
+/port/assets/hd/
+
+# 从 ROM 数字直采的音频（受版权保护；tools/port/extract_rom_audio.py 可用自己的 ROM 重建）
+/port/audio/

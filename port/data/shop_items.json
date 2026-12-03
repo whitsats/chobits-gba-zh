@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "source": "port_layer_test_catalog",
+  "note": "移植层合成商品目录：只验证购买、余额、持有和换装流程；不是原作商品表，真实商品/价格等待 W1 或人工核对后替换。",
+  "items": [
+    {
+      "id": "test_dress_a",
+      "name": "测试服装 A",
+      "price": 0,
+      "clothing": "test_dress_a"
+    },
+    {
+      "id": "test_dress_b",
+      "name": "测试服装 B",
+      "price": 120,
+      "clothing": "test_dress_b"
+    },
+    {
+      "id": "test_dress_c",
+      "name": "测试服装 C",
+      "price": 300,
+      "clothing": "test_dress_c"
+    }
+  ]
+}

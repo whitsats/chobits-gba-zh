@@ -1,0 +1,471 @@
+extends SceneTree
+## 全自然日程 E2E：真实标题新档 → OP → 序章 → Day1…Day14 的 DayFlow
+## → 第 14 天结束。全程只通过 touch_shell/game.tscn/VN 的真实接口推进；
+## 地图选第一个行动点，事件选项选第一个可用项，小游戏用真实 MinigameEngine
+## 完成 16/16。第 3 天和第 10 天各做一次事件中途存档/回标题/继续游戏，
+## 断言恢复到同一事件节点。使用独立 APPDATA：
+##   APPDATA=<temp> Godot_v4.7.2-stable_win64_console.exe --headless \
+##     --fixed-fps 60 --path port --script res://verify/full_route_probe.gd
+## 默认路线结算尾声 10；EXPECT_ENDING 指定另一条真实路线，配合 CASE_STAT /
+## CASE_MIN / CASE_CAP / CASE_FLOW / CASE_FLOW_LAST_DAY / CASE_FINAL 选择策略，例如：
+##   EXPECT_ENDING=164_end5 CASE_STAT=min CASE_FLOW=middle CASE_FINAL=1 ...
+
+const AUTO_SLOT := 0
+const COLD_SPECS := [
+	{"day": 3, "node": 6},
+	{"day": 10, "node": 5},
+]
+
+var _checks := 0
+var _failures := 0
+var _state: Node
+var _data: Node
+var _expected_ending := "169_end10"
+var _expected_title := "尾声 10"
+var _stat_target := ""
+var _min_target := ""
+var _force_final := -1
+var _cap_target := -1
+var _flow_target := ""
+var _flow_last_day := -1
+var _flow_first_day := -1
+var _flow_first_all_day := -1
+var _flow_first_seen := false
+var _flow_day7_event068 := false
+var _flow_day7_event044 := false
+var _days_seen: Dictionary = {}
+var _minigames := 0
+var _choices := 0
+var _says := 0
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _check(ok: bool, message: String) -> void:
+	_checks += 1
+	if ok:
+		print("[full-route] PASS ", message)
+	else:
+		_failures += 1
+		printerr("[full-route] FAIL: ", message)
+
+
+func _frames(count: int) -> void:
+	for _i in count:
+		await process_frame
+
+
+func _run() -> void:
+	_state = root.get_node_or_null("GameState")
+	_data = root.get_node_or_null("SceneData")
+	var save: Node = root.get_node_or_null("SaveSystem")
+	_check(_state != null and _data != null and save != null, "自动加载 GameState/SceneData/SaveSystem")
+	if _state == null or _data == null or save == null:
+		_finish()
+		return
+
+	_expected_ending = OS.get_environment("EXPECT_ENDING")
+	if _expected_ending.is_empty():
+		_expected_ending = "169_end10"
+	var registry = load("res://game/ending_registry.gd").new()
+	_expected_title = str(registry.entry(_expected_ending).get("title", ""))
+	_stat_target = OS.get_environment("CASE_STAT")
+	_min_target = OS.get_environment("CASE_MIN")
+	_force_final = int(OS.get_environment("CASE_FINAL")) if OS.get_environment("CASE_FINAL").is_valid_int() else -1
+	_cap_target = int(OS.get_environment("CASE_CAP")) if OS.get_environment("CASE_CAP").is_valid_int() else -1
+	_flow_target = OS.get_environment("CASE_FLOW")
+	_flow_last_day = int(OS.get_environment("CASE_FLOW_LAST_DAY")) if OS.get_environment("CASE_FLOW_LAST_DAY").is_valid_int() else -1
+	_flow_first_day = int(OS.get_environment("CASE_FLOW_FIRST_DAY")) if OS.get_environment("CASE_FLOW_FIRST_DAY").is_valid_int() else -1
+	_flow_first_all_day = int(OS.get_environment("CASE_FLOW_FIRST_ALL_DAY")) if OS.get_environment("CASE_FLOW_FIRST_ALL_DAY").is_valid_int() else -1
+	_flow_day7_event068 = OS.get_environment("CASE_FLOW_DAY7_EVENT068") == "1"
+	_flow_day7_event044 = OS.get_environment("CASE_FLOW_DAY7_EVENT044") == "1"
+
+	var shell: Control = load("res://touch_shell.tscn").instantiate()
+	root.add_child(shell)
+	current_scene = shell
+	await _frames(4)
+	if "--resume-ending" in OS.get_cmdline_user_args():
+		await _verify_completed_continue(shell, _state.read_slot(AUTO_SLOT))
+		_finish()
+		return
+
+	var start: Button = shell.get_node("%StartGame")
+	var player_name: LineEdit = shell.get_node("%PlayerName")
+	var start_record: Button = shell.get_node("%StartRecord")
+	var title_wait := 0
+	while start.text not in ["开始游戏", "继续游戏"] and title_wait < 30:
+		title_wait += 1
+		await _frames(2)
+	if OS.get_environment("CASE_DEBUG") == "1":
+		var auto_path := ProjectSettings.globalize_path("user://saves/auto.save")
+		print("[full-route] title text=%s session=%s wait=%d auto=%s exists=%s" % [
+			start.text, str(_state.has_session()), title_wait, auto_path,
+			str(FileAccess.file_exists("user://saves/auto.save"))])
+	_check(start.text in ["开始游戏", "继续游戏"], "标题显示开始/继续游戏")
+	if start.text == "继续游戏":
+		# A stale auto-save must not turn this into a continuation run.  Open the
+		# real new-record page and overwrite the auto save with a fresh record.
+		var new_record: Button = shell.get_node("%OpenNewRecord")
+		_check(new_record.visible, "标题提供新建记录入口")
+		new_record.pressed.emit()
+	else:
+		start.pressed.emit()
+	await _frames(2)
+	player_name.text = "全自然日程"
+	shell._on_name_changed(player_name.text)
+	start_record.pressed.emit()
+	await _frames(12)
+	var game: Control = current_scene as Control
+	_check(game != null and game.has_method("_start_day_flow"), "新建记录后进入真实 game.tscn")
+	if game == null:
+		_finish()
+		return
+
+	if game._op != null and game._op.visible:
+		game._op.skip()
+		await _frames(6)
+	_check(game._vn != null and game._vn.scene_id == "prologue", "OP 后进入序章")
+	var prologue_guard := 0
+	while game._vn.scene_id == "prologue" and prologue_guard < 400:
+		prologue_guard += 1
+		game._vn._reveal()
+		game._vn._advance()
+		await _frames(1)
+	_check(prologue_guard < 400 and game._day_flow != null, "序章跳转启动 Day1 DayFlow")
+	_check(game._vn.scene_id == "vm_Event000", "Day1 首个事件为 Event000")
+
+	var next_cold := 0
+	var guard := 0
+	var stall := 0
+	var last_signature := ""
+	while guard < 200000:
+		guard += 1
+		var snapshot: Dictionary = _state.snapshot()
+		var day := int(snapshot.get("day", 0))
+		if not _days_seen.has(day):
+			_days_seen[day] = true
+			print("[full-route] DAY %d period=%d flow=%s scene=%s" % [
+				day, int(snapshot.get("period", 0)),
+				str(_state.flow_state().get("day_name", "")), game._vn.scene_id,
+			])
+
+		if game._day_flow == null:
+			if game._vn._end_overlay.visible:
+				var title := str(game._vn._end_title.text)
+				if day == 14 and (title == "第 14 天结束" or title.begins_with("尾声 ")):
+					break
+				_check(false, "第 %d 天结束卡异常：%s / %s" % [day, title, game._vn._end_body.text])
+				_finish()
+				return
+			# 下一天启动可能在同一帧完成；稍等再看。
+			await _frames(1)
+			continue
+
+		if game._vn._end_overlay.visible:
+			_check(false, "第 %d 天在关卡内弹出结束卡：%s / %s" % [
+				day, game._vn._end_title.text, game._vn._end_body.text])
+			_finish()
+			return
+
+		if game._minigame.visible:
+			await _complete_minigame(game)
+			_minigames += 1
+			stall = 0
+			last_signature = ""
+			continue
+
+		if game._vn.has_choices():
+			var options: Array = game._vn.choice_buttons()
+			if options.is_empty():
+				_check(false, "第 %d 天出现空选项框，scene=%s" % [day, game._vn.scene_id])
+				_finish()
+				return
+			var wanted := 0
+			var option_count := options.size()
+			if not _flow_target.is_empty() and game._vn._flow_choice and option_count >= 2:
+				var flow_labels: Array = []
+				for option_index in option_count:
+					flow_labels.append(str(options[option_index].text))
+				if OS.get_environment("CASE_DEBUG") == "1" and day == 13:
+					print("[full-route] day13 flow labels=%s count=%d" % [str(flow_labels), option_count])
+				var cards: Array = options
+				var day7_event044 := (_flow_day7_event044 and day == 7
+					and int(cards[0].get_meta("flow_point", -1)) == 6)
+				var day7_event068 := (_flow_day7_event068 and day == 7
+					and int(cards[0].get_meta("flow_point", -1)) == 2
+					and int(cards[1].get_meta("flow_point", -1)) == 7)
+				if day7_event044:
+					wanted = 0
+				elif day7_event068:
+					wanted = 0
+				elif not _flow_target.is_empty() and not _flow_first_seen and day == _flow_first_day:
+					# Open the day with its first real point (e.g. Day13 -> Event074).
+					wanted = 0
+					_flow_first_seen = true
+				elif day == _flow_last_day:
+					wanted = option_count - 2
+				elif day == _flow_first_all_day:
+					wanted = 0
+				elif _flow_target == "first":
+					wanted = 0
+				elif _flow_target == "middle" and day != _flow_last_day and option_count >= 3:
+					wanted = 1
+				else:
+					# Last real point; DayFlow appends the skip entry last.
+					wanted = option_count - 2
+			elif not _stat_target.is_empty() and not game._vn._flow_choice:
+				var current: Dictionary = _state.snapshot()
+				var current_target := int(current.get(_stat_target, 0))
+				if _stat_target == "min":
+					var best_floor := -999
+					for option_index in option_count:
+						var option: Dictionary = game._vn._scene.get("nodes", [])[game._vn.node_index]["options"][option_index]
+						var deltas := _option_stats(option, game._vn.scene_id)
+						var floor := mini(mini(
+							int(current.get("trust", 0)) + int(deltas.get("trust", 0)),
+							int(current.get("intelligence", 0)) + int(deltas.get("intelligence", 0))),
+							int(current.get("affection", 0)) + int(deltas.get("affection", 0)))
+						if floor > best_floor:
+							best_floor = floor
+							wanted = option_index
+				elif _cap_target >= 0 and current_target >= _cap_target:
+					# Keep the capped stat in range: take the option that adds least.
+					var floor_score := 999
+					for option_index in option_count:
+						var option: Dictionary = game._vn._scene.get("nodes", [])[game._vn.node_index]["options"][option_index]
+						var score := _option_stat(option, game._vn.scene_id, _stat_target)
+						if score < floor_score:
+							floor_score = score
+							wanted = option_index
+				else:
+					var best_score := -1
+					for option_index in option_count:
+						var option: Dictionary = game._vn._scene.get("nodes", [])[game._vn.node_index]["options"][option_index]
+						var score := _option_stat(option, game._vn.scene_id, _stat_target)
+						if score > best_score:
+							best_score = score
+							wanted = option_index
+			elif not _min_target.is_empty() and not game._vn._flow_choice:
+				var worst_score := 999
+				for option_index in option_count:
+					var option: Dictionary = game._vn._scene.get("nodes", [])[game._vn.node_index]["options"][option_index]
+					var score := _option_stat(option, game._vn.scene_id, _min_target)
+					if score < worst_score:
+						worst_score = score
+						wanted = option_index
+			if _force_final >= 0 and day == 14 and game._vn.scene_id == "vm_Event087" and game._vn.node_index == 33:
+				wanted = _force_final
+			_press_choice(game, wanted)
+			_choices += 1
+			await _frames(2)
+			last_signature = ""
+			stall = 0
+			continue
+
+		if next_cold < COLD_SPECS.size() and day == int(COLD_SPECS[next_cold]["day"]):
+			game = await _cold_start(game, COLD_SPECS[next_cold])
+			next_cold += 1
+			last_signature = ""
+			stall = 0
+			continue
+
+		var before := "%s:%d:%d" % [
+			game._vn.scene_id, game._vn.node_index, game._vn.choice_buttons().size()]
+		game._vn._reveal()
+		game._vn._advance()
+		_says += 1
+		await _frames(1)
+		var after := "%s:%d:%d" % [
+			game._vn.scene_id, game._vn.node_index, game._vn.choice_buttons().size()]
+		if after == before:
+			stall += 1
+		else:
+			stall = 0
+		if stall > 500:
+			_check(false, "第 %d 天卡在 scene=%s node=%d（同一状态 500 次）" % [
+				day, game._vn.scene_id, game._vn.node_index])
+			_check(false, "flow 状态：%s" % str(_state.flow_state()))
+			_finish()
+			return
+
+	_check(guard < 200000, "自然路线在 %d 步内到达第 14 天结束" % guard)
+	_check(int(_state.snapshot().get("day", 0)) == 14, "结束状态停在第 14 天")
+	var ending_ids: PackedStringArray = _state.snapshot().get("endings", PackedStringArray())
+	_check(ending_ids.size() == 1 and ending_ids.has(_expected_ending),
+		"Day14 只记录预期尾声 %s（实际 %s）" % [_expected_ending, str(ending_ids)])
+	_check(_state.has_ending(_expected_ending), "结局回顾记录 %s" % _expected_ending)
+	_check(str(game._vn._end_title.text) == _expected_title,
+		"Day14 结束卡标题为 %s" % _expected_title)
+	_check(_state.flow_state().is_empty(), "第 14 天结束后清除 flow 状态")
+	_check(str(_state.position().get("scene", "")) == "vm_day14_flow", "结束位置指向 Day14 日程")
+	_check(next_cold == COLD_SPECS.size(), "两次中途冷启动均已执行")
+	for day in range(1, 15):
+		_check(_days_seen.has(day), "实际到达第 %d 天" % day)
+	var completed: Dictionary = _state.read_slot(AUTO_SLOT)
+	_check(completed.get("presentation", {}).get("ending_id") == _expected_ending,
+		"显示结束卡时自动档已记录本次尾声")
+	game._notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	_check(_state.read_slot(AUTO_SLOT) == completed, "结束卡切后台保留通关存档")
+	var back: Button = game._vn._end_overlay.find_child("ReturnToTitle", true, false)
+	_check(back != null and back.is_visible_in_tree(), "结束卡的保存返回按钮可见")
+	if back != null:
+		back.pressed.emit()
+		await _frames(10)
+		await _verify_completed_continue(current_scene, completed)
+	print("[full-route] summary days=%d says=%d choices=%d minigames=%d cold_starts=%d" % [
+		_days_seen.size(), _says, _choices, _minigames, next_cold])
+	if OS.get_environment("CASE_DEBUG") == "1":
+		var snap: Dictionary = _state.snapshot()
+		print("[full-route] debug trust=%d int=%d aff=%d flags=%s" % [
+			int(snap.get("trust", 0)), int(snap.get("intelligence", 0)),
+			int(snap.get("affection", 0)), str(snap.get("flags", []))])
+	_finish()
+
+
+func _verify_completed_continue(shell: Node, completed: Dictionary) -> void:
+	var button: Button = shell.get_node_or_null("%StartGame")
+	_check(button != null and button.text == "继续游戏", "通关后标题提供继续游戏")
+	if button == null or button.text != "继续游戏":
+		return
+	_check(completed.get("presentation", {}).get("ending_id") == _expected_ending
+		and _state.read_slot(AUTO_SLOT) == completed, "标题仍持有完整的通关自动档")
+	button.pressed.emit()
+	await _frames(12)
+	var resumed: Control = current_scene as Control
+	_check(resumed != null and resumed.has_method("_on_day_flow_finished"), "继续游戏进入游戏画面")
+	if resumed == null or not resumed.has_method("_on_day_flow_finished"):
+		return
+	_check(resumed._day_flow == null and resumed._vn._end_overlay.visible
+		and resumed._vn._end_title.text == _expected_title, "继续游戏直接显示同一尾声")
+	_check(_state.snapshot() == completed, "恢复尾声不重跑事件、不重复结算奖励")
+
+
+func _cold_start(game: Control, spec: Dictionary) -> Control:
+	var target_node := int(spec.get("node", 5))
+	var saved_scene := str(game._vn.scene_id)
+	var saved_flow_before: Dictionary = _state.flow_state().duplicate(true)
+	await _advance_to_node(game, target_node)
+	var saved_node := int(game._vn.node_index)
+	_check(game._vn.scene_id == saved_scene and saved_node >= target_node,
+		"第 %d 天事件 %s 推进到节点 %d" % [int(spec.day), saved_scene, saved_node])
+	game._vn.checkpoint()
+	await _frames(2)
+	var disk: Dictionary = _state.read_slot(AUTO_SLOT)
+	var disk_flow: Dictionary = disk.get("flow", {})
+	_check(str(disk_flow.get("event_scene", "")) == saved_scene
+		and int(disk_flow.get("event_node", -1)) == saved_node,
+		"第 %d 天自动档保存事件 %s 节点 %d" % [int(spec.day), saved_scene, saved_node])
+	_check(str(disk_flow.get("day_name", "")) == "day%02d" % int(spec.day),
+		"第 %d 天自动档保存 day_name" % int(spec.day))
+	game._exit_to_title()
+	await _frames(10)
+	var title: Control = current_scene as Control
+	var continue_button: Button = title.get_node("%StartGame")
+	_check(continue_button.text == "继续游戏", "第 %d 天冷启动标题显示继续游戏" % int(spec.day))
+	continue_button.pressed.emit()
+	await _frames(12)
+	var resumed: Control = current_scene as Control
+	_check(resumed != null and resumed._vn.scene_id == saved_scene
+		and resumed._vn.node_index == saved_node,
+		"第 %d 天冷启动恢复到 %s 节点 %d" % [int(spec.day), saved_scene, saved_node])
+	_check(resumed._day_flow != null and resumed._day_flow.is_active(),
+		"第 %d 天冷启动恢复 DayFlow" % int(spec.day))
+	_check(str(_state.flow_state().get("day_name", "")) == "day%02d" % int(spec.day),
+		"第 %d 天冷启动恢复 day_name" % int(spec.day))
+	_check(int(_state.snapshot().get("day", 0)) == int(spec.day),
+		"第 %d 天冷启动恢复日期" % int(spec.day))
+	if str(saved_flow_before.get("day_name", "")) != str(_state.flow_state().get("day_name", "")):
+		_check(false, "冷启动前后 day_name 不一致")
+	return resumed
+
+
+func _advance_to_node(game: Control, target: int) -> void:
+	var scene := str(game._vn.scene_id)
+	var guard := 0
+	while game._vn.scene_id == scene and game._vn.node_index < target and guard < 120:
+		guard += 1
+		if game._minigame.visible or game._vn.has_choices() or game._vn._end_overlay.visible:
+			return
+		game._vn._reveal()
+		game._vn._advance()
+		await _frames(1)
+
+
+func _option_stat(option: Dictionary, scene_id: String, stat: String) -> int:
+	var nodes: Array = _data.scene(scene_id).get("nodes", [])
+	var index := int(option.get("node", 0))
+	var total := 0
+	var seen: Dictionary = {}
+	var guard := 0
+	while guard < 40 and index >= 0 and index < nodes.size() and not seen.has(index):
+		guard += 1
+		seen[index] = true
+		var node: Dictionary = nodes[index]
+		if stat == "total" and node.has("stat"):
+			total += int(node.get("delta", 0))
+		elif str(node.get("stat", "")) == stat:
+			total += int(node.get("delta", 0))
+		var kind := str(node.get("type", ""))
+		if kind == "jump":
+			index = int(node.get("node", index + 1))
+			continue
+		if kind in ["branch", "choice", "end", "minigame", "map"]:
+			break
+		index += 1
+	return total
+
+
+func _option_stats(option: Dictionary, scene_id: String) -> Dictionary:
+	var nodes: Array = _data.scene(scene_id).get("nodes", [])
+	var index := int(option.get("node", 0))
+	var result: Dictionary = {"trust": 0, "intelligence": 0, "affection": 0}
+	var seen: Dictionary = {}
+	var guard := 0
+	while guard < 40 and index >= 0 and index < nodes.size() and not seen.has(index):
+		guard += 1
+		seen[index] = true
+		var node: Dictionary = nodes[index]
+		var stat := str(node.get("stat", ""))
+		if result.has(stat):
+			result[stat] = int(result[stat]) + int(node.get("delta", 0))
+		var kind := str(node.get("type", ""))
+		if kind == "jump":
+			index = int(node.get("node", index + 1))
+			continue
+		if kind in ["branch", "choice", "end", "minigame", "map"]:
+			break
+		index += 1
+	return result
+
+
+func _complete_minigame(game: Control) -> void:
+	var engine: RefCounted = game._minigame._engine
+	for round_index in 2:
+		for _i in 8:
+			engine.advance(engine.beat_duration())
+		engine.advance(MinigameEngine.READY_SECONDS)
+		for _i in 8:
+			engine.submit(engine.current_expected())
+		if round_index == 0:
+			engine.next_round()
+	_check(engine.perfect(), "小游戏真实引擎完成 16/16")
+	game._minigame._continue()
+	await _frames(5)
+
+
+func _press_choice(game: Control, index: int) -> void:
+	var buttons: Array = game._vn.choice_buttons()
+	_check(index >= 0 and index < buttons.size(), "选项卡存在第 %d 项" % index)
+	if index >= 0 and index < buttons.size():
+		buttons[index].pressed.emit()
+
+
+func _finish() -> void:
+	print("[full-route] checks=%d failures=%d" % [_checks, _failures])
+	if _failures == 0:
+		print("FULL_ROUTE_OK")
+	else:
+		print("FULL_ROUTE_FAILED")
+	quit(0 if _failures == 0 else 1)

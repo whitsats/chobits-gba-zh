@@ -44,7 +44,7 @@ func _ready() -> void:
 	name_tag.text = "ちぃ"
 	name_tag.add_theme_font_override("font", font)
 	name_tag.add_theme_font_size_override("font_size", 36)
-	name_tag.add_theme_color_override("font_color", Color(246, 214, 140))
+	name_tag.add_theme_color_override("font_color", Color8(246, 214, 140))
 	name_tag.position = Vector2(200, 660)
 	vp.add_child(name_tag)
 
@@ -52,7 +52,7 @@ func _ready() -> void:
 	lbl.text = TEXT
 	lbl.add_theme_font_override("font", font)
 	lbl.add_theme_font_size_override("font_size", 38)
-	lbl.add_theme_color_override("font_color", Color(240, 238, 232))
+	lbl.add_theme_color_override("font_color", Color8(240, 238, 232))
 	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	lbl.position = Vector2(190, 728)
 	lbl.size = Vector2(2020, 260)

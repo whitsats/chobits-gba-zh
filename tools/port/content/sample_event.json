@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "start": "sample_event",
+  "speakers": {},
+  "ui": {
+    "periods": ["上午", "下午", "晚上"],
+    "locations": {"event": "事件", "home": "回家"}
+  },
+  "scenes": {
+    "sample_map": {
+      "kind": "map",
+      "title": "日程样本 A 地图",
+      "map": "sample_map"
+    },
+    "sample_event": {
+      "kind": "vn",
+      "title": "日程样本 A",
+      "nodes": [
+        {
+          "id": "question",
+          "type": "choice",
+          "prompt": "要帮忙吗？",
+          "options": [
+            {"id": "help", "text": "帮忙", "scene": "sample_event", "node": 1},
+            {"id": "leave", "text": "离开", "scene": "sample_event", "node": 2}
+          ]
+        },
+        {"id": "add_point", "type": "set", "stat": "affection", "delta": 1},
+        {"id": "return", "type": "jump", "scene": "sample_map", "node": 0}
+      ]
+    },
+    "sample_return": {
+      "kind": "vn",
+      "title": "日程样本 A 结束",
+      "nodes": [
+        {"id": "done", "type": "end", "title": "样本结束", "text": "回到地图"}
+      ]
+    }
+  },
+  "maps": {
+    "sample_map": {
+      "title": "日程样本 A 地图",
+      "locations": [
+        {"id": "event", "name": "事件", "pos": [0.4, 0.5], "scene": "sample_event"},
+        {"id": "home", "name": "回家", "pos": [0.6, 0.5], "scene": "sample_return"}
+      ]
+    }
+  }
+}
