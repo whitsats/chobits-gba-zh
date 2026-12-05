@@ -1,14 +1,14 @@
-12-05 18:00:53.790  2159 10832 I godot   : [device-routes] BEGIN case=end7 ending=166_end7
-12-05 18:01:38.012  2159 10832 I godot   : [device-routes] END case=end7 checks=151 failures=0
-12-05 18:01:38.041  2159 10832 I godot   : [device-routes] BEGIN case=end9 ending=168_end9
-12-05 18:02:23.709  2159 10832 I godot   : [device-routes] END case=end9 checks=151 failures=0
-12-05 18:02:23.740  2159 10832 I godot   : [device-routes] BEGIN case=end5 ending=164_end5
-12-05 18:03:11.136  2159 10832 I godot   : [device-routes] END case=end5 checks=155 failures=0
-12-05 18:03:11.166  2159 10832 I godot   : [device-routes] BEGIN case=end6 ending=165_end6
-12-05 18:03:59.568  2159 10832 I godot   : [device-routes] END case=end6 checks=153 failures=0
-12-05 18:03:59.598  2159 10832 I godot   : [device-routes] BEGIN case=end8 ending=167_end8
-12-05 18:04:45.279  2159 10832 I godot   : [device-routes] END case=end8 checks=151 failures=0
-12-05 18:04:45.315  2159 10832 I godot   : [device-routes] BEGIN case=end10 ending=169_end10
-12-05 18:05:31.062  2159 10832 I godot   : [device-routes] END case=end10 checks=151 failures=0
-12-05 18:05:31.877  2159 10832 I godot   : [device-routes] ending-gallery 已达成 6/10
-12-05 18:05:31.895  2159 10832 I godot   : [device-routes] SUMMARY cases=6 failures=0 gallery=已达成 6/10
+12-05 18:31:32.552 11070 17251 I godot   : [device-routes] BEGIN case=end7 ending=166_end7
+12-05 18:32:16.613 11070 17251 I godot   : [device-routes] END case=end7 checks=151 failures=0
+12-05 18:32:16.640 11070 17251 I godot   : [device-routes] BEGIN case=end9 ending=168_end9
+12-05 18:33:02.081 11070 17251 I godot   : [device-routes] END case=end9 checks=151 failures=0
+12-05 18:33:02.111 11070 17251 I godot   : [device-routes] BEGIN case=end5 ending=164_end5
+12-05 18:33:50.070 11070 17251 I godot   : [device-routes] END case=end5 checks=155 failures=0
+12-05 18:33:50.100 11070 17251 I godot   : [device-routes] BEGIN case=end6 ending=165_end6
+12-05 18:34:38.149 11070 17251 I godot   : [device-routes] END case=end6 checks=153 failures=0
+12-05 18:34:38.182 11070 17251 I godot   : [device-routes] BEGIN case=end8 ending=167_end8
+12-05 18:35:24.630 11070 17251 I godot   : [device-routes] END case=end8 checks=151 failures=0
+12-05 18:35:24.658 11070 17251 I godot   : [device-routes] BEGIN case=end10 ending=169_end10
+12-05 18:36:11.229 11070 17251 I godot   : [device-routes] END case=end10 checks=151 failures=0
+12-05 18:36:12.256 11070 17251 I godot   : [device-routes] ending-gallery 已达成 6/10
+12-05 18:36:12.285 11070 17251 I godot   : [device-routes] SUMMARY cases=6 failures=0 gallery=已达成 6/10

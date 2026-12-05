@@ -156,11 +156,74 @@ func _check_legacy_merge() -> void:
 	legacy["endings"] = PackedStringArray(["165_end6"])
 	legacy["gallery"] = PackedStringArray(["015_grp00"])
 	_check(SaveSystem.write_slot(1, legacy) == OK, "写入旧版手动档")
+	var second := legacy.duplicate(true)
+	second["endings"] = PackedStringArray(["164_end5"])
+	second["gallery"] = PackedStringArray(["016_grp01"])
+	_check(SaveSystem.write_slot(2, second) == OK, "写入第二个旧版手动档")
+
+	# 扫描阶段必须只读：所有槽位读完前不能写全局档。
 	UnlockProfile.reset()
-	UnlockProfile.migrate_from_saves()
-	_check(UnlockProfile.has_ending("165_end6"), "首次启动合并旧档结局")
-	_check(UnlockProfile.has_gallery("015_grp00"), "首次启动合并旧档 CG")
+	var before := UnlockProfile.save_count
+	_check(UnlockProfile.scan_saves(), "扫描旧槽位发现解锁")
+	_check(not FileAccess.file_exists(UnlockProfile.PROFILE_PATH),
+		"扫描阶段不写全局档")
+	_check(UnlockProfile.save_count == before, "扫描阶段落盘次数不变")
+	_check(UnlockProfile.has_ending("165_end6") and UnlockProfile.has_ending("164_end5"),
+		"扫描阶段合并所有槽位结局")
+
+	# 模拟扫描完成后、写盘前中断：内存丢弃，下次从头扫描。
+	UnlockProfile.reset()
+	_check(not FileAccess.file_exists(UnlockProfile.PROFILE_PATH), "中断后没有半成品全局档")
+	_check(UnlockProfile.migrate_from_saves() == OK, "中断后可重新完成迁移")
+	_check(UnlockProfile.save_count == before + 1, "迁移只在最后写一次全局档")
+	_check(UnlockProfile.has_ending("165_end6") and UnlockProfile.has_ending("164_end5"),
+		"中断重试后合并全部结局")
 	_check(UnlockProfile.load_profile(), "全局档可从磁盘重新读取")
+	# 模拟全局档原子提交中断：主文件已移成 .bak，新文件尚未 rename。
+	var profile_path := UnlockProfile.PROFILE_PATH
+	var profile_backup := profile_path + ".bak"
+	if FileAccess.file_exists(profile_backup):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_backup))
+	DirAccess.rename_absolute(
+		ProjectSettings.globalize_path(profile_path), ProjectSettings.globalize_path(profile_backup))
+	_check(UnlockProfile.load_profile(), "全局档提交中断时回退 .bak")
+	_check(UnlockProfile.has_ending("165_end6"), "中断回退后保留结局")
+
+	# 主档可解码但结构损坏时，迁移必须显式回退 .bak，而不是把它当空档。
+	var backed_up := legacy.duplicate(true)
+	backed_up["endings"] = PackedStringArray(["167_end8"])
+	backed_up["gallery"] = PackedStringArray(["017_grp02"])
+	_check(SaveSystem.write_slot(3, backed_up) == OK, "写入带备份的旧档")
+	var primary := "user://saves/slot_3.save"
+	var backup := primary + ".bak"
+	var valid_copy := "user://saves/slot_3.valid"
+	DirAccess.copy_absolute(
+		ProjectSettings.globalize_path(primary), ProjectSettings.globalize_path(valid_copy))
+	var broken := backed_up.duplicate(true)
+	broken["version"] = 99
+	_check(SaveSystem.write_slot(3, broken) == OK, "写入结构损坏的主档")
+	# SaveSystem 正常提交会清掉旧 .bak；这里在损坏主档之后放回有效备份，模拟中断遗留。
+	if FileAccess.file_exists(backup):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(backup))
+	DirAccess.copy_absolute(
+		ProjectSettings.globalize_path(valid_copy), ProjectSettings.globalize_path(backup))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(valid_copy))
+	UnlockProfile.reset()
+	UnlockProfile.scan_saves()
+	_check(UnlockProfile.has_ending("167_end8"), "损坏主档回退 .bak 的结局")
+	_check(UnlockProfile.has_gallery("017_grp02"), "损坏主档回退 .bak 的 CG")
+	_check(not UnlockProfile.has_ending("169_end10"), "没有从损坏主档读入假解锁")
+
+	# 写盘被中断/阻塞时，不留半成品目标文件。
+	UnlockProfile.reset()
+	UnlockProfile.scan_saves()
+	var pending_dir := ProjectSettings.globalize_path(UnlockProfile.PROFILE_PATH + ".tmp")
+	DirAccess.make_dir_absolute(pending_dir)
+	_check(UnlockProfile.migrate_from_saves() != OK, "迁移写盘失败可检测")
+	_check(not FileAccess.file_exists(UnlockProfile.PROFILE_PATH), "写盘失败不落半成品全局档")
+	DirAccess.remove_absolute(pending_dir)
+	_check(UnlockProfile.migrate_from_saves() == OK, "清理中断残留后迁移成功")
+	_check(UnlockProfile.has_ending("167_end8"), "重试迁移保留备份来源结局")
 
 
 func _check_ending_entry_points() -> void:

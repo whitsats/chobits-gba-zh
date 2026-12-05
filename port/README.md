@@ -57,7 +57,7 @@ Godot_v4.7.2-stable_win64_console.exe --headless --audio-driver Dummy --fixed-fp
   事件交给 `vn_screen.gd` 播放，播到 `end` 回到日程；进度写在 `GameState.flow`，冷启动可从中断块继续。
 - 结局：`ending_registry.gd` 读 10 个原版 `02_end` 槽位；解锁条件取 `event_vm.json` 的 10 个 END 块（`0x36` call），
   由 `EventRunner.vm_condition_met()` 求值并标 `condition_status=vm_decoded`，`endings.json` 只保留资源槽位。
-- 结局/CG 解锁由 `unlock_profile.gd` 存在 `user://ending_profile.json`：跨新档保留；首次启动扫描自动档和 3 个手动档合并旧解锁。
+- 结局/CG 解锁由 `unlock_profile.gd` 存在 `user://ending_profile.json`：跨新档保留；首次启动扫描自动档和 3 个手动档，全部读完才单次写全局档；主档损坏时回退 `.bak`。
 - 事件规则：`event_runner.gd` 供 VN、地图与日程共用，支持 `flag`/`not_flag`/`day`/`period`/`stat`/`all`/`any`/`not`
   以及 VM 条件（`flag`/`stat`/`const`/`0x36` call）；效果走 `apply_effects()`（`stat`/`money`/`flag`），
   `once` 令牌先写自动档再发奖，读档重放不二次入账。
@@ -125,7 +125,7 @@ Godot=local/dl/Godot_v4.7.2-stable_win64_console.exe
 $Godot --headless --path port res://tests/asset_checks.tscn            # 74
 $Godot --headless --audio-driver Dummy --path port res://tests/audio_op_checks.tscn   # 94
 $Godot --headless --path port res://tests/day_flow_checks.tscn         # 50
-$Godot --headless --fixed-fps 60 --path port res://tests/ending_gallery_checks.tscn   # 46
+$Godot --headless --fixed-fps 60 --path port res://tests/ending_gallery_checks.tscn   # 64
 $Godot --headless --fixed-fps 60 --path port res://tests/event_rules_checks.tscn      # 106
 $Godot --headless --path port res://tests/minigame_checks.tscn         # 175
 $Godot --headless --path port res://tests/scene_checks.tscn            # 17734

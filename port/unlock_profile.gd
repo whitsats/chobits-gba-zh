@@ -7,6 +7,8 @@ const FORMAT_VERSION := 1
 
 var endings := PackedStringArray()
 var gallery := PackedStringArray()
+## 仅测试/诊断：成功落盘次数；迁移应恰好增加 1。
+var save_count := 0
 
 
 func _ready() -> void:
@@ -39,60 +41,107 @@ func unlock_gallery(id: String) -> bool:
 	return true
 
 
-func merge_ending_ids(ids: PackedStringArray) -> bool:
+func merge_ending_ids(ids: PackedStringArray, persist := true) -> bool:
 	var changed := false
 	for id in ids:
 		if not id.is_empty() and not endings.has(id):
 			endings.append(id)
 			changed = true
-	if changed:
+	if changed and persist:
 		_save_if_changed()
 	return changed
 
 
-func merge_gallery_ids(ids: PackedStringArray) -> bool:
+func merge_gallery_ids(ids: PackedStringArray, persist := true) -> bool:
 	var changed := false
 	for id in ids:
 		if not id.is_empty() and not gallery.has(id):
 			gallery.append(id)
 			changed = true
-	if changed:
+	if changed and persist:
 		_save_if_changed()
 	return changed
 
 
 ## 载入旧槽位时把其中的历史解锁并入全局记录；盘上的旧档不改写。
-func merge_progress(progress: Dictionary) -> bool:
-	var changed := merge_ending_ids(_ids(progress.get("endings", [])))
-	changed = merge_gallery_ids(_ids(progress.get("gallery", []))) or changed
+## scan_saves() 会在所有槽位读完后才调用 save_profile()，persist=false 防止中间落盘。
+func merge_progress(progress: Dictionary, persist := true) -> bool:
+	var changed := merge_ending_ids(_ids(progress.get("endings", [])), persist)
+	changed = merge_gallery_ids(_ids(progress.get("gallery", [])), persist) or changed
 	return changed
 
 
-## 首次启动（还没有全局档）时扫描自动档和三个手动档。
-func migrate_from_saves() -> void:
+## 只扫描并合并到内存，不写盘；供迁移测试和 migrate_from_saves() 使用。
+func scan_saves() -> bool:
 	var changed := false
 	for slot in range(SaveSystem.MANUAL_SLOT_COUNT + 1):
-		var progress: Variant = SaveSystem.read_slot(slot, true)
-		if progress is Dictionary:
-			changed = merge_progress(progress as Dictionary) or changed
-	# 即使没有旧档也落一个空档，避免每次启动重复扫描。
-	if changed:
-		_save_if_changed()
-	else:
-		save_profile()
+		var progress := _read_slot_for_migration(slot)
+		if not progress.is_empty():
+			changed = merge_progress(progress, false) or changed
+	return changed
+
+
+## 首次启动（还没有全局档）时扫描全部槽位，全部读完才写一次全局档。
+## 扫描中途退出不会留下半成品；下次启动会从头重扫。
+func migrate_from_saves() -> Error:
+	scan_saves()
+	var error := save_profile()
+	if error != OK:
+		push_warning("[profile] 迁移写盘失败：%s" % error_string(error))
+	return error
+
+
+## 迁移时优先读主档；主档存在但结构损坏则显式读 .bak，而不是把它当空档。
+func _read_slot_for_migration(slot: int) -> Dictionary:
+	var primary: Variant = SaveSystem.read_slot(slot, false)
+	if _is_migration_progress(primary):
+		return primary as Dictionary
+	var backup: Variant = SaveSystem.read_backup(slot)
+	if _is_migration_progress(backup):
+		return backup as Dictionary
+	return {}
+
+
+func _is_migration_progress(value: Variant) -> bool:
+	if not value is Dictionary:
+		return false
+	var progress := value as Dictionary
+	var version: Variant = progress.get("version")
+	if not version is int or int(version) < 1 or int(version) > 2:
+		return false
+	var name: Variant = progress.get("player_name")
+	if not name is String or str(name).strip_edges().is_empty():
+		return false
+	if not progress.get("day") is int:
+		return false
+	for key in ["endings", "gallery"]:
+		if progress.has(key) and not progress[key] is PackedStringArray \
+				and not progress[key] is Array:
+			return false
+	return true
 
 
 func load_profile() -> bool:
 	endings = PackedStringArray()
 	gallery = PackedStringArray()
-	if not FileAccess.file_exists(PROFILE_PATH):
+	var data := _read_profile_file(PROFILE_PATH)
+	if data.is_empty():
+		# 原子写中断可能停在“旧档已移成 .bak、新档尚未 rename”之间。
+		data = _read_profile_file(PROFILE_PATH + ".bak")
+	if data.is_empty():
 		return false
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(PROFILE_PATH))
-	if not data is Dictionary or int((data as Dictionary).get("version", 0)) != FORMAT_VERSION:
-		return false
-	endings = _unique_ids((data as Dictionary).get("endings", []))
-	gallery = _unique_ids((data as Dictionary).get("gallery", []))
+	endings = _unique_ids(data.get("endings", []))
+	gallery = _unique_ids(data.get("gallery", []))
 	return true
+
+
+func _read_profile_file(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not data is Dictionary or int((data as Dictionary).get("version", 0)) != FORMAT_VERSION:
+		return {}
+	return data as Dictionary
 
 
 func save_profile() -> Error:
@@ -127,6 +176,7 @@ func save_profile() -> Error:
 		return error
 	if FileAccess.file_exists(backup):
 		DirAccess.remove_absolute(backup)
+	save_count += 1
 	return OK
 
 
