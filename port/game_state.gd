@@ -111,8 +111,13 @@ func restore_slot(slot: int, use_as_auto_save := false) -> Error:
 	if progress.is_empty():
 		return ERR_INVALID_DATA
 	if use_as_auto_save and slot != SaveSystem.AUTO_SLOT:
-		return checkpoint(progress)
+		var result := checkpoint(progress)
+		if result == OK:
+			UnlockProfile.merge_progress(progress)
+		return result
 	_progress = progress
+	# 旧档可能早于全局档存在：载入时把它的历史解锁并进去。
+	UnlockProfile.merge_progress(progress)
 	return OK
 
 
@@ -258,7 +263,11 @@ func equip_clothing(clothing_id: String) -> Error:
 
 
 func has_gallery(id: String) -> bool:
-	if not has_session() or id.is_empty():
+	if id.is_empty():
+		return false
+	if UnlockProfile.has_gallery(id):
+		return true
+	if not has_session():
 		return false
 	var items: PackedStringArray = _progress.get("gallery", PackedStringArray())
 	return items.has(id)
@@ -271,10 +280,13 @@ func unlock_gallery(id: String) -> bool:
 	var items: PackedStringArray = pending.get("gallery", PackedStringArray())
 	items.append(id)
 	pending["gallery"] = items
-	return checkpoint(pending) == OK
+	if checkpoint(pending) != OK:
+		return false
+	UnlockProfile.unlock_gallery(id)
+	return true
 
 
-## 通关位置、尾声和鉴赏解锁随同一个自动档写入。写盘失败时保留内存状态供重试。
+## 通关位置写自动档；尾声/CG 解锁同时写全局档。写盘失败时保留内存状态供重试。
 func complete_day_flow(matches: PackedStringArray) -> Error:
 	if not has_session():
 		return ERR_UNCONFIGURED
@@ -287,11 +299,18 @@ func complete_day_flow(matches: PackedStringArray) -> Error:
 			endings.append(id)
 	_progress["endings"] = endings
 	_progress["presentation"] = {"ending_id": matches[0] if not matches.is_empty() else ""}
-	return checkpoint_position()
+	var error := checkpoint_position()
+	if error == OK:
+		UnlockProfile.merge_ending_ids(matches)
+	return error
 
 
 func has_ending(id: String) -> bool:
-	if not has_session() or id.is_empty():
+	if id.is_empty():
+		return false
+	if UnlockProfile.has_ending(id):
+		return true
+	if not has_session():
 		return false
 	var items: PackedStringArray = _progress.get("endings", PackedStringArray())
 	return items.has(id)
@@ -304,7 +323,10 @@ func unlock_ending(id: String) -> bool:
 	var items: PackedStringArray = pending.get("endings", PackedStringArray())
 	items.append(id)
 	pending["endings"] = items
-	return checkpoint(pending) == OK
+	if checkpoint(pending) != OK:
+		return false
+	UnlockProfile.unlock_ending(id)
+	return true
 
 
 func record_exercise_score(score: int) -> void:

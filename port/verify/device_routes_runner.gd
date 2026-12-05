@@ -82,7 +82,19 @@ func _run_cases() -> void:
 			get_tree().current_scene.queue_free()
 			get_tree().current_scene = null
 		await _frames(3)
-	print("[device-routes] SUMMARY cases=%d failures=%d" % [DEVICE_CASES.size(), _case_failures])
+	var gallery = preload("res://game/ending_screen.gd").new()
+	add_child(gallery)
+	await _frames(2)
+	gallery.call("open")
+	var gallery_status := str(gallery._status.text)
+	print("[device-routes] ending-gallery %s" % gallery_status)
+	if gallery_status != "已达成 6/10":
+		print("[device-routes] FAIL ending-gallery expected 已达成 6/10")
+		_case_failures += 1
+	gallery.queue_free()
+	await _frames(2)
+	print("[device-routes] SUMMARY cases=%d failures=%d gallery=%s" % [
+		DEVICE_CASES.size(), _case_failures, gallery_status])
 	get_tree().quit(0 if _case_failures == 0 else 1)
 
 

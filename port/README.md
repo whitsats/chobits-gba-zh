@@ -9,7 +9,7 @@
 
 | 文件 | 大小 | 说明 |
 | --- | --- | --- |
-| `touch-shell-debug.apk` | 117,699,358 B | 代码、场景、JSON 清单、63 个音频、应用图标；不含贴图 |
+| `touch-shell-debug.apk` | 117,703,601 B | 代码、场景、JSON 清单、63 个音频、应用图标；不含贴图 |
 | `touch-shell-debug.apk.idsig` | 935,393 B | `adb install` 用的 v4 签名分片 |
 | `chobits_assets.pck` | 658,355,112 B | 1,925 张贴图（`assets/hd` + `assets/base`），运行时挂载 |
 | `debug.keystore` | 2,666 B | debug 签名密钥 |
@@ -57,6 +57,7 @@ Godot_v4.7.2-stable_win64_console.exe --headless --audio-driver Dummy --fixed-fp
   事件交给 `vn_screen.gd` 播放，播到 `end` 回到日程；进度写在 `GameState.flow`，冷启动可从中断块继续。
 - 结局：`ending_registry.gd` 读 10 个原版 `02_end` 槽位；解锁条件取 `event_vm.json` 的 10 个 END 块（`0x36` call），
   由 `EventRunner.vm_condition_met()` 求值并标 `condition_status=vm_decoded`，`endings.json` 只保留资源槽位。
+- 结局/CG 解锁由 `unlock_profile.gd` 存在 `user://ending_profile.json`：跨新档保留；首次启动扫描自动档和 3 个手动档合并旧解锁。
 - 事件规则：`event_runner.gd` 供 VN、地图与日程共用，支持 `flag`/`not_flag`/`day`/`period`/`stat`/`all`/`any`/`not`
   以及 VM 条件（`flag`/`stat`/`const`/`0x36` call）；效果走 `apply_effects()`（`stat`/`money`/`flag`），
   `once` 令牌先写自动档再发奖，读档重放不二次入账。
@@ -124,7 +125,7 @@ Godot=local/dl/Godot_v4.7.2-stable_win64_console.exe
 $Godot --headless --path port res://tests/asset_checks.tscn            # 74
 $Godot --headless --audio-driver Dummy --path port res://tests/audio_op_checks.tscn   # 94
 $Godot --headless --path port res://tests/day_flow_checks.tscn         # 50
-$Godot --headless --fixed-fps 60 --path port res://tests/ending_gallery_checks.tscn   # 37
+$Godot --headless --fixed-fps 60 --path port res://tests/ending_gallery_checks.tscn   # 46
 $Godot --headless --fixed-fps 60 --path port res://tests/event_rules_checks.tscn      # 106
 $Godot --headless --path port res://tests/minigame_checks.tscn         # 175
 $Godot --headless --path port res://tests/scene_checks.tscn            # 17734
@@ -219,7 +220,7 @@ cd port/build && sha256sum touch-shell-debug.apk chobits_assets.pck > SHA256SUMS
   `include_filter` = `assets/*.json,data/*.json` + 三类音频的 ogg/wav/mp3。
   漏掉 `assets/*.json` 时 `res://assets/manifest.json` 不在包内，`AssetResolver` 读到空目录、全部资产退回 `base/`。
 - `Android Assets` 用 `export_filter="scenes"` + `include_filter="assets/hd/*.png,assets/base/*.png"`，只出 PCK。
-- 校验口径：`verify_apk.py` 要求 APK 内 0 张内嵌贴图、323 个条目、11 个运行时 JSON 与磁盘逐字节一致；
+- 校验口径：`verify_apk.py` 要求 APK 内 0 张内嵌贴图、325 个条目、11 个运行时 JSON 与磁盘逐字节一致；
   `pack_checks` 再核对 PCK 内 291 张 hd（全部重绘）与 1,634 张 base 及其尺寸。
 - `mount_asset_pack()` 幂等：工程目录里已有贴图（`assets/hd/01_bg/BG_motoheya_m.png` 可解析）时直接标记「内置贴图」，
   编辑器与无头测试不受影响；否则依次查 `res://`、`user://`、可执行文件旁、

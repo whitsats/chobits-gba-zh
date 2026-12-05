@@ -10,6 +10,7 @@ config/quit_on_go_back=false
 
 [autoload]
 SaveSystem="*res://save_system.gd"
+UnlockProfile="*res://unlock_profile.gd"
 GameState="*res://game_state.gd"
 AssetResolver="*res://asset_resolver.gd"
 SceneData="*res://scene_data.gd"

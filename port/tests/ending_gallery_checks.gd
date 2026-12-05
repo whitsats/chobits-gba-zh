@@ -29,6 +29,9 @@ func _check(ok: bool, message: String) -> void:
 
 
 func _run() -> void:
+	UnlockProfile.reset()
+	await _check_legacy_merge()
+	UnlockProfile.reset()
 	_check(GameState.create_session("结局测试") == OK, "建立测试记录")
 	var registry = ENDING_REGISTRY.new()
 	_check(registry.count() == 10, "结局注册表有 10 个原版槽位")
@@ -48,6 +51,16 @@ func _run() -> void:
 	var reloaded := GameState.read_slot(SaveSystem.AUTO_SLOT)
 	_check((reloaded.get("endings", PackedStringArray()) as PackedStringArray).has("160_end1"),
 		"结局达成记录写入自动档")
+
+	GameState.unlock_gallery("015_grp00")
+	GameState.create_session("第二周目")
+	var fresh := GameState.snapshot()
+	_check(GameState.has_ending("160_end1"), "新建档保留跨周目结局")
+	_check(GameState.has_gallery("015_grp00"), "新建档保留跨周目 CG")
+	_check(not (fresh.get("endings", PackedStringArray()) as PackedStringArray).has("160_end1"),
+		"新建档只清当前局结局")
+	_check(not (fresh.get("gallery", PackedStringArray()) as PackedStringArray).has("015_grp00"),
+		"新建档只清当前局 CG")
 
 	var screen = ENDING_SCREEN.new()
 	add_child(screen)
@@ -72,7 +85,8 @@ func _run() -> void:
 	var real_unlocked := registry.evaluate(GameState)
 	_check(real_unlocked == ["166_end7"], "END7 条件命中时只解锁尾声 7")
 	_check(GameState.has_ending("166_end7"), "真实条件写入已达成结局")
-	_check(not GameState.has_ending("160_end1"), "未命中的尾声 1 保持锁定")
+	_check(GameState.has_ending("160_end1"), "新建档仍保留已达成尾声 1")
+	_check(not GameState.has_ending("161_end2"), "未命中的尾声 2 保持锁定")
 
 	# 旧通关档可能留在第 14 天入口或最后一个 VM 事件的结束节点。
 	for old_scene in [GameState.LAST_DAY_FLOW, "vm_Event087"]:
@@ -134,6 +148,19 @@ func _run() -> void:
 	gallery.call("toggle_unlocked")
 	_check(int(gallery.call("count")) == 145, "切回全部 CG")
 	shell.queue_free()
+
+
+func _check_legacy_merge() -> void:
+	GameState.create_session("旧档全局合并")
+	var legacy := GameState.snapshot()
+	legacy["endings"] = PackedStringArray(["165_end6"])
+	legacy["gallery"] = PackedStringArray(["015_grp00"])
+	_check(SaveSystem.write_slot(1, legacy) == OK, "写入旧版手动档")
+	UnlockProfile.reset()
+	UnlockProfile.migrate_from_saves()
+	_check(UnlockProfile.has_ending("165_end6"), "首次启动合并旧档结局")
+	_check(UnlockProfile.has_gallery("015_grp00"), "首次启动合并旧档 CG")
+	_check(UnlockProfile.load_profile(), "全局档可从磁盘重新读取")
 
 
 func _check_ending_entry_points() -> void:

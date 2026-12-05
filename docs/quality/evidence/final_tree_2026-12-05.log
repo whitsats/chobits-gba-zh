@@ -4,10 +4,10 @@
 树状态
 ------
 分支：master；基线 23c8c9c，最终提交见 `git log -1`（本文件随最终提交入库）；未 push
-验证时间：2026-12-05 16:00–17:00（最终数据 11:59、最终 APK 12:00 之后）
+验证时间：2026-12-05 16:00–18:15（最终数据 11:59；18:14 因全局解锁档重新导出 APK）
 APK：port/build/touch-shell-debug.apk
-  大小 117,699,358 B
-  SHA256 6d9412beb10520c28285707eaedd55a2d5bbecd67b6334e72cb07e8e3f4fb24d
+  大小 117,703,601 B
+  SHA256 463c2cb3ed0596eb5eac0b85edcde01ea699df8187df181eb9558309bfa863a3
   说明：2026-12-05 12:00 由最终源码重导出；本轮所有套件、路线、截图和真机验收都使用该包。
 PCK：port/build/chobits_assets.pck（658,355,112 B）
   SHA256 db8a6bc86ebb61622e9d9dab61b192989a7d7367ad6f574f3207c878a1d7f368
@@ -43,7 +43,7 @@ PCK：port/build/chobits_assets.pck（658,355,112 B）
 asset_checks             0    74 项检查，0 失败
 audio_op_checks          0    94 项检查，0 失败
 day_flow_checks          0    50 项检查，0 失败
-ending_gallery_checks    0    37 项检查，0 失败
+ending_gallery_checks    0    46 项检查，0 失败（含旧档合并/跨新档保留）
 event_rules_checks       0    106 项检查，0 失败
 minigame_checks          0    175 项检查，0 失败
 scene_checks             0    17734 项检查，0 失败
@@ -81,7 +81,7 @@ disasm_script --verify   0    DISASM_SCRIPT_OK；script_corpus sha256 94285aed..
 verify_translation_sync  0    TRANSLATION_SYNC_VERIFY_OK；ui_fields=349 unaligned=0
 ending_reachability      0    ENDING_REACHABILITY_OK；FINAL states=17552，END1–4 不可达、END5–7 可达
 python unittest          0    21 tests OK（tools/port/tests）
-verify_apk               0    APK 323 条目、0 内嵌贴图、11/11 运行时 JSON 一致；APK_SPLIT_CHECKS_OK
+verify_apk               0    APK 325 条目、0 内嵌贴图、11/11 运行时 JSON 一致；APK_SPLIT_CHECKS_OK
 apksigner verify         0    CN=Godot，证书 SHA-256 bafc09cd...afb6f
 sha256sum -c             0    APK / PCK 均 OK
 打包树一致性             0    APK 之后唯一被重写的打包输入是 `script_corpus.json`（`disasm_script --verify`
@@ -91,7 +91,7 @@ sha256sum -c             0    APK / PCK 均 OK
 真机验收（Xiaomi 24069RA21C，Android 16，arm64-v8a，1220×2712，density 480）
 --------------------------------------------------------------------------
 - 安装：`adb install -r` 成功；拉回设备上的 base.apk，SHA256 与
-  `6d9412beb10520c28285707eaedd55a2d5bbecd67b6334e72cb07e8e3f4fb24d` 完全一致。
+  `463c2cb3ed0596eb5eac0b85edcde01ea699df8187df181eb9558309bfa863a3` 完全一致。
 - 贴图包：推送到 `/sdcard/Android/data/com.chobits.port.shell/files/chobits_assets.pck`；
   设备端 `sha256sum` 与 PCK 的 `db8a6bc8...f368` 完全一致。
 - 首屏：标题页在 20:9 横屏全宽渲染，4 个入口与页脚在安全区内；左侧挖孔区没有可点内容。
@@ -106,6 +106,19 @@ sha256sum -c             0    APK / PCK 均 OK
   `am force-stop` 后冷启动再点继续，仍恢复同一句「特、特价还要598,000日元！？」。
 - 稳定性：10 分钟自动推进 soak（末段已到 Day1 地图/事件），每分钟记录 pid/PSS/错误数（见下）；
   全程 `SCRIPT ERROR|FATAL EXCEPTION|ANR in|E godot` 计数 0，`unresolved`/`missing SE` 计数 0。
+
+全局结局/CG 解锁（2026-12-05 18:00）
+---------------------------------
+- `UnlockProfile` 独立保存 `user://ending_profile.json` 的 `endings` 和 `gallery`；
+  新建记录只清当前 progress，不再清这两项。
+- 旧档首次启动时扫描自动档 + 3 个手动档并合并；载入旧档时也会再次并入。
+- `ending_gallery_checks` 46/0：合并旧手动档、重新读取全局档、新建档保留结局/CG、
+  当前局 endings/gallery 仍为空。
+- 真机同一进程跑完六条路线后，`ending_screen` 读到 `已达成 6/10`；日志：
+  [device_routes_profile_2026-12-05.log](device_routes_profile_2026-12-05.log)。
+- 同一最终代码在 PC 无头同进程复跑六条也为 `cases=6 failures=0 gallery=已达成 6/10`。
+- 正式 APK 重装后设备上的 `ending_profile.json` 仍保留 6 条结局（尾声 5–10），
+  鉴赏解锁 48 张 CG。
 
 六条结局的手机验收（2026-12-05 补记）
 ------------------------------------
@@ -142,7 +155,7 @@ Day1–Day14、两次中途冷启动和 4 次小游戏。日志：
 [device_routes_2026-12-05.log](device_routes_2026-12-05.log)（已过滤为路线输出，91 KB）。
 
 清场：QA APK 只是测试包，测试后已删除；随后重装正式 APK，设备上的 base.apk
-SHA256 仍为 `6d9412be…b24d`，设备 PCK 仍为 `db8a6bc8…f368`。
+SHA256 为 `463c2cb3…63a3`，设备 PCK 仍为 `db8a6bc8…f368`。
 
 真机 10 分钟 soak（自动模式，后台每 60 s 采样）
 ----------------------------------------------
