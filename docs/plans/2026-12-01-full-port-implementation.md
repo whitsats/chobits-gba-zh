@@ -12,16 +12,16 @@
 
 | 模块 | 当前工作区能证明的进度 | 全量交付缺口 |
 | --- | --- | --- |
-| 剧情与中文 | `7,036` 条非空译文对齐。`scenes.json` 现有 1,323 个场景 / 16,153 个 say / 121 个 choice：序章、1,103 个 ROM 文本组回退场景、262 句档案，以及 VM 生成的 125 个运行期 Event、15 天 / 17 个 flow、15 个 Select、10 尾声场景；`days` 1–14 全部为 `vm_decoded` | VM 已给出每日 Event 序列/选项/旗标/钱与数值/BGM/尾声条件；Day1–2 与 Day8 子流程已跑通。`AddParam(channel,value)` 是唯一属性变更，`AddChiParam*` 的 body 事件（SE/DrawChi/Chi 窗口/Print）已按顺序进入数据和 VN 执行路径；剩余显式 unknown 仅为资源 index：`DrawFace` 4,984、`DrawBg`/`DrawEventBg` 486、服装 30 处，均保留 index/地址/reason，不猜资源 id |
+| 剧情与中文 | `7,036` 条非空译文对齐。`scenes.json` 现有 1,277 个场景 / 16,153 个 say / 120 个 choice：序章、1,103 个 ROM 文本组回退场景、262 句档案，以及 VM 生成的 125 个运行期 Event、15 天 / 17 个 flow、14 个可加载 Select、10 尾声场景；`days` 1–14 全部为 `vm_decoded` | VM 已给出每日 Event 序列/选项/旗标/钱与数值/BGM/尾声条件；Day1–2 与 Day8 子流程已跑通。`AddParam(channel,value)` 是唯一属性变更，`AddChiParam*` 的 body 事件（SE/DrawChi/Chi 窗口/Print）已按顺序进入数据和 VN 执行路径；资源 index 已按 ROM 表解出：`DrawFace` 4,984 处（68 个唯一值，0x92a68 KAO 表）、`DrawBg`/`DrawEventBg` 486 处（482 真实 + 4 个 dammy 空白占位，0x9103c 表）、服装 30 处（10 个唯一值，0x925a0 表）；`SelectDay` 的 45 个回退场景已删除，14 个可加载 Select 的 42 个选项都有真实 Event 目标 |
 | 日程与地图 | 第 1 天下午地图有 9 个标记，目前只有「回家」能到试玩终点 | 地点随日程、状态和前置事件开放。可达事件都有完成、返回或推进时段的后继 |
 | 存档 | 一自动档、三手动档；手动载入同步继续位置。对白能恢复背景与 BGM，小游戏重新载入保留题目 | 以稳定节点 ID 持久化；兼容节点新增、旧档、跨日事务及重复结算 |
 | 小游戏 | 两种模式的触屏引擎与级别参数已存在，主线目前实际只触发醒神操 Lv.1。已做逐拍反馈、准备条、暂停、同题重试与像素清晰化 | 两种模式均须正式进入剧情/练习入口，并以实际结果驱动等级、分支与奖励 |
 | 图像、音乐及鉴赏 | 现有贴图包含 1,634 张基础、291 张高清；音频清单有 63 条。当前鉴赏页按资产清单浏览 145 张事件 CG | 核对逻辑收集 ID 与图像文件的映射、触发时机、解锁和回放。旧计划写 132 张，当前页面扫描 145 个事件图文件。先建立逻辑目录和文件映射，再确认验收数量 |
-| Android | 上一轮 `port/build/ux-pixel/` 的 Debug APK 通过 v2/v3 签名，独立 PCK 能挂载 | 最新整包的真机触控、后台恢复、覆盖安装和低资源测试。桌面截图只证明布局 |
+| Android | `port/build/touch-shell-debug.apk` 通过 v2/v3 签名，独立 PCK 能挂载（校验值见 `port/build/SHA256SUMS`） | 最新整包的真机触控、后台恢复、覆盖安装和低资源测试。桌面截图只证明布局 |
 
 历史汉化补丁报告有原 ROM 主线、晨练到 Lv.20、尾声 8～10 的实跑证据。尾声 1～7 当时缺自然解锁证据。它可以作为独立参照，Godot 的每条路线仍需重新验收。 [工程说明](../../port/README.md) · [汉化验收报告](../quality/2026-11-28-acceptance-report.md) · [汉化验收矩阵](../quality/2026-11-28-acceptance-matrix.md)
 
-**本次运行时复核（2026-12-02）**　译稿同步通过；Godot 主线探针 46/46、日程检查 46/46、真实控制器 Day1→Day14 默认全路线 142/0；六条尾声路线 146/0、144/0、142/0、142/0、142/0、142/0、Day1→Day2+Day8 E2E 56/56、结局条件 24/24、场景检查 17,715 项 0 失败。`full_route_probe.gd` 从新档连续到达 Day14 结束，Day3 与 Day10 两次事件中途冷启动均恢复同一节点；4 次真实小游戏 16/16，没有缺日、缺 flow、unsupported 或脚本错误。
+**本次运行时复核（2026-12-05 最终数据）**　译稿同步通过；Godot 主线探针 57/57、日程检查 50/50、真实控制器 Day1→Day14 默认全路线通过；六条尾声路线 checks 150/150/154/152/150/150（0 失败），每条另做冷启动续档 6/0；Day1→Day2+Day8 E2E 56/56、结局条件 37/37、场景检查 17,734 项 0 失败。19 个登记套件 + 2 个端到端探针全部 rc=0，统一输出见 `docs/quality/evidence/final_tree_2026-12-05.log`。`full_route_probe.gd` 从新档连续到达 Day14 结束，Day3 与 Day10 两次事件中途冷启动均恢复同一节点；4 次真实小游戏 16/16，没有缺日、缺 flow、unsupported、unresolved 或脚本错误。
 
 **保护现状**　当前 GBA 工作区有仍未跟踪的运行时文件和资源，`HEAD` 无法单独重建现有试玩版。开发前保留当前文件快照与隔离测试档。如果从新工作树开始，先确认它带上你实际使用的本地源码、清单和测试素材。路线生成文件、可编辑输入、构建证据各自有明确位置。仅对隔离存档运行会写入 `user://saves` 的探针。
 
@@ -104,7 +104,7 @@ nodes:
 2. **实现同一套门控规则。** 门店、地点、打工、学习、回家、对话、换装和购物共享时段与地点判定。读写时间只由日程系统执行。地图禁用状态可解释，地点入口复用同一个资格判断。
 3. **先铺通主线，再分批补支线。** 建议工作批次为第 1～2 天、第 3～7 天、第 8～13 天、第 14 天与回顾。每批都从前一批的正常存档进入，记录中途返回的去向；如果批次里存在重复地点，先写规则再扩数据。
 4. **同时覆盖正负用例。** 足额与余额差一单位、阈值下/等于/上、前置未完成与完成、重复访问、同一事件在不同日期、提前和越时段进入都要有样本。条目没有证据时保留待核状态。
-5. **集中结局判定。** 先建立 10 个预期 ID、回放入口及其各自的预期标志。跑出自然路线后再登记为通过。阈值重叠按证据定优先级。2026-12-02 已完成：END5/6/7/8/9/10 六条路线由真实控制器记录；END1–4 记录为 shipped 内容不可达（见 W1 §8.1）。
+5. **集中结局判定。** 先建立 10 个预期 ID、回放入口及其各自的预期标志。跑出自然路线后再登记为通过。阈值重叠按证据定优先级。12 月 2 日 已完成：END5/6/7/8/9/10 六条路线由真实控制器记录；END1–4 记录为 shipped 内容不可达（见 W1 §8.1）。
 
 **完成门槛**　至少一条路线从全新存档独立走完 14 天。同一份报告覆盖所有必需日程、所有已开放地点、10 个自然触发结局及其标题页回放。手工预置状态适合测阈值和 UI，只计定向证据。
 
@@ -189,7 +189,7 @@ python -B -X utf8 tools/port/verify_translation_sync.py --verify
 $releasePair = Join-Path (Get-Location).Path "port/build/candidate"
 New-Item -ItemType Directory -Path $releasePair -Force | Out-Null
 $pck = Join-Path $releasePair "chobits_assets.pck"
-$apk = Join-Path $releasePair "chobits-port-debug.apk"
+$apk = Join-Path $releasePair "touch-shell-debug.apk"
 & $godot --headless --path port --export-pack "Android Assets" $pck
 & $godot --headless --path port --export-debug "Android" $apk
 python -B -X utf8 tools/port/verify_apk.py $apk $pck
@@ -210,8 +210,8 @@ APK 结构验证的成功标记为 `APK_SPLIT_CHECKS_OK`。贴图读入仍要单
 - [x] 从真实标题新档跑通第 1 天 Event000/001/002 → 第 2 天 Event300（选项/小游戏）/Event003/Event005；在 Event001 中途存档并冷启动恢复同一节点。
 - [x] Day8 Morning/Noon/Evening 作为带返回栈的子流程执行到第 8 天结束；`ending_registry.gd` 读取 VM 条件并验证 END7 只解锁尾声 7；另有六条 `EXPECT_ENDING` 路线验证 END5/6/7/8/9/10。
 - [x] 用真实控制器从新档连续跑完 Day1–Day14 的默认行动路线；Day3/Day10 两次事件中途冷启动恢复同一节点，第 14 天结束卡正常。没有 blocked 日期或缺少的 flow。
-- [x] 检查完整性审计：恢复 Day2-stop 和 stale `flow.event_node` 两处真实缺陷，确认 `full_route_probe` 与 `day_flow_probe` 变红后，从备份逐文件恢复；回滚后 140/0 与 56/0，全部 suites、Python 校验和生成物哈希恢复通过。审计 before/after 见 [w1-native-events.md](../analysis/w1-native-events.md#11-检查完整性审计2026-12-02)。
-- [x] 余下尾声的自然解锁路线逐个验收（2026-12-02）：END5/6/7/8/9/10 六条真实路线均从新档跑到 Day14 并记录对应 ID（当前 checks 分别为 146/0、144/0、142/0、142/0、142/0、142/0）；END1–4 以 `tools/port/ending_reachability.py` 的严格上界枚举（6,296 个最终状态、最高总和 51 但无 `17/17/17`）和 `flag_29` 唯一 setter 的 `flag_18` 门不可满足为依据，记录为 out of scope。明细见 [w1-native-events.md §8.1](../analysis/w1-native-events.md#81-尾声路线实测与不可达证据2026-12-02)。
+- [x] 检查完整性审计：恢复 Day2-stop 和 stale `flow.event_node` 两处真实缺陷，确认 `full_route_probe` 与 `day_flow_probe` 变红后，从备份逐文件恢复；回滚后 140/0 与 56/0，全部 suites、Python 校验和生成物哈希恢复通过。审计 before/after 见 [w1-native-events.md](../analysis/w1-native-events.md#11-检查完整性审计12-月-2-日)。
+- [x] 余下尾声的自然解锁路线逐个验收（12 月 2 日）：END5/6/7/8/9/10 六条真实路线均从新档跑到 Day14 并记录对应 ID（当前 checks 分别为 146/0、144/0、142/0、142/0、142/0、142/0）；END1–4 以 `tools/port/ending_reachability.py` 的严格上界枚举（6,296 个最终状态、最高总和 51 但无 `17/17/17`）和 `flag_29` 唯一 setter 的 `flag_18` 门不可满足为依据，记录为 out of scope。明细见 [w1-native-events.md §8.1](../analysis/w1-native-events.md#81-尾声路线实测与不可达证据12-月-2-日)。
 
 在前五项通过前，大规模逐条录入剧情会被不稳定的跳转、存档与状态规则拖慢。先让一整天成为可反复回归的样本，再用同一套运行器和证据要求扩展余下内容。
 

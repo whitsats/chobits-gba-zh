@@ -49,30 +49,31 @@ func _run() -> void:
 	# 第 1 天早晨：丝茉茉/秀树交替，独立于序章验证修复不是单场景特例。
 	await _check_sequence("day1_morning", 0, 6, "第 1 天早晨 0→6", 2)
 
-	# 唧立绘不应在下一句秀树时继续残留。
+	# 唧立绘不应在下一句秀树时继续残留（在 BG_motoheya_m 背景上的唧→秀树对白段）。
 	var portrait_seen := false
 	var portrait_cleared := false
-	_vn.load_scene("prologue", 43)
+	_vn.load_scene("prologue", 62)
 	await _frames(2)
-	for _i in 2:
-		await _click_advance()
+	await _click_advance()
 	var at_chii := _snapshot()
 	portrait_seen = bool(at_chii["portrait"])
+	await _click_advance()
 	await _click_advance()
 	var after_chii := _snapshot()
 	portrait_cleared = not bool(after_chii["portrait"])
 	_check(portrait_seen, "序章唧节点显示立绘")
 	_check(portrait_cleared, "序章唧之后切换秀树时清除立绘（实际 visible=%s）" % str(after_chii["portrait"]))
 
-	# 背景切换必须在真实点击推进后发生。
+	# 背景/CG 切换必须在真实点击推进后发生（BG_motoheya_m → 114_grp99 → BG_motoheya_m）。
 	_vn.load_scene("prologue", 75)
 	await _frames(2)
 	var before_bg := str(_snapshot()["background"])
 	await _click_advance()
+	var mid_bg := str(_snapshot()["background"])
 	await _click_advance()
 	var after_bg := str(_snapshot()["background"])
-	_check(before_bg != after_bg and after_bg == "BG_motoheya_m",
-		"序章点击推进到新保时背景切换：%s → %s" % [before_bg, after_bg])
+	_check(before_bg == "BG_motoheya_m" and mid_bg == "114_grp99" and after_bg == "BG_motoheya_m",
+		"序章点击推进切换 CG 与背景：%s → %s → %s" % [before_bg, mid_bg, after_bg])
 	_check(_clicks == 18, "真实点击总数 = 18（每句点击前已揭示）")
 
 	_vn._reveal()
@@ -118,6 +119,20 @@ func _run() -> void:
 	_check(not _vn._day_card.visible and _vn.node_index == card_node,
 		"日期卡显示时真实点击只收起卡片，不推进台词（节点 %d）" % card_node)
 	_check(_vn._panel.visible and _vn._panel.modulate.a == 1.0, "日期卡收起后对话区恢复显示")
+
+	# 日期胶囊只属于日程段落：序章/普通事件/结局不能顶着上一场的日期。
+	GameState.create_session("胶囊检查")
+	GameState.set_day(7, 1)
+	_vn.show_flow_context(7)
+	await _frames(1)
+	_check(_vn._schedule_chip.visible and _vn._schedule_badge.text.begins_with("第 7 天"),
+		"日程段落显示日期胶囊")
+	_vn.load_scene("prologue", 43)
+	await _frames(2)
+	_check(not _vn._schedule_chip.visible and _vn._schedule_badge.text.is_empty(),
+		"无日程的普通场景不残留日期胶囊")
+	_check(_vn._schedule_chip.mouse_filter == Control.MOUSE_FILTER_IGNORE,
+		"日期胶囊不拦截输入")
 
 	await _check_reading_experience()
 	_vp.queue_free()
@@ -194,6 +209,20 @@ func _check_reading_experience() -> void:
 		and school.get_parent() == map._board, "有底图坐标后地点会回到图上")
 	await _click_once(school.get_global_rect().get_center())
 	_check(chosen == [3, -1, 2], "切换底图坐标后点击仍提交同一日程编号")
+
+	# 图钉本身（玫瑰色圆点）也要能点中，而不是只能点旁边的文字标签。
+	_vn.present_flow_choice("行动地图 · 第 7 天 · 下午", options)
+	await _frames(2)
+	var pin_button: Button = _vn.choice_buttons()[1]
+	var pin_local: Vector2 = map._pins.get(pin_button, Vector2.INF)
+	var pin_global: Vector2 = map._markers.get_global_transform() * pin_local if pin_local.is_finite() else Vector2.INF
+	var pin_covered := false
+	for other: Button in _vn.choice_buttons():
+		if other != pin_button and other.get_global_rect().has_point(pin_global):
+			pin_covered = true
+	_check(pin_local.is_finite() and not pin_covered, "图钉中心没有被文字标签盖住")
+	await _click_once(pin_global)
+	_check(chosen == [3, -1, 2, 2], "直接点图钉也能进入地点")
 
 	_vn._history.clear()
 	for number in 80:

@@ -1,0 +1,137 @@
+2026-12-05 最终源码树全量验证（Android 移植）
+================================================
+
+树状态
+------
+分支/提交：23c8c9c（未 commit、未 push；工作区含此前未提交的源码改动）
+验证时间：2026-12-05 16:00–17:00（最终数据 11:59、最终 APK 12:00 之后）
+APK：port/build/touch-shell-debug.apk
+  大小 117,699,358 B
+  SHA256 6d9412beb10520c28285707eaedd55a2d5bbecd67b6334e72cb07e8e3f4fb24d
+  说明：2026-12-05 12:00 由最终源码重导出；本轮所有套件、路线、截图和真机验收都使用该包。
+PCK：port/build/chobits_assets.pck（658,355,112 B）
+  SHA256 db8a6bc86ebb61622e9d9dab61b192989a7d7367ad6f574f3207c878a1d7f368
+
+本轮数据收口（改前 → 改后）
+----------------------------
+- SelectDay：45 个 `_unresolved_` 回退场景 → 0；只生成有真实 Event 目标的 Select 场景。
+  14 个可加载 Select 的 42 个选项全部指向真实 Event；`SelectDay15` 是无 events 的孤立尾声包装，
+  保留在 `event_vm.json` 作诊断，不生成可玩场景。
+- DrawFace：4,984 处 / 68 个唯一 index，按 ROM `0x92a68` KAO 表
+  `index = 角色号<<4 | 表情帧` 全部命中 74 张 `05_kao_rgba`；unknown 0。
+- 服装：30 处 / 10 个唯一 index，按 ROM `0x925a0` 的 18 条 60 字节表映射到
+  `04_chii_bust_rgba/NN_BU_*`；unknown 0，`chi_unknown=0`。
+- 背景：486 处 = 482 条 ROM 实资源 + 4 条 `dammy_asc`。后者标 `rom_dummy_verified`，
+  按原版空白占位，不再算 unknown。
+- `S10`：ROM SE 名称表从 `S09_Pause` 直接跳到 `S11_Param_Up`，标 `rom_absent`；
+  运行时不再打印 missing。
+- 数据量：`scenes.json` 15,918,237 B / 1,277 场景 / 16,153 say / 120 choice；
+  `event_vm.json` 12,134,167 B。`build_scenes --check` 输出
+  `problems=0 unresolved_select_target=0 unknown_resources=0 matches_existing=True`。
+- CG 原版收藏条件没有可复核资料表，保持“实际显示过即解锁”，未伪造收藏 ID。
+
+运行方式
+--------
+- Godot 套件：每套独立且清空的 APPDATA，`--headless --path port`；
+  截图套件按 README 的窗口化/离屏命令，APPDATA 同样隔离。
+- 结果日志：`.tmp/fix_verify/suite/`、`.tmp/fix_verify/*_final.log`、`.tmp/ending_routes/`。
+- 所有命令均在 D:\Code\Chobits\gba 执行。
+
+19 个登记套件 + 2 个端到端探针（最终数据）
+-----------------------------------------
+名称                     rc   计数/摘要
+asset_checks             0    74 项检查，0 失败
+audio_op_checks          0    94 项检查，0 失败
+day_flow_checks          0    50 项检查，0 失败
+ending_gallery_checks    0    37 项检查，0 失败
+event_rules_checks       0    106 项检查，0 失败
+minigame_checks          0    175 项检查，0 失败
+scene_checks             0    17734 项检查，0 失败
+save_migration_checks    0    33 项检查，0 失败
+save_recovery_checks     0    12 项检查，0 失败
+schedule_checks          0    47 项检查，0 失败
+shop_wardrobe_checks     0    36 项检查，0 失败
+startup_checks           0    43 项检查，0 失败
+vn_click_checks          0    82 项检查，0 失败
+pack_checks              0    23 项检查，0 失败（PCK 658,355,112 B）
+gallery_checks           0    170 项检查，0 失败（无头，两种横屏）；窗口化最终复跑 172 项（含 2 项截图断言），0 失败
+sound_room_checks        0    112 项检查，0 失败
+op_handoff_probe         0    29 项检查，0 失败（B01→B15，91.5 s）
+mainline_probe           0    57 项检查，0 失败
+action_map_layout_probe  0    450 个布局用例，0 失败（--require-complete）
+day_flow_probe           0    72 项检查，0 失败（标题新档→OP→序章→Day3/Day9 子流程）
+story_continuity_probe   0    36 项检查，0 失败（路线衔接/事件跳转）
+
+截图与路线
+----------
+stage_capture            0    2 个尺寸与基线一致（1920×1080 MAE 0.805/255、2400×1080 MAE 0.000/255），非空白
+ui_aspect_capture        0    2667 项检查，0 失败（5 种宽高比 × 14 个界面）
+startup_capture          0    25 PNG（23 OP + 标题/新建记录），total_frames=135，duration=91.5 s，
+                              B01 0 ms，prefer_hd=true；23 张 OP 哈希两两不同，无近黑图
+ending_routes            0    6/6 路线通过：end7 150、end9 150、end5 154、end6 152、end8 150、end10 150；
+                              每条路线另做 1 次冷启动续档，均 6/0 + FULL_ROUTE_OK
+                              路线日志 grep `SCRIPT ERROR|^ERROR|unresolved|target unresolved|missing SE S10` = 0
+
+数据与打包校验
+--------------
+build_scenes --check     0    problems=0，unresolved_select_target=0，unknown_resources=0，matches_existing=True
+build_event_vm --verify  0    EVENT_VM_DATA_OK；events=125 days=15 selects=15 endings=10
+disasm_event_vm --verify 0    EVENT_VM_OK；events=85 days=15 selects=15 endings=10
+disasm_script --verify   0    DISASM_SCRIPT_OK；script_corpus sha256 94285aed...4b
+verify_translation_sync  0    TRANSLATION_SYNC_VERIFY_OK；ui_fields=349 unaligned=0
+ending_reachability      0    ENDING_REACHABILITY_OK；FINAL states=17552，END1–4 不可达、END5–7 可达
+python unittest          0    21 tests OK（tools/port/tests）
+verify_apk               0    APK 323 条目、0 内嵌贴图、11/11 运行时 JSON 一致；APK_SPLIT_CHECKS_OK
+apksigner verify         0    CN=Godot，证书 SHA-256 bafc09cd...afb6f
+sha256sum -c             0    APK / PCK 均 OK
+打包树一致性             0    APK 之后唯一被重写的打包输入是 `script_corpus.json`（`disasm_script --verify`
+                              重生成，哈希仍为 94285aed…4b，`verify_apk` 11/11 证明与 APK 内逐字节一致）；
+                              `port/assets` 中比 PCK 新的文件 = 0；`port/build` 恰为 7 个产物文件
+
+真机验收（Xiaomi 24069RA21C，Android 16，arm64-v8a，1220×2712，density 480）
+--------------------------------------------------------------------------
+- 安装：`adb install -r` 成功；拉回设备上的 base.apk，SHA256 与
+  `6d9412beb10520c28285707eaedd55a2d5bbecd67b6334e72cb07e8e3f4fb24d` 完全一致。
+- 贴图包：推送到 `/sdcard/Android/data/com.chobits.port.shell/files/chobits_assets.pck`；
+  设备端 `sha256sum` 与 PCK 的 `db8a6bc8...f368` 完全一致。
+- 首屏：标题页在 20:9 横屏全宽渲染，4 个入口与页脚在安全区内；左侧挖孔区没有可点内容。
+- 触控：点「开始游戏」进入新建记录；输入英文名后点「开始」进入 OP；触点与按钮命中正常。
+- OP/音频：`[startup]` 日志按 0/1.5/3.583/6.083 s 推进 lightning/eye_wake 段；
+  AudioTrack 以 44.1 kHz/立体声启动，`maxAmplitude=2998`，`STREAM_MUSIC` 未静音（speaker 30/150）。
+- 序章/VN：OP 点击跳过后进入序章；背景、秀树立绘、姓名框和中文对白正常显示；
+  连续点击推进 3 句，文本与背景更新，无卡死。
+- 地图/事件：自动推进进入第 1 天下午行动地图；点「国分寺家」图钉进入该地点事件，
+  对白、切换后的多人 CG、选项「和嘟对话」均正常；点选项继续，无脚本错误。
+- 存档/续档：暂停菜单返回标题后标题出现「继续游戏」；点继续恢复同一句对白；
+  `am force-stop` 后冷启动再点继续，仍恢复同一句「特、特价还要598,000日元！？」。
+- 稳定性：10 分钟自动推进 soak（末段已到 Day1 地图/事件），每分钟记录 pid/PSS/错误数（见下）；
+  全程 `SCRIPT ERROR|FATAL EXCEPTION|ANR in|E godot` 计数 0，`unresolved`/`missing SE` 计数 0。
+
+真机 10 分钟 soak（自动模式，后台每 60 s 采样）
+----------------------------------------------
+时间 16:47:11–16:57:35；pid 9926 全程未变。
+PSS：604,040 → 591,541 → 593,429 → 594,442 → 594,794 → 595,726 → 596,804 →
+     597,725 → 616,693 → 616,842 KB；RSS：733,460 → 746,432 KB。
+第 9 分钟 +19 MB 来自新场景贴图载入，随后稳定；每分钟 `errors=0`。
+10 分钟末自动推进已穿过序章进入第 1 天上午「NO DATA」场景，停在
+「和嘟对话」选项（自动模式不替玩家选分支，属预期）；进程仍存活，画面正常。
+
+失败与修复记录
+--------------
+本轮产品代码/数据层面没有失败。验收中修掉两个验证侧问题：
+1. 主力套件曾因复用旧 APPDATA 读到“继续游戏”而误报一次标题断言；改为每套清空隔离
+   APPDATA 后 21/21 全绿。
+2. `day_flow_checks` 退出时曾打印 `3 resources still in use` / 30 个 ObjectDB 泄漏；
+   根因是 FlowProbe ↔ flow 信号 ↔ lambda 的引用环。改为 WeakRef 回调后复跑 50/0，
+   verbose 退出无泄漏。`tests/` 不在 APK 内，APK 无需重建。
+3. 真机首次验收时设备自动锁屏，截图全黑；解锁后同一进程恢复，不是应用崩溃。
+以上三项均为验证侧修改，未改运行时产品代码。
+
+未覆盖
+------
+- 真机只做了首屏→新建记录→OP→序章→推进→存档→冷启动续档→Day1 下午地图/事件与
+  10 分钟自动推进；Day1–Day14 全流程和 6 条结局由 PC 真实控制器路线覆盖，
+  未在手机上逐日手动重打。
+- 扬声器实际听感、长时间（小时级）温升与电量未做仪器测量；音频仅验证到系统播放链路与非零振幅。
+- CG 原版收藏 ID 仍无资料表；建筑/地名语义对应仍建议原版实拍人工复核。
+- 未 commit / push。

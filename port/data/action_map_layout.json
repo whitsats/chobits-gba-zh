@@ -1,0 +1,15 @@
+{
+  "background": ["01_ui_screens", "town_action_map"],
+  "source": "ROM chobits_zh_v096.gba (BG 0x4dc5a8/0x4dc8b8/0x4de66c+16 + OAM 0x4e0b50#5, coords 0x02e3a0..0x02eee0)",
+  "locations": [
+    {"id": "kouenn", "name": "公园", "anchor": [0.125, 0.15]},
+    {"id": "gabu", "name": "咬城崎", "anchor": [0.4688, 0.2333]},
+    {"id": "koku", "name": "国分寺家", "anchor": [0.825, 0.1667]},
+    {"id": "seki", "name": "关预备校", "anchor": [0.8625, 0.5417]},
+    {"id": "ekimae", "name": "站前", "anchor": [0.8625, 0.8333]},
+    {"id": "chiroru", "name": "奇洛儿", "anchor": [0.5, 0.875]},
+    {"id": "yama", "name": "山谷书店", "anchor": [0.2938, 0.7667]},
+    {"id": "yorokonde", "name": "乐意之至", "anchor": [0.0938, 0.7083]},
+    {"id": "duk", "name": "DUKLYON", "anchor": [0.575, 0.5833]}
+  ]
+}

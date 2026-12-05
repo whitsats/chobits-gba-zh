@@ -281,12 +281,12 @@ func _check_op_integration() -> void:
 	await get_tree().process_frame
 	_check(game._op.visible, "新记录进入剧情前自动播放 OP")
 	_check(not game._vn.visible, "OP 播放期间 VN 隐藏，不抢台词")
-	_check(game._op.total_frames == 472, "游戏内启动时间轴为 472 帧（%d）" % game._op.total_frames)
+	_check(game._op.total_frames == 135, "游戏内启动时间轴为 135 个关键帧（%d）" % game._op.total_frames)
 	_check(game._op.bgm_id == "B01" and game._op.bgm_start_frame == 0,
 		"游戏内 BGM 配置为 B01@frame 0")
-	_check(is_equal_approx(game._op.fps, 5.25) and is_equal_approx(game._op.duration_seconds(), 89.9048),
-		"游戏内时间轴为 5.25fps / 89.90s")
-	_check(game._op.bgm_start_msec == 200, "游戏内 B01 从 0.200s 起播")
+	_check(absf(game._op.duration_seconds() - 91.5) < 0.01,
+		"游戏内时间轴为 91.50s（实际 %.3f）" % game._op.duration_seconds())
+	_check(game._op.bgm_start_msec == 0, "游戏内 B01 从 0.000s 起播")
 	game._op.advance_frames(game._op.total_frames)
 	await get_tree().process_frame
 	await get_tree().process_frame

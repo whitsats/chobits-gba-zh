@@ -18,6 +18,9 @@ var _autosave_button: Button
 var _manual_slots_button: Button
 var _reading_size_button: Button
 var _advance_button: Button
+var _shop_button: Button
+var _wardrobe_button: Button
+var _endings_button: Button
 var include_activities := true
 var allow_manual_slots := true
 var reading_size_available := false
@@ -56,13 +59,16 @@ func _ready() -> void:
 	grid.add_theme_constant_override("h_separation", 16)
 	grid.add_theme_constant_override("v_separation", 14)
 	box.add_child(grid)
-	grid.add_child(_pause_button("继续", resume_requested.emit))
+	grid.add_child(_pause_button("继续", resume_requested.emit, true))
 	if include_activities:
 		_advance_button = _pause_button("推进时段", advance_requested.emit)
 		grid.add_child(_advance_button)
-		grid.add_child(_pause_button("商店", shop_requested.emit))
-		grid.add_child(_pause_button("换装", wardrobe_requested.emit))
-		grid.add_child(_pause_button("结局回顾", endings_requested.emit))
+		_shop_button = _pause_button("商店", shop_requested.emit)
+		grid.add_child(_shop_button)
+		_wardrobe_button = _pause_button("换装", wardrobe_requested.emit)
+		grid.add_child(_wardrobe_button)
+		_endings_button = _pause_button("结局回顾", endings_requested.emit)
+		grid.add_child(_endings_button)
 	_autosave_button = _pause_button("写入自动存档", save_requested.emit)
 	grid.add_child(_autosave_button)
 	_manual_slots_button = _pause_button("手动存档", _open_manual_slots)
@@ -83,15 +89,23 @@ func _ready() -> void:
 	center.add_child(_slots_card)
 
 
-func _pause_button(caption: String, callback: Callable) -> Button:
+func _pause_button(caption: String, callback: Callable, primary := false) -> Button:
 	var button := Button.new()
 	button.text = caption
 	button.focus_mode = Control.FOCUS_NONE
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.custom_minimum_size = Vector2(286, 78)
 	button.add_theme_font_size_override("font_size", 34)
-	button.add_theme_stylebox_override("normal", UiStyle.pill(Color(0.10, 0.14, 0.19), Color(0.86, 0.73, 0.48), 18))
-	button.add_theme_stylebox_override("hover", UiStyle.pill(Color(0.16, 0.21, 0.27), Color(0.96, 0.82, 0.55), 18))
+	if primary:
+		# 「继续」用整个界面的主按钮样式，其余项统一深梅玻璃，避免蓝灰按钮跳色。
+		button.theme_type_variation = &"PrimaryButton"
+	else:
+		button.add_theme_stylebox_override("normal", UiStyle.pill(
+			UiStyle.with_alpha(UiStyle.PLUM, 0.94), UiStyle.with_alpha(UiStyle.GOLD, 0.58), 18))
+		button.add_theme_stylebox_override("hover", UiStyle.pill(
+			Color(0.20, 0.12, 0.23, 0.97), UiStyle.GOLD_LIGHT, 18))
+		button.add_theme_stylebox_override("pressed", UiStyle.pill(
+			Color(0.55, 0.32, 0.40, 0.98), UiStyle.CREAM, 18))
 	button.pressed.connect(callback)
 	return button
 
@@ -117,6 +131,13 @@ func set_reading_large(value: bool) -> void:
 func set_schedule_advance_available(value: bool) -> void:
 	if _advance_button != null:
 		_advance_button.visible = value
+
+
+## 地图/小游戏暂停才提供商店、换装与结局回顾；剧情中隐藏，避免无意义入口。
+func set_activities_available(value: bool) -> void:
+	for button in [_shop_button, _wardrobe_button, _endings_button]:
+		if button != null:
+			button.visible = value
 
 
 func back_from_slots() -> bool:

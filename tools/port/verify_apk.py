@@ -38,6 +38,7 @@ REQUIRED_DATA = (
     "data/shop_items.json",
     "data/endings.json",
     "data/event_vm.json",
+    "data/action_map_layout.json",
 )
 
 

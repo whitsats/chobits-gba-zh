@@ -127,7 +127,7 @@ func _begin_op(scene_id: String, start_node: int) -> void:
 	_map.hide()
 	_minigame.hide()
 	# 时间轴第 0 帧自己请求 B01（startup_sequence.json 的 audio.start_frame=0）；
-	# B01 从 0.2s 起播，472 帧按 5.25fps 约 89.9s，与冷启动 OP 对齐。
+	# B01 从 0.000s 起播，135 条目共 91.5s（v2），与原版冷启动 t_op 3.82s 起对齐。
 	if not _op.is_ready_to_play():
 		_op.load_timeline()
 	_op.show()

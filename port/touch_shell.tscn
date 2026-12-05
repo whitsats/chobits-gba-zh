@@ -45,19 +45,19 @@ mouse_filter = 2
 
 [node name="Menu" type="VBoxContainer" parent="SafeArea/Center"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(520, 0)
+custom_minimum_size = Vector2(640, 0)
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 14
 
 [node name="Heading" type="Label" parent="SafeArea/Center/Menu"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 52
+theme_override_font_sizes/font_size = 62
 text = "人形电脑天使心"
 horizontal_alignment = 1
 
 [node name="StartGame" type="Button" parent="SafeArea/Center/Menu"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 104)
+custom_minimum_size = Vector2(0, 112)
 layout_mode = 2
 focus_mode = 0
 theme_type_variation = &"PrimaryButton"
@@ -79,21 +79,21 @@ theme_override_constants/v_separation = 12
 columns = 2
 
 [node name="OpenSaves" type="Button" parent="SafeArea/Center/Menu/MenuGrid"]
-custom_minimum_size = Vector2(0, 80)
+custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "存档"
 
 [node name="OpenSettings" type="Button" parent="SafeArea/Center/Menu/MenuGrid"]
-custom_minimum_size = Vector2(0, 80)
+custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "设置"
 
 [node name="OpenExtras" type="Button" parent="SafeArea/Center/Menu/MenuGrid"]
-custom_minimum_size = Vector2(0, 80)
+custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -101,7 +101,7 @@ text = "鉴赏"
 
 [node name="OpenNewRecord" type="Button" parent="SafeArea/Center/Menu/MenuGrid"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 80)
+custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0

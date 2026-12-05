@@ -4,6 +4,9 @@
 The VM layer is authoritative for Event*/day*/SelectDay*/ending.  This module
 does not infer anything from text adjacency: every node carries the VM call
 address, and every say node carries the Print text id and ROM text offset.
+SelectDay wrappers are emitted only when their options have decoded Event
+targets; there are no unresolved fallback scenes.  SelectDay15 is an orphan
+epilogue wrapper with no Event calls and is kept only in event_vm.json.
 """
 from __future__ import annotations
 
@@ -112,9 +115,9 @@ def _select_scene(name: str, select: dict, vm: dict) -> dict:
             if event_name in vm.get("events", {}):
                 target = vm["events"][event_name]["scene"]
         if not target:
-            # Keep the choice valid even when the VM event is outside the
-            # current scene set; the raw VM condition stays in `vm_condition`.
-            target = f"vm_{name}_unresolved_{index}"
+            # No decoded event call for this option.  Do not invent a target;
+            # the option is dropped rather than pointing at a placeholder.
+            continue
         options.append({
             "id": f"opt{index}",
             "text": _option_text(opt),
@@ -168,31 +171,15 @@ def build_vm_scenes(vm: dict) -> dict[str, dict]:
         if day.get("flow"):
             scenes[f"vm_{name}_flow"] = _day_flow_scene(name, day, vm.get("day_flows") or {})
     for name, select in sorted((vm.get("selects") or {}).items()):
-        scenes[f"vm_{name}"] = _select_scene(name, select, vm)
-    # A valid fallback for choices whose event is absent from the ROM symbol
-    # table (the three missing Event numbers are documented in event_vm.json).
-    for name, select in sorted((vm.get("selects") or {}).items()):
-        for index, _opt in enumerate(select.get("options") or []):
-            scene_id = f"vm_{name}_unresolved_{index}"
-            if scene_id in scenes:
-                continue
-            scenes[scene_id] = {
-                "kind": "vn",
-                "title": f"{name} unresolved option {index}",
-                "day": 0,
-                "period": 0,
-                "nodes": [{
-                    "id": f"unresolved:{name}:{index}",
-                    "type": "vm",
-                    "resource": "unresolved_select_target",
-                    "note": f"{name} option {index} has no decoded Event target",
-                }, {
-                    "id": f"unresolved:{name}:{index}:end",
-                    "type": "end",
-                    "title": "VM select target unresolved",
-                    "text": f"{name} option {index}: the VM event target is not in the decoded set.",
-                }],
-            }
+        # SelectDay15 is an orphan epilogue wrapper with three text ids and no
+        # decoded event calls (day15 has no day flow).  Emitting it would only
+        # create empty choices, so it stays in event_vm.json as diagnostic data
+        # but is not a playable scene.
+        if not (select.get("events") or []):
+            continue
+        scene = _select_scene(name, select, vm)
+        if scene["nodes"]:
+            scenes[f"vm_{name}"] = scene
     return scenes
 
 

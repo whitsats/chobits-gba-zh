@@ -283,6 +283,16 @@ func is_bgm_playing() -> bool:
 	return _bgm_player != null and _bgm_player.playing
 
 
+## 返回当前 BGM 的真实播放秒数；headless / Dummy 驱动或未播放时返回 -1.0。
+func bgm_playback_position() -> float:
+	if _bgm_player == null or not _bgm_player.playing:
+		return -1.0
+	if DisplayServer.get_name() == "headless" or AudioServer.get_driver_name() == "Dummy":
+		return -1.0
+	var pos := _bgm_player.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency()
+	return maxf(0.0, pos)
+
+
 func is_bgm_looping() -> bool:
 	if _bgm_player == null or _bgm_player.stream == null:
 		return false

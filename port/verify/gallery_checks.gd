@@ -195,7 +195,13 @@ func _check_pause_layout(vp: SubViewport, size: Vector2i, tag: String) -> void:
 	for child in grid.get_children():
 		if child is Button:
 			buttons.append(child as Button)
-	_check(buttons.size() == 7, tag + " 暂停菜单有 7 个系统入口")
+	# 地图/小游戏暂停的完整入口：继续、推进时段、商店、换装、结局回顾、写入、手动、返回标题。
+	var pause_texts: PackedStringArray = []
+	for button: Button in buttons:
+		pause_texts.append(button.text)
+	_check(pause_texts == PackedStringArray([
+		"继续", "推进时段", "商店", "换装", "结局回顾", "写入自动存档", "手动存档", "返回标题",
+	]), tag + " 暂停菜单入口齐全（%s）" % ", ".join(pause_texts))
 	for button: Button in buttons:
 		_check(_inside(button.get_global_rect(), card.get_global_rect(), 2.0),
 			tag + " 暂停按钮在卡片内：" + button.text)

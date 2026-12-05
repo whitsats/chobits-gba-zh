@@ -802,7 +802,17 @@ def main() -> int:
     for uid, m, t, p, lkind, tmode, allow_redraw in CODE_BG_SPECS:
         pc = decode_palette(rom, p)
         trans = (tmode == "always") or (tmode == "auto_green" and is_green_chroma(pc))
-        img = render_bg_tilemap(load_blob(rom, m), load_blob(rom, t), pc, transparent_bg0=trans)
+        if uid == "town_action_map":
+            # town_action_map loads its 8bpp palette at BG palette index 16 and composites upper-row buildings from OAM 0x4e0b50 frame 5.
+            pal_shifted = [(0, 0, 0)] * 16 + pc
+            bg_img = render_bg_tilemap(load_blob(rom, m), load_blob(rom, t), pal_shifted, transparent_bg0=trans).convert("RGBA")
+            top_oam = load_blob(rom, 0x4E0B50)
+            top_tiles = load_blob(rom, 0x4DFF44)
+            top_pal = decode_palette(rom, 0x4E0AA8)
+            composite_oam_frame(bg_img, top_oam, top_tiles, top_pal, frame_idx=5, ox=80, oy=16)
+            img = bg_img.convert("RGB")
+        else:
+            img = render_bg_tilemap(load_blob(rom, m), load_blob(rom, t), pc, transparent_bg0=trans)
         if lkind == "c14":
             register_img(img, "03_c14", uid, note="op_cutin", redraw=True)
         elif img.mode == "RGBA":

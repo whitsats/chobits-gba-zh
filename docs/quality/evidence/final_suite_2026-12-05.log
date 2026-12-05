@@ -1,0 +1,150 @@
+# 2026-12-05 全量无头回归（历史快照）
+# 注：最终数据/最终 APK 的 19 套 + 2 探针结果以 final_tree_2026-12-05.log 为准；
+#     本文件保留当时的 19 套原始输出，其中 day_flow 退出泄漏已在最终树用 WeakRef 修掉。
+# 套件：asset/audio_op/day_flow/ending_gallery/event_rules/minigame/scene/save_migration/save_recovery/
+#       schedule/shop_wardrobe/startup/vn_click/pack/gallery/sound_room/op_handoff，另跑 mainline_probe
+#       与 action_map_layout_probe --require-complete；全部使用隔离 APPDATA
+
+===== asset_checks rc=0
+[check] PASS 拒绝 id 路径穿越
+[check] PASS 拒绝 category 路径穿越
+[check] PASS 可解析 hd 层 = 291（实际 291）
+[check] PASS 可解析 base 层 = 1634（实际 1634）
+[asset-checks] 74 项检查，失败 0 项
+ASSET_CHECKS_OK
+
+===== audio_op_checks rc=0
+[audio-checks] missing total=3 bgm=1 se=1 voice=1 manifest=C:/Users/whits/AppData/Roaming/Godot/app_userdata/ChobitsPort/audio_missing_manifest.json
+[audio-checks] missing id=B99_NO_SUCH name= expected=res://audio/bgm/B99_NO_SUCH.ogg
+[audio-checks] missing id=S99_NO_SUCH name= expected=res://audio/se/S99_NO_SUCH.ogg
+[audio-checks] missing id=V99_NO_SUCH name= expected=res://audio/voice/V99_NO_SUCH.ogg
+[audio-op-checks] 94 项检查，失败 0 项
+AUDIO_OP_CHECKS_OK
+
+===== day_flow_checks rc=0
+[day-flow] PASS GetChiAllParamOver(2) 在智力/信赖/感情都 >2 时为真
+[day-flow] PASS GetChiMostParam 返回最高项（信赖=1）
+[day-flow] PASS flag 条件读取 VM flag_N
+[day-flow] checks=50 failures=0
+DAY_FLOW_CHECKS_OK
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+
+===== ending_gallery rc=0
+[ending-gallery] PASS 鉴赏切到只看已解锁
+[ending-gallery] PASS 只看已解锁只显示 1 张
+[ending-gallery] PASS 已解锁 CG 可定位
+[ending-gallery] PASS 切回全部 CG
+[ending-gallery] checks=37 failures=0
+ENDING_GALLERY_CHECKS_OK
+
+===== event_rules rc=0
+[event-rules] PASS 16 拍输入计分完成
+[event-rules] PASS 16 拍成绩随返回剧情入档
+[event-rules] PASS 16 拍成绩读档后仍正确
+[event-rules] PASS 16 拍进入 Event021 对应的剧情台词
+[event-rules] checks=106 failures=0
+EVENT_RULES_CHECKS_OK
+
+===== minigame_checks rc=0
+[check] PASS 2400×1080 八枚大尺寸触区安全且互不重叠（(140.0, 32.0, 110.0, 45.0)）
+[check] PASS 2520×1080 八枚大尺寸触区安全且互不重叠（(0.0, 0.0, 0.0, 0.0)）
+[check] PASS 2520×1080 八枚大尺寸触区安全且互不重叠（(140.0, 32.0, 110.0, 45.0)）
+[check] PASS 每枚动作键的边缘点击只发送本键
+[minigame-checks] 175 项检查，失败 0 项
+MINIGAME_CHECKS_OK
+
+===== scene_checks rc=0
+[check] PASS 剧本档案首条文本非空
+[check] PASS 剧本档案不追踪存档位置
+[check] PASS 剧本档案隐藏和唧入口
+[check] PASS 剧本档案不覆盖存档位置
+[scene-checks] 17734 项检查，失败 0 项
+SCENE_CHECKS_OK
+
+===== save_migration rc=0
+       [4] _ready (res://tests/save_migration_checks.gd:12)
+[save-migration] PASS 失效节点 ID 档仍可恢复
+[save-migration] PASS 失效节点 ID 回退到保存下标
+[save-migration] PASS 失效节点 ID 被回填为当前节点 ID
+[save-migration] checks=33 failures=0
+SAVE_MIGRATION_CHECKS_OK
+
+===== save_recovery rc=0
+[save-recovery] PASS 标题继续路径可恢复备份槽
+[save-recovery] PASS 恢复后内存日程为第 2 天下午
+[save-recovery] PASS 截断主槽从 .bak 恢复
+[save-recovery] PASS 截断恢复也记录来源
+[save-recovery] checks=12 failures=0
+SAVE_RECOVERY_CHECKS_OK
+
+===== schedule_checks rc=0
+[schedule] PASS 小游戏系统返回打开暂停菜单
+[schedule] PASS 从小游戏菜单进入结局回顾
+[schedule] PASS 从小游戏的结局回顾按一次系统返回留在暂停菜单
+[schedule] PASS 再按一次系统返回恢复小游戏
+[schedule] checks=47 failures=0
+SCHEDULE_CHECKS_OK
+
+===== shop_wardrobe rc=0
+[shop-wardrobe] PASS 商店返回地图并重新打开暂停菜单
+[shop-wardrobe] PASS 暂停菜单换装进入真实换装页
+[shop-wardrobe] PASS 暂停菜单结局进入真实回放页
+[shop-wardrobe] PASS 暂停菜单推进时段改变真实日程
+[shop-wardrobe] checks=36 failures=0
+SHOP_WARDROBE_CHECKS_OK
+
+===== startup_checks rc=0
+[startup-checks] ok: 卡顿 1.6s 后自动追帧到 eye_wake（frame=2 seg=eye_wake）
+[startup-checks] ok: 启动守卫内的首个点击只被消费，不跳过 OP
+[startup-checks] ok: 守卫结束后按键仍可跳过 OP
+[startup-checks] summary frames=135 segments=9 cues=1 mismatches=0 bgm=B01
+[startup-checks] checks=43 failures=0
+STARTUP_CHECKS_OK 43/43
+
+===== vn_click_checks rc=0
+[vn-click] PASS 图钉中心没有被文字标签盖住
+[vn-click] PASS 直接点图钉也能进入地点
+[vn-click] PASS 打开履历只显示最近四十句并滚到最后
+[vn-click] PASS 履历可向前加载
+[vn-click-checks] checks=82 failures=0
+VN_CLICK_CHECKS_OK
+
+===== pack_checks rc=0
+[pack] PASS 092_grp77 1280×2048（期望 1280×2048）
+[pack] PASS 092_grp77 长边 2048
+[pack] PASS 118_grp103 1280×2048（期望 1280×2048）
+[pack] PASS 118_grp103 长边 2048
+[pack-checks] 23 项检查，失败 0 项
+PACK_CHECKS_OK
+
+===== gallery_checks rc=0
+[gallery] PASS 2520x1080 结局页列出 10 个槽位
+[gallery] PASS 2520x1080 结局页默认回放已达成项
+[gallery] PASS 2520x1080 结局页加载原版 02_end
+[gallery] PASS 2520x1080 结局返回按钮在视口内
+[gallery] checks=170 failures=0 elapsed_ms=4419 sizes=1920x1080,2520x1080
+GALLERY_CHECKS_OK
+
+===== sound_room_checks rc=0
+[sound-room] PASS 2520x1080 离开页面停止 VOICE
+[sound-room] PASS 2520x1080 系统返回前 BGM 正在播放
+[sound-room] PASS 2520x1080 系统返回键回鉴赏页
+[sound-room] PASS 2520x1080 系统返回后停止 BGM
+[sound-room] checks=112 failures=0
+SOUND_ROOM_CHECKS_OK
+
+===== op_handoff_probe rc=0
+[probe] PASS 序章首句与当前 script_corpus 译文逐字一致
+[probe] PASS 序章首句包含最新译文关键内容
+[probe] PASS 探针运行确实写入自动存档且含 op_seen
+[probe] PASS 自动存档目录已恢复原状（原文件 5，清理新增 0，异常 []）
+[probe] summary checks=29 failures=0 op_bgm=B01 prologue_bgm=B15
+OP_HANDOFF_PROBE_OK 29/29
+
+===== mainline_probe（隔离空 APPDATA，--path port --script）rc=0
+[mainline] checks=57 failures=0
+
+===== action_map_layout_probe --require-complete rc=0
+[action-map] view_maps=75 distinct=45 required_locations=9 views_without_all_anchors=0 custom=true
+[action-map] missing={}
+[action-map] layout_cases=450 failures=0

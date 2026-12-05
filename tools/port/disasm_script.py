@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """把 ROM 的文本指针表与 7,037 条槽位导出成 Godot 运行时可读的剧本语料。
 
-这不是完整的事件反汇编：原版事件是原生 C++ 函数（Event000…Event087 / day01…day15 / SelectDay01…15 / ending），不是 0x731a04 的 VM 命令流；背景/CG/BGM/选择支/尾声条件仍未解出。
+这不是完整的事件反汇编：事件/日程/尾声是 0x32 VM 入口，字节码与条件由 `tools/port/disasm_event_vm.py` 解出并写入 `port/data/event_vm.json`（`days` 1–14 为 `vm_decoded`，10 个尾声条件来自 END 块）；背景/CG/BGM 的资源 index 仍保留为显式 unknown。
 本工具只负责已经可验证的那一层——**文本指针的引用顺序**：
 
   1. `0x84E74` 起 9,109 个 32 位指针（`tools/build.py` 的 PTR_TABLE）；
@@ -105,7 +105,7 @@ def build(rom: bytes, index: list[dict], translations: dict[str, str]) -> dict:
             "rom": DEFAULT_ROM.name,
             "pointer_table": f"0x{PTR_TABLE:05x}",
             "pointer_count": PTR_COUNT,
-            "note": "文本指针引用顺序；原版事件为原生 C++ 函数，尚无事件命令流可解码，背景/CG/BGM/选择支不在本文件内。",
+            "note": "文本指针引用顺序；事件/日程/尾声的字节码与条件在 event_vm.json（由 disasm_event_vm.py 生成），背景/CG/BGM 的资源 index 仍为显式 unknown，均不在本文件内。",
         },
         "stats": {
             "lines": len(payload_lines),

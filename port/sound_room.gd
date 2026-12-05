@@ -128,7 +128,10 @@ func _build() -> void:
 	for kind in KINDS:
 		for raw: Dictionary in AudioLayer.manifest_entries(kind):
 			var expected := str(raw.get("expected", ""))
-			if not FileAccess.file_exists(expected):
+			# 导出包里音频是导入资源（.ogg.import），FileAccess 看不到 res:// 的导入文件；
+			# 只用它判断一次会把整张列表清空，Android 上就变成空白声音测试页。
+			if not expected.is_empty() and not ResourceLoader.exists(expected) \
+					and not FileAccess.file_exists(expected):
 				continue
 			if pending_kind != kind:
 				var header := Label.new()

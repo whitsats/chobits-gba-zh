@@ -53,7 +53,12 @@ func _check_size(size: Vector2i) -> void:
 
 	var buttons: Array[Button] = []
 	_collect_buttons(extras, buttons)
-	_check(buttons.size() == 4, tag + " 鉴赏页有 4 个按钮（%d）" % buttons.size())
+	var extras_texts: PackedStringArray = []
+	for button: Button in buttons:
+		extras_texts.append(button.text)
+	# 鉴赏页入口固定为五项（含返回）；只断言数量会把“换掉一个入口”当成通过。
+	_check(extras_texts == PackedStringArray(["剧本档案", "CG 鉴赏", "声音测试", "结局回顾", "返回"]),
+		tag + " 鉴赏页入口为剧本档案/CG/声音/结局/返回（%s）" % ", ".join(extras_texts))
 	var overlaps := 0
 	for i in buttons.size():
 		for j in range(i + 1, buttons.size()):
@@ -85,6 +90,19 @@ func _check_size(size: Vector2i) -> void:
 	_check(rows.get_child_count() > EXPECTED_TOTAL, tag + " 列表含分组标题与 63 行")
 	var first: Dictionary = room.call("current_entry")
 	_check(str(first.get("id", "")) == "B01" and str(first.get("kind", "")) == "bgm", tag + " 默认选中 B01")
+	# 详情里的「ID · 曲名」必须一一对应；曾经出现 B01 配到 B02_BGM02 的读图误判，
+	# 这里逐条锁住 manifest 的 id/name 配对，任何错位都会当场报出来。
+	var mismatched := 0
+	for i in EXPECTED_TOTAL:
+		room.call("select", i)
+		var probe: Dictionary = room.call("current_entry")
+		var probe_id := str(probe.get("id", ""))
+		var probe_name := str(probe.get("name", ""))
+		if probe_id.is_empty() or not probe_name.begins_with(probe_id):
+			mismatched += 1
+			printerr("[sound-room] id/name 错位 %s -> %s" % [probe_id, probe_name])
+	_check(mismatched == 0, tag + " %d 条 id 与 name 一一对应" % EXPECTED_TOTAL)
+	room.call("select", 0)
 	var bgm_before := AudioLayer.requested_count("bgm", "B01")
 	var se_before := AudioLayer.requested_count("se", "S01")
 	_check(AudioLayer.missing_count() == 0, tag + " 浏览列表无缺失记录")

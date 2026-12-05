@@ -42,14 +42,24 @@ func _probe() -> FlowProbe:
 	probe.finished = []
 	probe.failures = []
 	probe.flow = DAY_FLOW.new()
+	# 信号回调只持有弱引用，避免 probe → flow → lambda → probe 的环在退出时泄漏。
+	var weak: WeakRef = weakref(probe)
 	probe.flow.event_requested.connect(func(scene_id: String, node_index: int, _resuming: bool) -> void:
-		probe.events.append({"scene": scene_id, "node": node_index}))
+		var active: FlowProbe = weak.get_ref()
+		if active != null:
+			active.events.append({"scene": scene_id, "node": node_index}))
 	probe.flow.map_requested.connect(func(prompt: String, options: Array) -> void:
-		probe.maps.append({"prompt": prompt, "options": options}))
+		var active: FlowProbe = weak.get_ref()
+		if active != null:
+			active.maps.append({"prompt": prompt, "options": options}))
 	probe.flow.finished.connect(func(day: int) -> void:
-		probe.finished.append(day))
+		var active: FlowProbe = weak.get_ref()
+		if active != null:
+			active.finished.append(day))
 	probe.flow.failed.connect(func(message: String) -> void:
-		probe.failures.append(message))
+		var active: FlowProbe = weak.get_ref()
+		if active != null:
+			active.failures.append(message))
 	return probe
 
 

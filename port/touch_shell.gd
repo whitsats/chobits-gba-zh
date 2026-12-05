@@ -24,6 +24,7 @@ var _page: Control
 var _page_backdrop: Panel
 var _ending_gallery: Control
 var _mode_before_name := DisplayServer.WINDOW_MODE_WINDOWED
+var _keyboard_lift := 0.0
 
 @onready var _menu: Control = %Menu
 @onready var _start_game: Button = %StartGame
@@ -119,7 +120,7 @@ func _install_title_art() -> void:
 	if heading != null:
 		heading.visible = true
 		heading.text = "人形电脑天使心"
-		UiStyle.heading(heading, 52)
+		UiStyle.heading(heading, 62)
 		heading.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.45))
 		heading.add_theme_constant_override("shadow_offset_x", 3)
 		heading.add_theme_constant_override("shadow_offset_y", 4)
@@ -128,10 +129,23 @@ func _install_title_art() -> void:
 	kicker.name = "Kicker"
 	kicker.text = "C H O B I T S  ·  T O U C H"
 	kicker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	kicker.add_theme_font_size_override("font_size", 20)
+	kicker.add_theme_font_size_override("font_size", 22)
 	kicker.add_theme_color_override("font_color", UiStyle.with_alpha(UiStyle.GOLD_LIGHT, 0.90))
 	_menu.add_child(kicker)
 	_menu.move_child(kicker, 0)
+
+	# 标题与主按钮之间加一条淡金细线，让首屏层级更清楚。
+	var rule_row := HBoxContainer.new()
+	rule_row.name = "TitleRule"
+	rule_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	rule_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var rule := ColorRect.new()
+	rule.custom_minimum_size = Vector2(240, 2)
+	rule.color = UiStyle.with_alpha(UiStyle.GOLD, 0.42)
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rule_row.add_child(rule)
+	_menu.add_child(rule_row)
+	_menu.move_child(rule_row, 2)
 
 	var footer := Label.new()
 	footer.name = "Footer"
@@ -249,13 +263,33 @@ func _enter_game() -> void:
 
 
 func _process(_delta: float) -> void:
+	if _page != _new_record:
+		_set_keyboard_lift(0.0)
+		return
 	var keyboard_height := DisplayServer.virtual_keyboard_get_height()
 	var scale_y := get_viewport().get_final_transform().get_scale().y
 	if keyboard_height <= 0 or is_zero_approx(scale_y):
-		_center.offset_bottom = 0
+		_set_keyboard_lift(0.0)
 		return
-	var max_inset := maxf(0, _safe_area.size.y - _new_record.get_combined_minimum_size().y)
-	_center.offset_bottom = -minf(ceilf(keyboard_height / scale_y), max_inset)
+	# 键盘物理像素换算回画布坐标；只为「输入框自身」让出位置。
+	# 旧实现按键盘高度整页硬抬，输入框本来就在键盘上方时也会把整张卡片顶到屏幕顶。
+	var keyboard_top := get_viewport_rect().size.y - keyboard_height / scale_y
+	var field := _player_name.get_global_rect()
+	field.position.y += _keyboard_lift
+	var safe_top := _safe_area.global_position.y + 8.0
+	var wanted := field.end.y + 12.0 - keyboard_top
+	var limit := maxf(0.0, field.position.y - safe_top)
+	_set_keyboard_lift(clampf(wanted, 0.0, limit))
+
+
+func _set_keyboard_lift(lift: float) -> void:
+	if is_equal_approx(lift, _keyboard_lift):
+		return
+	_keyboard_lift = lift
+	# 上下 offset 一起平移，CenterContainer 的高度不变，卡片整体上移 lift；
+	# 只改底边会让卡片被压扁、并且只上移一半，看起来像被键盘顶飞。
+	_center.offset_top = -lift
+	_center.offset_bottom = -lift
 
 
 func _notification(what: int) -> void:
@@ -299,6 +333,9 @@ func _open_new_record() -> void:
 	_record_status.text = ""
 	_start_record.text = "开始并覆盖自动存档" if SaveSystem.has_slot(SaveSystem.AUTO_SLOT) else "开始"
 	_show_page(_new_record)
+	# 桌面/掌机接键盘时直接可输入；安卓继续由点击输入框唤起 IME，避免横屏键盘提前弹出。
+	if not OS.has_feature("android"):
+		_player_name.grab_focus.call_deferred()
 
 
 func _on_name_changed(new_name: String) -> void:
@@ -313,6 +350,9 @@ func _on_name_submitted(submitted_name: String) -> void:
 func _create_record() -> void:
 	var result := GameState.create_session(_player_name.text)
 	if result == OK:
+		# 新建记录页为了弹键盘切到了非全屏；直接换场景不会经过 _show_page，
+		# 必须自己恢复，否则整局游戏都顶着系统状态条（顶部被吃掉一截）。
+		_leave_name_entry_mode()
 		# 让按钮的释放事件先结束，避免它跨场景被启动播放器当成“跳过”。
 		call_deferred("_enter_game")
 	else:
@@ -383,13 +423,20 @@ func _update_preference_buttons() -> void:
 	_base.set_pressed_no_signal(not AssetResolver.prefer_hd)
 
 
+## 名称输入页为弹键盘把窗口切成非全屏；离开时必须恢复原模式，
+## 否则状态栏会一直压在游戏画面上方，顶部按钮落在系统热区里。
+func _leave_name_entry_mode() -> void:
+	if not OS.has_feature("android"):
+		return
+	_player_name.release_focus()
+	_set_keyboard_lift(0.0)
+	set_process(false)
+	DisplayServer.window_set_mode(_mode_before_name)
+
+
 func _show_page(page: Control) -> void:
 	if _page == _new_record:
-		_player_name.release_focus()
-		_center.offset_bottom = 0
-		if OS.has_feature("android"):
-			set_process(false)
-			DisplayServer.window_set_mode(_mode_before_name)
+		_leave_name_entry_mode()
 	_page.hide()
 	_page = page
 	_page.show()

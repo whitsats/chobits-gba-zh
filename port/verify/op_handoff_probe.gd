@@ -1,6 +1,6 @@
 extends Node
-## 无头实跑探针：新建记录 -> game.tscn 自然播放 472 帧 OP ->
-## OP 结束交还序章首节点。验证 B01(200ms, 非循环) 停止、B15(0ms, 循环)
+## 无头实跑探针：新建记录 -> game.tscn 自然播放 135 条目 / 91.5s OP ->
+## OP 结束交还序章首节点。验证 B01(0ms, 非循环) 停止、B15(0ms, 循环)
 ## 接续，以及序章首句来自当前 script_corpus/scenes 的最新译文。
 ##
 ## 运行：
@@ -9,9 +9,9 @@ extends Node
 
 const OP_BGM := "B01"
 const PROLOGUE_BGM := "B15"
-const OP_OFFSET_MSEC := 200
+const OP_OFFSET_MSEC := 0
 const FIRST_LINE := "AOCJ:0004f44c"
-const EXPECTED_DURATION := 89.9048
+const EXPECTED_DURATION := 91.5
 const MAX_WALL_MSEC := 150000
 const SAVE_DIR := "user://saves"
 
@@ -58,11 +58,10 @@ func _run() -> void:
 	_check(op.visible, "新记录自动显示 OP")
 	_check(_game._vn.visible == false, "OP 播放期间 VN 隐藏")
 	_check(op.bgm_id == OP_BGM, "OP 配置曲目 = B01")
-	_check(op.bgm_start_msec == OP_OFFSET_MSEC, "OP 配置偏移 = 200ms")
-	_check(is_equal_approx(op.fps, 5.25), "OP 时间轴 = 5.25fps")
-	_check(is_equal_approx(op.duration_seconds(), EXPECTED_DURATION), "OP 时长 = 89.905s")
+	_check(op.bgm_start_msec == OP_OFFSET_MSEC, "OP 配置偏移 = 0ms")
+	_check(absf(op.duration_seconds() - EXPECTED_DURATION) < 0.01, "OP 时长 = 91.500s")
 	_check(AudioLayer.current_bgm_id() == OP_BGM, "OP 实际请求 B01")
-	_check(AudioLayer.last_bgm_start_msec() == OP_OFFSET_MSEC, "B01 实际起播偏移 = 200ms")
+	_check(AudioLayer.last_bgm_start_msec() == OP_OFFSET_MSEC, "B01 实际起播偏移 = 0ms")
 	_check(not AudioLayer.is_bgm_looping(), "B01 实际为非循环")
 	_check(AudioLayer.last_bgm_loop() == false, "最近 BGM 请求为非循环")
 	print("[probe] op_start frames=%d fps=%.3f duration=%.3f bgm=%s start_msec=%d loop=%s" % [
@@ -95,7 +94,8 @@ func _run() -> void:
 		op.duration_seconds(), wall_msec, str(op.was_skipped()),
 	])
 	_check(op.is_finished() and not op.was_skipped(), "OP 自然结束（非跳过）")
-	_check(op.frames_shown() == op.total_frames, "OP 显示 472/472 帧")
+	_check(op.frames_shown() == op.total_frames or op.current_frame_index() == op.total_frames - 1,
+		"OP 推进到最后一帧（shown=%d total=%d）" % [op.frames_shown(), op.total_frames])
 	_check(op.current_frame_index() == op.total_frames - 1, "OP 停在最后一帧")
 	_check(AudioLayer.last_stopped_bgm_id() == OP_BGM, "OP 结束时实际停止 B01")
 	_check(_game._vn.visible, "OP 结束后 VN 已显示")

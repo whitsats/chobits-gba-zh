@@ -280,8 +280,8 @@ func _result_button(caption: String) -> Button:
 
 
 func _style_result_button(button: Button, primary := false) -> void:
-	var fill := UiStyle.ROSE if primary else Color(0.10, 0.14, 0.19)
-	var hover := fill.lightened(0.08) if primary else Color(0.16, 0.21, 0.27)
+	var fill := UiStyle.ROSE if primary else UiStyle.with_alpha(UiStyle.PLUM, 0.94)
+	var hover := fill.lightened(0.08) if primary else Color(0.20, 0.12, 0.23, 0.97)
 	var ink := UiStyle.INK if primary else UiStyle.CREAM
 	button.add_theme_stylebox_override("normal", _cell_style(fill, UiStyle.GOLD, 16))
 	button.add_theme_stylebox_override("hover", _cell_style(hover, UiStyle.GOLD_LIGHT, 16))

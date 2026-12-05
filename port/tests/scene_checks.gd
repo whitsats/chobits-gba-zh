@@ -236,6 +236,7 @@ func _run() -> void:
 
 	await _check_shell()
 	await _check_vn()
+	await _check_bg_switching()
 	await _check_prologue_walk()
 	await _check_map()
 	await _check_flow()
@@ -329,6 +330,49 @@ func _check_vn() -> void:
 	await get_tree().process_frame
 	_check(vn._chii_button.visible, "进入第一天后保留「和唧对话」入口")
 	vn.checkpoint()
+	vn.queue_free()
+	await get_tree().process_frame
+
+
+func _check_bg_switching() -> void:
+	var vn: Control = load("res://game/vn_screen.gd").new()
+	add_child(vn)
+	await get_tree().process_frame
+	vn.load_scene("prologue", 0, false)
+	await get_tree().process_frame
+	_check(vn._stage.category == "02_prologue" and vn._stage.asset_id == "000_pro_grp00",
+		"序章首句显示 000_pro_grp00")
+	for _i in 6:
+		if vn.node_index >= 2:
+			break
+		vn._reveal()
+		vn._advance()
+		await get_tree().process_frame
+	_check(vn.node_index == 2 and vn._stage.asset_id == "001_pro_grp01",
+		"序章第 3 句切换至 001_pro_grp01")
+
+	vn.load_scene("vm_Event000", 0, false)
+	await get_tree().process_frame
+	_check(vn._stage.category == "01_bg" and vn._stage.asset_id == "BG_motoheya_m",
+		"vm_Event000 首句显示本须和房间背景")
+	var saw_cg := false
+	var returned_bg := false
+	for _i in 120:
+		if vn._stage.category == "02_cg" and vn._stage.asset_id == "015_grp00":
+			saw_cg = true
+		elif saw_cg and vn._stage.category == "01_bg" and vn._stage.asset_id == "BG_motoheya_m":
+			returned_bg = true
+			break
+		vn._reveal()
+		vn._advance()
+		await get_tree().process_frame
+	_check(saw_cg, "vm_Event000 剧情中途切换到 015_grp00 CG")
+	_check(returned_bg, "vm_Event000 播完 CG 后切回 BG_motoheya_m")
+
+	vn.load_scene("vm_Event000", 10, false, {"stage": [], "bgm": "B17"}, true)
+	await get_tree().process_frame
+	_check(vn._stage.category == "01_bg" and vn._stage.asset_id == "BG_motoheya_m",
+		"空 stage 读档会回溯恢复最近的背景")
 	vn.queue_free()
 	await get_tree().process_frame
 

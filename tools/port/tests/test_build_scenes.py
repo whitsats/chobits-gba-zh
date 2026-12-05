@@ -305,10 +305,16 @@ class ContentCompilerTest(unittest.TestCase):
         self.assertEqual(set(range(184, 194)), {e["text_id"] for e in print_events})
         self.assertTrue(all(e.get("zh") for e in print_events), "184–193 的 Print 文本必须全部解析")
         self.assertEqual(48, data["stats"].get("chi_reaction_events"))
-        missing_sound = [e for effect in effects for e in effect["events"]
-                         if e["kind"] == "play_sound" and e.get("resolution") == "missing_asset"]
-        self.assertTrue(missing_sound and all(e.get("asset") == "S10" for e in missing_sound),
-                        "S10 缺失必须保留为显式 missing_asset，而不是猜成别的 SE")
+        absent_sound = [e for effect in effects for e in effect["events"]
+                        if e["kind"] == "play_sound" and e.get("resolution") == "rom_absent"]
+        self.assertTrue(absent_sound and all(e.get("asset") == "S10" for e in absent_sound),
+                        "S10 必须保留为显式 rom_absent，而不是猜成别的 SE")
+        self.assertTrue(all(not e.get("available") for e in absent_sound))
+        self.assertTrue(all("0x92f08" in str(e.get("reason", "")) for e in absent_sound),
+                        "rom_absent 必须带 ROM 名称表地址")
+        self.assertFalse([e for effect in effects for e in effect["events"]
+                          if e["kind"] == "play_sound" and e.get("resolution") == "missing_asset"],
+                         "最终树不应再有 missing_asset")
 
     def test_vm_select_has_text_ids_and_targets(self) -> None:
         doc = bs.build({"lines": []}, {})
@@ -319,6 +325,9 @@ class ContentCompilerTest(unittest.TestCase):
         self.assertEqual(["vm_Event000", "vm_Event001", "vm_Event002"],
                          [option["scene"] for option in choice["options"]])
         self.assertTrue(all(option["text"] for option in choice["options"]))
+        self.assertNotIn("vm_SelectDay15", doc["scenes"], "无 Event 的孤立 SelectDay15 不应生成场景")
+        self.assertFalse([sid for sid in doc["scenes"] if "unresolved" in sid],
+                         "最终树不应再有 SelectDay 回退场景")
 
     def test_vm_endings_have_comparison_constants(self) -> None:
         doc = bs.build({"lines": []}, {})
@@ -330,6 +339,41 @@ class ContentCompilerTest(unittest.TestCase):
         self.assertIn("affection >= 6", end7["condition_text"])
         self.assertIn("vm_ending", doc["scenes"])
         self.assertEqual(10, len(doc["scenes"]["vm_ending"]["vm"]["endings"]))
+
+    def test_vm_backgrounds_and_prologue_cgs_are_resolved(self) -> None:
+        root = HERE.parents[2]
+        vm = json.loads((root / "port" / "data" / "event_vm.json").read_text(encoding="utf-8"))
+        bg_rows = [
+            row
+            for event in vm["events"].values()
+            for row in (event.get("resources") or {}).get("background", [])
+        ]
+        self.assertTrue(bg_rows)
+        self.assertFalse([row for row in bg_rows if row.get("resolution") == "unknown"])
+
+        doc = bs.build({"lines": []}, {})
+        ev0_nodes = doc["scenes"]["vm_Event000"]["nodes"]
+        self.assertTrue(any(n.get("background") == ["01_bg", "BG_motoheya_m"] for n in ev0_nodes))
+        self.assertTrue(any(n.get("cg") == ["02_cg", "015_grp00"] for n in ev0_nodes))
+
+        prologue = doc["scenes"]["prologue"]
+        self.assertEqual(["02_prologue", "000_pro_grp00"], prologue.get("background"))
+        seen_cgs = {tuple(n["cg"]) for n in prologue["nodes"] if "cg" in n}
+        seen_bgs = {tuple(n["background"]) for n in prologue["nodes"] if "background" in n}
+        for pair in [
+            ("02_prologue", "000_pro_grp00"),
+            ("02_prologue", "001_pro_grp01"),
+            ("02_prologue", "012_pro_grp12"),
+            ("02_cg", "015_grp00"),
+        ]:
+            self.assertIn(pair, seen_cgs)
+        for pair in [
+            ("01_bg", "BG_motoheya_m"),
+            ("01_bg", "BG_koku_m"),
+            ("01_bg", "BG_minoheya"),
+            ("01_bg", "BG_motoheya_n"),
+        ]:
+            self.assertIn(pair, seen_bgs)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "port_layer_ending_registry",
-  "note": "10 个结局的注册/回放槽位，只引用原版 02_end 资源与序号。解锁位已由汉化验收报告 §35.14 实测：SRAM 0x30 bit0–7 = 尾声 1–8，SRAM 0x3F bit0–1 = 尾声 9–10；但“怎样自然到达这些 bit”的原生判定函数（ending 0x0802D8A8 / day* / SelectDay*）尚未反编译，condition 保持 null，不伪造阈值、旗标或路线。",
+  "note": "10 个结局的注册/回放槽位，只引用原版 02_end 资源与序号。解锁位已由汉化验收报告 §35.14 实测：SRAM 0x30 bit0–7 = 尾声 1–8，SRAM 0x3F bit0–1 = 尾声 9–10。本文件只保存槽位与序号，不保存条件；运行时的解锁条件来自 event_vm.json 的 10 个 END 块（0x36 call），由 EndingRegistry 加载、EventRunner.vm_condition_met 求值，条目上标 condition_status=vm_decoded；只有缺失条件数据时才不猜测。",
   "endings": [
     {
       "id": "160_end1",

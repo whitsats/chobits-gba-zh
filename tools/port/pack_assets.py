@@ -93,7 +93,8 @@ def source_path(asset: dict) -> Path | None:
             raise SystemExit(f"waifu4x_rel 前缀异常: {rel}")
         return INPUT_4X / rel[len("input_4x/") :]
     if asset["category"] == "04_op_hands_anim_bg":
-        return RAW_1X / asset["raw_rel"]
+        upscaled = INPUT_4X / asset["raw_rel"]
+        return upscaled if upscaled.is_file() else RAW_1X / asset["raw_rel"]
     return None
 
 

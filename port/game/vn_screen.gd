@@ -62,6 +62,7 @@ var _stage: Control
 var _dim: ColorRect
 var _portrait: TextureRect
 var _panel: PanelContainer
+var _advance_hint: Label
 var _face: TextureRect
 var _name_label: Label
 var _text_label: Label
@@ -70,6 +71,7 @@ var _choice_heading: Label
 var _action_map: Control
 var _top: HBoxContainer
 var _schedule_badge: Label
+var _schedule_chip: PanelContainer
 var _auto_button: Button
 var _skip_button: Button
 var _chii_button: Button
@@ -84,6 +86,11 @@ var _end_body: Label
 var _ending_preview: Button
 var _ending_preview_id := ""
 var _pause_overlay: ColorRect
+var _shop: Control
+var _wardrobe: Control
+var _endings: Control
+var _activity_backdrop: ColorRect
+var _activity_open := false
 var _paused := false
 var _margins := SafeMargins.new()
 var _runner: RefCounted
@@ -130,6 +137,8 @@ func load_scene(id: String, start_node: int = 0, track_position := true, present
 		return
 	scene_id = id
 	_flow_mode = flow_mode
+	if not flow_mode:
+		_clear_flow_context()
 	_flow_choice = false
 	_action_map.hide()
 	_vm_arg1 = int(presentation.get("vm_arg1", 0))
@@ -172,7 +181,8 @@ func load_scene(id: String, start_node: int = 0, track_position := true, present
 		GameState.set_day(day, int(_scene.get("period", 0)))
 	_stage.clear_asset()
 	_apply_asset_field("portrait", _scene, true)
-	if presentation.has("stage"):
+	var saved_stage: Variant = presentation.get("stage")
+	if saved_stage is Array and (saved_stage as Array).size() == 2:
 		_apply_asset_field("stage", presentation)
 	else:
 		_apply_asset_field("background", _scene)
@@ -297,6 +307,19 @@ func _build() -> void:
 	_text_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(_text_label)
 
+	# 对白读完后在右下角闪一个 ▼，告诉玩家“再点一下继续”。
+	_advance_hint = Label.new()
+	_advance_hint.text = "▼"
+	_advance_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_advance_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_advance_hint.add_theme_font_size_override("font_size", 28)
+	_advance_hint.add_theme_color_override("font_color", UiStyle.GOLD_LIGHT)
+	_advance_hint.add_theme_color_override("font_outline_color", Color(0.04, 0.025, 0.06, 0.9))
+	_advance_hint.add_theme_constant_override("outline_size", 4)
+	_advance_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_advance_hint.visible = false
+	add_child(_advance_hint)
+
 	_choice_heading = Label.new()
 	_choice_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_choice_heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -318,15 +341,22 @@ func _build() -> void:
 	_top.alignment = BoxContainer.ALIGNMENT_END
 	add_child(_top)
 	_schedule_badge = Label.new()
-	_schedule_badge.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_schedule_badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	# 底片按文字实测宽度排版；overrun/clip 会让 Label 的最小宽度变成 1px。
 	_schedule_badge.clip_text = true
 	_schedule_badge.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_schedule_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_schedule_badge.add_theme_font_size_override("font_size", 28)
-	_schedule_badge.add_theme_color_override("font_color", UiStyle.GOLD_LIGHT)
-	UiStyle.outline(_schedule_badge, 5)
-	_top.add_child(_schedule_badge)
+	_schedule_badge.add_theme_color_override("font_color", UiStyle.CREAM)
+	UiStyle.outline(_schedule_badge, 4)
+	# 日期小字放进 4:3 舞台的左上角，并加一层半透明底片保证在亮背景上也读得清。
+	_schedule_chip = PanelContainer.new()
+	_schedule_chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_schedule_chip.add_theme_stylebox_override("panel", UiStyle.panel_style(
+		Color(0.055, 0.035, 0.075, 0.88), UiStyle.with_alpha(UiStyle.GOLD, 0.55), 14, 1, 16, 6, 8))
+	_schedule_chip.add_child(_schedule_badge)
+	_schedule_chip.hide()
+	add_child(_schedule_chip)
 	_top.add_child(_top_button("履历", _open_history))
 	_auto_button = _top_button("自动", _toggle_auto)
 	_top.add_child(_auto_button)
@@ -494,14 +524,15 @@ func _build_end() -> void:
 	back.focus_mode = Control.FOCUS_NONE
 	back.custom_minimum_size = Vector2(460, 92)
 	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	back.add_theme_stylebox_override("normal", _pill_style(Color(0.10, 0.14, 0.19), Color(0.86, 0.73, 0.48)))
+	back.add_theme_stylebox_override("normal", _pill_style(
+		UiStyle.with_alpha(UiStyle.PLUM, 0.94), UiStyle.with_alpha(UiStyle.GOLD, 0.62)))
 	back.pressed.connect(_request_exit)
 	actions.add_child(back)
 
 
 func _build_pause() -> void:
 	_pause_overlay = preload("res://game/pause_menu.gd").new()
-	_pause_overlay.include_activities = false
+	_pause_overlay.include_activities = true
 	_pause_overlay.reading_size_available = true
 	_pause_overlay.prepare_slot_save = checkpoint
 	add_child(_pause_overlay)
@@ -510,6 +541,67 @@ func _build_pause() -> void:
 	_pause_overlay.resume_requested.connect(_pause_continue)
 	_pause_overlay.save_requested.connect(_pause_save)
 	_pause_overlay.title_requested.connect(_pause_title)
+	_pause_overlay.shop_requested.connect(_open_activity.bind("shop"))
+	_pause_overlay.wardrobe_requested.connect(_open_activity.bind("wardrobe"))
+	_pause_overlay.endings_requested.connect(_open_activity.bind("endings"))
+	_pause_overlay.set_schedule_advance_available(false)
+	_pause_overlay.set_activities_available(false)
+
+
+## 剧情内暂停不带活动入口；只有行动地图/小游戏暂停才露出商店、换装、结局回顾。
+func _open_activity(kind: String) -> void:
+	if _activity_open:
+		return
+	if _activity_backdrop == null:
+		_activity_backdrop = ColorRect.new()
+		_activity_backdrop.color = UiStyle.PLUM_DEEP
+		_activity_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_activity_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_activity_backdrop)
+	var screen: Control = null
+	match kind:
+		"shop":
+			if _shop == null:
+				_shop = load("res://game/shop_screen.gd").new()
+				_shop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				add_child(_shop)
+				_shop.exit_requested.connect(_close_activity)
+			screen = _shop
+		"wardrobe":
+			if _wardrobe == null:
+				_wardrobe = load("res://game/wardrobe_screen.gd").new()
+				_wardrobe.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				add_child(_wardrobe)
+				_wardrobe.exit_requested.connect(_close_activity)
+			screen = _wardrobe
+		"endings":
+			if _endings == null:
+				_endings = load("res://game/ending_screen.gd").new()
+				_endings.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				add_child(_endings)
+				_endings.exit_requested.connect(_close_activity)
+			screen = _endings
+	if screen == null:
+		return
+	_activity_open = true
+	_pause_overlay.hide()
+	_action_map.hide()
+	_activity_backdrop.show()
+	screen.show()
+	screen.call("open")
+
+
+func _close_activity() -> void:
+	for screen: Control in [_shop, _wardrobe, _endings]:
+		if screen != null:
+			screen.hide()
+	if _activity_backdrop != null:
+		_activity_backdrop.hide()
+	_action_map.show()
+	_activity_open = false
+	_paused = true
+	_pause_overlay.set_activities_available(_action_map.visible)
+	_pause_overlay.open()
 
 
 ## 原版每天开头有 ViewDay 日期卡；移植版用它交代新的日程日，短暂显示后自动淡出。
@@ -627,6 +719,7 @@ func _toggle_pause() -> void:
 		_pause_continue()
 	else:
 		_paused = true
+		_pause_overlay.set_activities_available(_action_map.visible)
 		_pause_overlay.open()
 
 
@@ -667,6 +760,9 @@ func _layout() -> void:
 	var panel_height := _dialogue_height(panel_w)
 	_panel.position = Vector2(panel_x, h - panel_height - bottom)
 	_panel.size = Vector2(panel_w, panel_height)
+	if _advance_hint != null:
+		_advance_hint.position = _panel.position + Vector2(panel_w - 54.0, panel_height - 46.0)
+		_advance_hint.size = Vector2(38.0, 34.0)
 	var choice_w := minf(avail_w * 0.78, 1180.0)
 	var choice_x := m.x + (avail_w - choice_w) * 0.5
 	var choice_top := m.y + 120.0
@@ -684,8 +780,23 @@ func _layout() -> void:
 	_choice_heading.visible = _choice_box.visible
 	_choice_box.position = Vector2(choice_x, choice_y + 66.0)
 	_choice_box.size = Vector2(choice_w, list_height)
-	_top.position = Vector2(panel_x, m.y + h * 0.025)
+	# 手机横屏顶部有系统手势/状态栏热区，顶栏压低到热区以下，避免按钮点不到。
+	_top.position = Vector2(panel_x, m.y + h * 0.025 + 60.0)
 	_top.size = Vector2(panel_w, 76)
+	if _schedule_chip != null:
+		# 换场时上下文可能被清空，空文本不该留下一个空胶囊；没有文本时既不画也不占位。
+		_schedule_chip.visible = not _schedule_badge.text.is_empty()
+		var stage_rect := _stage_rect()
+		var text_width := 0.0
+		var chip_font := _schedule_badge.get_theme_font("font")
+		if chip_font != null:
+			text_width = chip_font.get_string_size(_schedule_badge.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+				_schedule_badge.get_theme_font_size("font_size")).x
+		var chip_height := 46.0
+		_schedule_chip.size = Vector2(
+			minf(text_width + 32.0, maxf(0.0, stage_rect.size.x - 32.0)), chip_height)
+		_schedule_chip.position = Vector2(stage_rect.position.x + 16.0,
+			_top.position.y + (76.0 - chip_height) * 0.5)
 	_chii_button.position = Vector2(panel_x + panel_w - 286, h * 0.40)
 	_chii_button.size = Vector2(286, 104)
 	if _history_frame != null:
@@ -715,6 +826,14 @@ func _dialogue_height(panel_width: float) -> float:
 	if _face.visible:
 		height = maxf(height, FACE_SIZE)
 	return ceilf(maxf(height + DIALOGUE_PAD_Y * 2, 220.0 if line_count <= 2 else 304.0))
+
+
+func _stage_rect() -> Rect2:
+	if _stage == null:
+		return Rect2(Vector2.ZERO, size)
+	var computed: Dictionary = _stage.layout()
+	var rect: Rect2 = computed.get("texture_rect", Rect2())
+	return rect if rect.has_area() else Rect2(Vector2.ZERO, size)
 
 
 func _refresh_portrait_rect() -> void:
@@ -945,7 +1064,7 @@ func _run_chi_reaction(effect: Dictionary) -> bool:
 				var played := false
 				if available and not asset.is_empty():
 					played = AudioLayer.request_se(asset)
-				elif not asset.is_empty():
+				elif not asset.is_empty() and event.get("resolution") != "rom_absent":
 					print("[chi] missing SE %s (resolution=missing_asset)" % asset)
 				chi_event.emit(kind, {
 					"sound_id": event.get("sound_id"), "asset": asset,
@@ -994,8 +1113,13 @@ func _apply_visual(node: Dictionary) -> void:
 	else:
 		var config := SceneData.speaker_config(str(node.get("speaker", "")))
 		# 说话人没有立绘时清掉上一位的立绘；否则唧之后切回秀树会残留唧的胸像。
+		# 全屏事件 CG 上不叠加默认胸像。
+		var stage_is_cg: bool = str(_stage.category) in ["02_cg", "02_prologue", "02_end"]
 		if not node.has("portrait"):
-			_set_portrait(config.get("portrait", []))
+			if stage_is_cg:
+				_set_portrait([])
+			else:
+				_set_portrait(config.get("portrait", []))
 		# 说话人没有头像时清掉上一位的脸，避免旁白或新角色沿用旧头像。
 		_set_face(config.get("face", []))
 
@@ -1008,14 +1132,16 @@ func _apply_asset_field(field: String, node: Dictionary, is_portrait := false) -
 		return
 	if is_portrait:
 		_set_portrait(pair)
-	elif field == "cg":
-		_stage.show_asset(str(pair[0]), str(pair[1]))
+		return
+	var cat := str(pair[0])
+	var id := str(pair[1])
+	if _stage.category != cat or _stage.asset_id != id or _stage.texture == null:
+		_stage.show_asset(cat, id)
+	if field == "cg":
 		# 看到 CG 即记入鉴赏；写档失败不阻断当前台词。
-		if _track_position and str(pair[0]) == "02_cg":
-			GameState.unlock_gallery(str(pair[1]))
+		if _track_position and cat == "02_cg":
+			GameState.unlock_gallery(id)
 		_portrait.visible = false
-	else:
-		_stage.show_asset(str(pair[0]), str(pair[1]))
 
 
 func _set_portrait(pair: Variant) -> void:
@@ -1053,6 +1179,7 @@ func _play_hint(node: Dictionary) -> void:
 
 
 func _process(delta: float) -> void:
+	_refresh_advance_hint()
 	if _paused or _hide_ui or not is_visible_in_tree():
 		return
 	# 日期卡显示期间先停住当前句，让玩家先看到「第 N 天」再开始打字。
@@ -1078,6 +1205,18 @@ func _reveal() -> void:
 	_text_label.visible_characters = -1
 	_typing = false
 	_auto_timer = 0.0
+
+
+func _refresh_advance_hint() -> void:
+	if _advance_hint == null:
+		return
+	var visible_now := is_visible_in_tree() and not _paused and not _hide_ui and not _typing \
+		and _panel.visible and not has_choices() and not _end_overlay.visible \
+		and not _history_overlay.visible and (_day_card == null or not _day_card.visible) \
+		and not _full_text.is_empty()
+	_advance_hint.visible = visible_now
+	if visible_now:
+		_advance_hint.modulate.a = 0.35 + 0.55 * (0.5 + 0.5 * sin(Time.get_ticks_msec() / 240.0))
 
 
 func _advance() -> void:
@@ -1278,9 +1417,21 @@ func _toggle_reading_size() -> void:
 	_apply_reading_size()
 
 
+## 日程之外的段落（序章、普通事件、结局）不该顶着上一场的日期。
+func _clear_flow_context() -> void:
+	_context_day = -1
+	if _schedule_chip == null:
+		return
+	_schedule_badge.text = ""
+	_schedule_chip.visible = false
+
+
 func show_flow_context(day: int, location := "") -> void:
 	var label := GameState.schedule_label()
 	_schedule_badge.text = label if location.is_empty() else label + " · " + location
+	_schedule_chip.visible = not _schedule_badge.text.is_empty()
+	# 文本变了要重新排版，否则底片会停在 0 宽的空胶囊上。
+	_layout()
 	if day != _context_day:
 		_context_day = day
 		_schedule_badge.modulate.a = 0.45
@@ -1296,6 +1447,7 @@ func _show_end(node: Dictionary, save_position := true) -> void:
 	_choice_heading.hide()
 	_action_map.hide()
 	_top.visible = false
+	_clear_flow_context()
 	_chii_button.visible = false
 	_portrait.visible = false
 	_end_title.text = str(node.get("title", "结束"))
@@ -1426,6 +1578,20 @@ func _gui_input(event: InputEvent) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
+		return
+	# 桌面/手柄：Enter、空格与手柄 A 等同一次点击；手机仍以触摸为主。
+	if event.is_action_pressed("ui_accept"):
+		get_viewport().set_input_as_handled()
+		if _day_card != null and _day_card.visible:
+			_dismiss_day_card()
+		elif _end_overlay.visible:
+			return
+		elif _history_overlay.visible:
+			_close_history()
+		elif _paused:
+			_pause_continue()
+		else:
+			_advance()
 		return
 	if _day_card != null and _day_card.visible:
 		if event.is_action_pressed("ui_cancel"):

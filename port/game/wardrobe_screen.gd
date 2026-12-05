@@ -8,6 +8,8 @@ const CATALOG := preload("res://game/shop_catalog.gd")
 var _catalog
 var _list: VBoxContainer
 var _status: Label
+var _margin: MarginContainer
+var _margins := SafeMargins.new()
 
 
 func _ready() -> void:
@@ -16,6 +18,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_build()
+	_margins.watch(self, _apply_safe_margins)
 	hide()
 
 
@@ -26,17 +29,14 @@ func _build() -> void:
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 
-	var margin := MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 80)
-	margin.add_theme_constant_override("margin_right", 80)
-	margin.add_theme_constant_override("margin_top", 54)
-	margin.add_theme_constant_override("margin_bottom", 54)
-	add_child(margin)
+	_margin = MarginContainer.new()
+	_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_margin)
+	_apply_safe_margins()
 
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 16)
-	margin.add_child(box)
+	_margin.add_child(box)
 
 	var title := Label.new()
 	title.text = "换衣服"
@@ -71,6 +71,16 @@ func _build() -> void:
 	back.add_theme_stylebox_override("normal", UiStyle.glass_style(18, 0.86))
 	back.pressed.connect(func() -> void: exit_requested.emit())
 	box.add_child(back)
+
+
+func _apply_safe_margins() -> void:
+	if _margin == null:
+		return
+	var insets := _margins.insets
+	_margin.add_theme_constant_override("margin_left", 80 + ceili(insets.x))
+	_margin.add_theme_constant_override("margin_right", 80 + ceili(insets.z))
+	_margin.add_theme_constant_override("margin_top", 54 + ceili(insets.y))
+	_margin.add_theme_constant_override("margin_bottom", 54 + ceili(insets.w))
 
 
 func open() -> void:
@@ -112,6 +122,8 @@ func rebuild() -> void:
 		wear.custom_minimum_size = Vector2(180, 76)
 		wear.add_theme_font_size_override("font_size", 28)
 		wear.add_theme_stylebox_override("normal", UiStyle.pill(Color(0.18, 0.16, 0.22), UiStyle.GOLD, 16))
+		wear.add_theme_stylebox_override("hover", UiStyle.pill(Color(0.24, 0.16, 0.24), UiStyle.GOLD_LIGHT, 16))
+		wear.add_theme_stylebox_override("pressed", UiStyle.pill(Color(0.55, 0.32, 0.40), UiStyle.CREAM, 16))
 		wear.pressed.connect(equip.bind(clothing))
 		row.add_child(wear)
 		_list.add_child(row)

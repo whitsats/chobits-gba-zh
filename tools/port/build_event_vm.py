@@ -25,6 +25,10 @@ OUT = ROOT / "port" / "data" / "event_vm.json"
 
 PRINT_NAMES = {"Print", "PrintNoWait", "TextOut", "TextOutWait"}
 CHI_STAT = {0: "intelligence", 1: "trust", 2: "affection"}
+# The ROM SE name table at 0x92f08 jumps S09_Pause -> S11_Param_Up; no S10
+# symbol or capture exists.  AddChiParam bodies still call PlaySound(10), so
+# record it as ROM-absent instead of pretending an asset is missing.
+ROM_ABSENT_SE = {"S10"}
 CHI_REACTION_REASON = (
     "AddChiParam* is a cosmetic Chi reaction: the decoded helper body emits "
     "PlaySound/GetCurrentCloth/DrawChi/DrawChiWindow/Print in body order; "
@@ -41,6 +45,22 @@ def signed16(value: int | None) -> int | None:
 # record is {name_ptr, data_ptr, kind}; names are B01_BGM01, S06_Cancel, ...
 SOUND_TABLE = 0x93074
 SOUND_RECORD = 12
+# 0x9103c is the unified 16-byte-per-entry graphics table {map, tiles, pal, name_ptr}.
+# DrawBg(idx) accesses entry 32 + idx (0x9123c..); DrawEventBg(idx) accesses 64 + idx (0x9143c..).
+GRAPHICS_TABLE = 0x9103C
+GRAPHICS_RECORD = 16
+GRAPHICS_COUNT = 256
+DRAW_BG_BASE = 32
+DRAW_EVENT_BG_BASE = 64
+# 0x92a68: 18 five-word KAO records; word 4 is the `KAO_*_aob` name.
+# DrawFace(index) uses index = (character << 4) | expression_frame.
+FACE_TABLE = 0x92A68
+FACE_RECORD = 20
+# 0x925a0: 18 sixty-byte clothing records; the first word is `BU_*_aob`.
+# AddCloth/SetCurrentCloth(index) addresses this table directly.
+CLOTH_TABLE = 0x925A0
+CLOTH_RECORD = 0x3C
+ASSETS_DIR = ROOT / "port" / "assets"
 
 
 def _const(args: list[dict]) -> list[int]:
@@ -77,13 +97,17 @@ def build_chi_events(definition: dict, corpus: dict,
             value = args[-1] if args else None
             asset = f"S{value:02d}" if isinstance(value, int) else None
             available = bool(asset and asset in audio_ids.get("se", set()))
+            rom_absent = bool(asset in ROM_ABSENT_SE)
             events.append({
                 "kind": "play_sound", "call": name, "addr": call["addr"],
                 "args": args, "sound_id": value, "asset": asset,
                 "available": available,
-                "resolution": "resolved_asset" if available else "missing_asset",
+                "resolution": ("resolved_asset" if available
+                               else "rom_absent" if rom_absent else "missing_asset"),
                 "reason": ("sound id resolves through the SE manifest" if available
-                           else "PlaySound id has no matching SE file in the manifest; runtime must report it"),
+                           else "ROM 0x92f08 SE name table has no S10 symbol; the original call is silent"
+                           if rom_absent else
+                           "PlaySound id has no matching SE file in the manifest; runtime must report it"),
             })
         elif name == "DrawChi":
             pose = args[-1] if args else None
@@ -176,6 +200,207 @@ def resolve_bgm(value: int | None, table: list[dict]) -> dict:
     entry = table[value - 1]
     return {"index": value, "asset": entry["asset"], "table_index": entry["index"],
             "table_entry": entry["name"], "table_addr": entry["addr"], "semantic": "bgm"}
+
+
+def _ascii_at(rom: bytes, addr: int) -> str:
+    off = addr - 0x08000000 if addr >= 0x08000000 else addr
+    if not (0 <= off < len(rom)):
+        return ""
+    end = rom.find(b"\0", off, off + 64)
+    if end < 0:
+        return ""
+    return rom[off:end].decode("ascii", errors="replace")
+
+
+def load_face_table(rom: bytes) -> list[dict]:
+    """Decode the 18-entry KAO table at 0x92a68."""
+    rows: list[dict] = []
+    off = FACE_TABLE
+    while True:
+        _flag, o_addr, _t_addr, _p_addr, name_addr = (
+            int.from_bytes(rom[off + i * 4:off + i * 4 + 4], "little") for i in range(5)
+        )
+        if o_addr == 0:
+            break
+        name = _ascii_at(rom, name_addr)
+        if not name.startswith("KAO_"):
+            break
+        rows.append({"index": len(rows), "addr": f"0x{off:05x}", "name": name})
+        off += FACE_RECORD
+    return rows
+
+
+def load_cloth_table(rom: bytes) -> list[dict]:
+    """Decode the 18-entry clothing table at 0x925a0."""
+    rows: list[dict] = []
+    for index in range(32):
+        off = CLOTH_TABLE + index * CLOTH_RECORD
+        name = _ascii_at(rom, int.from_bytes(rom[off:off + 4], "little"))
+        if not name.startswith("BU_"):
+            break
+        rows.append({"index": index, "addr": f"0x{off:05x}", "name": name})
+    return rows
+
+
+def _asset_pair_available(pair: list[str] | None) -> bool:
+    if not pair or len(pair) != 2:
+        return False
+    return any((ASSETS_DIR / layer / pair[0] / f"{pair[1]}.png").is_file()
+               for layer in ("hd", "base", "raw"))
+
+
+def resolve_face(value: int | None, table: list[dict]) -> dict:
+    """Resolve DrawFace(index) through the KAO table."""
+    if not isinstance(value, int) or value < 0:
+        return {"index": value, "asset": None, "asset_pair": None,
+                "available": False, "resolution": "unknown",
+                "reason": "DrawFace index is not a non-negative integer"}
+    character, frame = divmod(value, 16)
+    if character >= len(table):
+        return {"index": value, "asset": None, "asset_pair": None,
+                "available": False, "character_index": character, "frame": frame,
+                "resolution": "unknown", "reason": "face character index outside 0x92a68"}
+    stem = table[character]["name"]
+    asset = f"{stem}_f{frame:02d}"
+    pair = ["05_kao_rgba", asset]
+    available = _asset_pair_available(pair)
+    return {
+        "index": value,
+        "character_index": character,
+        "frame": frame,
+        "asset": f"05_kao_rgba/{asset}",
+        "asset_pair": pair,
+        "available": available,
+        "table_index": character,
+        "table_entry": stem,
+        "table_addr": table[character]["addr"],
+        "resolution": "rom_table_verified" if available else "unknown",
+        "reason": "" if available else f"KAO frame {asset} is not in port/assets",
+    }
+
+
+def resolve_cloth(value: int | None, table: list[dict]) -> dict:
+    """Resolve AddCloth/SetCurrentCloth(index) through the clothing table."""
+    if not isinstance(value, int) or not (0 <= value < len(table)):
+        return {"index": value, "asset": None, "asset_pair": None,
+                "available": False, "resolution": "unknown",
+                "reason": "cloth index outside the 0x925a0 table"}
+    entry = table[value]
+    stem = entry["name"].removesuffix("_aob")
+    directory = ASSETS_DIR / "base" / "04_chii_bust_rgba"
+    matches = sorted(p.stem for p in directory.glob(f"{value:02d}_{stem}_*.png"))
+    if len(matches) != 1:
+        return {"index": value, "asset": None, "asset_pair": None,
+                "available": False, "table_index": value, "table_entry": entry["name"],
+                "table_addr": entry["addr"], "resolution": "unknown",
+                "reason": f"expected one 04_chii_bust_rgba asset for {value:02d}_{stem}, found {matches}"}
+    pair = ["04_chii_bust_rgba", matches[0]]
+    return {
+        "index": value,
+        "asset": f"04_chii_bust_rgba/{matches[0]}",
+        "asset_pair": pair,
+        "available": True,
+        "table_index": value,
+        "table_entry": entry["name"],
+        "table_addr": entry["addr"],
+        "resolution": "rom_table_verified",
+    }
+
+
+def load_graphics_table(rom: bytes) -> list[dict]:
+    """Decode the 256-entry graphics table at 0x9103c used by op_40 / DrawBg / DrawEventBg."""
+    rows: list[dict] = []
+    for table_index in range(GRAPHICS_COUNT):
+        off = GRAPHICS_TABLE + table_index * GRAPHICS_RECORD
+        m_ptr = int.from_bytes(rom[off:off + 4], "little")
+        name_ptr = int.from_bytes(rom[off + 12:off + 16], "little") - 0x08000000
+        name = ""
+        if 0 <= name_ptr < len(rom):
+            end = rom.find(b"\0", name_ptr, name_ptr + 64)
+            if end >= 0:
+                name = rom[name_ptr:end].decode("ascii", errors="replace")
+        stem = name.removesuffix("_asc") if name else ""
+        category = ""
+        asset_id = ""
+        is_dummy = (m_ptr == 0 or not stem or stem in ("NULL", "dammy"))
+        if not is_dummy:
+            if DRAW_BG_BASE <= table_index < DRAW_EVENT_BG_BASE:
+                category = "01_bg"
+                asset_id = stem
+            elif DRAW_EVENT_BG_BASE <= table_index < GRAPHICS_COUNT:
+                ev_idx = table_index - DRAW_EVENT_BG_BASE
+                if stem.startswith("end"):
+                    category = "02_end"
+                elif stem.startswith("pro_"):
+                    category = "02_prologue"
+                else:
+                    category = "02_cg"
+                asset_id = f"{ev_idx:03d}_{stem}"
+        available = False
+        if not is_dummy and category and asset_id:
+            available = any(
+                (ASSETS_DIR / layer / category / f"{asset_id}.png").is_file()
+                for layer in ("hd", "base", "raw")
+            )
+        rows.append({
+            "table_index": table_index,
+            "addr": f"0x{off:05x}",
+            "name": name,
+            "stem": stem,
+            "category": category,
+            "asset_id": asset_id,
+            "is_dummy": is_dummy,
+            "available": available,
+        })
+    return rows
+
+
+def resolve_background(call_name: str, value: int | None, gfx_table: list[dict]) -> dict:
+    """Resolve DrawBg/DrawEventBg index via the ROM 0x9103c table."""
+    if not isinstance(value, int) or value < 0:
+        return {"index": value, "asset": None, "asset_pair": None,
+                "available": False, "resolution": "unknown"}
+    base = DRAW_BG_BASE if call_name == "DrawBg" else DRAW_EVENT_BG_BASE
+    table_index = base + value
+    if not (0 <= table_index < len(gfx_table)):
+        return {"index": value, "asset": None, "asset_pair": None,
+                "available": False, "table_index": table_index, "resolution": "unknown"}
+    entry = gfx_table[table_index]
+    if entry["is_dummy"]:
+        return {
+            "index": value,
+            "asset": None,
+            "asset_pair": None,
+            "available": False,
+            "table_index": table_index,
+            "table_entry": entry["name"],
+            "table_addr": entry["addr"],
+            "resolution": "rom_dummy_verified",
+            "reason": "ROM 0x9103c entry points to dammy_asc; the original draws a blank placeholder",
+        }
+    if entry["available"] and entry["category"] and entry["asset_id"]:
+        pair = [entry["category"], entry["asset_id"]]
+        return {
+            "index": value,
+            "asset": f"{entry['category']}/{entry['asset_id']}",
+            "asset_pair": pair,
+            "available": True,
+            "table_index": table_index,
+            "table_entry": entry["name"],
+            "table_addr": entry["addr"],
+            "resolution": "rom_table_verified",
+        }
+    return {
+        "index": value,
+        "asset": None,
+        "asset_pair": None,
+        "available": False,
+        "table_index": table_index,
+        "table_entry": entry["name"],
+        "table_addr": entry["addr"],
+        "resolution": "unknown",
+        "reason": f"Graphics entry {entry['name']} not found in port/assets",
+    }
 
 
 def resolve_text(text_id: int | None, corpus: dict) -> dict:
@@ -655,7 +880,8 @@ def compile_event_graph(name: str, fn: dict, flat_nodes: list[dict], corpus: dic
 
 
 def build_events(disasm: dict, corpus: dict, audio: dict, sound_table: list[dict],
-                 chi_reactions: dict[str, dict]) -> dict[str, dict]:
+                 chi_reactions: dict[str, dict], gfx_table: list[dict],
+                 face_table: list[dict], cloth_table: list[dict]) -> dict[str, dict]:
     events = {}
     audio_ids = {kind: {str(r["id"]) for r in audio.get(kind, [])} for kind in ("bgm", "se", "voice")}
     event_functions = {
@@ -751,26 +977,22 @@ def build_events(disasm: dict, corpus: dict, audio: dict, sound_table: list[dict
                 effects.append({"addr": call["addr"], "kind": "event_point", "value": args[0] if args else None,
                                 "call": cname, "args": args})
             elif cname in ("DrawBg", "DrawEventBg"):
+                resolved = resolve_background(cname, args[0] if args else None, gfx_table)
                 resources["background"].append({
-                    "addr": call["addr"], "call": cname,
-                    "index": args[0] if args else None, "args": args,
-                    "resolution": "unknown",
-                    "reason": ("DrawBg/DrawEventBg passes an index, but no verified index->"
-                               "asset table is located; the only candidate 0x731a04 is a scene "
-                               "graphics table, not an event VM resource table"),
+                    "addr": call["addr"],
+                    "call": cname,
+                    "args": args,
+                    **resolved,
                 })
             elif cname == "DrawFace":
+                resolved = resolve_face(args[0] if args else None, face_table)
                 resources["face"].append({
-                    "addr": call["addr"], "index": args[0] if args else None,
-                    "call": cname, "args": args, "resolution": "unknown",
-                    "reason": ("DrawFace passes a face index; the ROM symbol table has no "
-                               "DrawFace resource table and 05_kao_rgba has no index column"),
+                    "addr": call["addr"], "call": cname, "args": args, **resolved,
                 })
             elif cname in ("AddCloth", "SetCurrentCloth"):
+                resolved = resolve_cloth(args[0] if args else None, cloth_table)
                 resources["cloth"].append({
-                    "addr": call["addr"], "index": args[0] if args else None,
-                    "call": cname, "args": args, "resolution": "unknown",
-                    "reason": "cloth index has no verified mapping to 04_cloth asset ids",
+                    "addr": call["addr"], "call": cname, "args": args, **resolved,
                 })
             elif cname in ("PlayMusic", "PlaySound", "PlayVoice"):
                 kind = {"PlayMusic": "bgm", "PlaySound": "se", "PlayVoice": "voice"}[cname]
@@ -821,15 +1043,49 @@ def build_events(disasm: dict, corpus: dict, audio: dict, sound_table: list[dict
                 }
                 if kind in ("bgm", "se", "voice") and row.get("available"):
                     node[kind] = row["asset"]
+                elif kind == "background" and row.get("available") and row.get("asset_pair"):
+                    bg_field = "cg" if row["call"] == "DrawEventBg" else "background"
+                    node[bg_field] = row["asset_pair"]
+                    node["index"] = row.get("index")
+                    node["table_index"] = row.get("table_index")
+                    node["table_entry"] = row.get("table_entry")
+                    node["table_addr"] = row.get("table_addr")
+                    node["resolution"] = row.get("resolution")
+                elif kind == "face" and row.get("available") and row.get("asset_pair"):
+                    node["face"] = row["asset_pair"]
+                    node["index"] = row.get("index")
+                    node["character_index"] = row.get("character_index")
+                    node["frame"] = row.get("frame")
+                    node["table_entry"] = row.get("table_entry")
+                    node["table_addr"] = row.get("table_addr")
+                    node["resolution"] = row.get("resolution")
+                elif kind == "cloth" and row.get("available") and row.get("asset_pair"):
+                    node["index"] = row.get("index")
+                    node["asset"] = row.get("asset")
+                    node["asset_pair"] = row["asset_pair"]
+                    node["table_entry"] = row.get("table_entry")
+                    node["table_addr"] = row.get("table_addr")
+                    node["resolution"] = row.get("resolution")
                 else:
                     node["index"] = row.get("index")
                     node["asset"] = row.get("asset")
+                    if kind == "background":
+                        if row.get("table_index") is not None:
+                            node["table_index"] = row.get("table_index")
+                        if row.get("table_entry"):
+                            node["table_entry"] = row.get("table_entry")
+                        if row.get("table_addr"):
+                            node["table_addr"] = row.get("table_addr")
+                        if row.get("resolution"):
+                            node["resolution"] = row.get("resolution")
+                        if row.get("reason"):
+                            node["reason"] = row.get("reason")
                 if kind == "bgm":
                     node["table_index"] = row.get("table_index")
                     node["table_entry"] = row.get("table_entry")
                     node["table_addr"] = row.get("table_addr")
                     node["semantic"] = row.get("semantic")
-                if row.get("resolution") == "unknown":
+                if kind != "background" and row.get("resolution") == "unknown":
                     node["resolution"] = "unknown"
                     node["reason"] = row.get("reason")
                 nodes.append(node)
@@ -1049,9 +1305,14 @@ def main() -> int:
     disasm = json.loads(DISASM.read_text(encoding="utf-8"))
     corpus = json.loads(CORPUS.read_text(encoding="utf-8"))
     audio = json.loads(AUDIO.read_text(encoding="utf-8"))
-    sound_table = load_sound_table(ROM.read_bytes())
+    rom_bytes = ROM.read_bytes()
+    sound_table = load_sound_table(rom_bytes)
+    gfx_table = load_graphics_table(rom_bytes)
+    face_table = load_face_table(rom_bytes)
+    cloth_table = load_cloth_table(rom_bytes)
     chi_reactions = build_chi_reactions(disasm, corpus, audio)
-    events = build_events(disasm, corpus, audio, sound_table, chi_reactions)
+    events = build_events(disasm, corpus, audio, sound_table, chi_reactions, gfx_table,
+                          face_table, cloth_table)
     days = build_days(disasm, events)
     day_flows = build_day_flows(disasm, events)
     for flow_name, flow in day_flows.items():
@@ -1074,6 +1335,11 @@ def main() -> int:
             "text_table": disasm["source"]["text_table"],
             "sound_table": "0x093074",
             "sound_table_entries": len(sound_table),
+            "graphics_table": "0x9103c",
+            "draw_bg_base": DRAW_BG_BASE,
+            "draw_event_bg_base": DRAW_EVENT_BG_BASE,
+            "face_table": f"0x{FACE_TABLE:05x}",
+            "cloth_table": f"0x{CLOTH_TABLE:05x}",
         },
         "sound_table": sound_table,
         "chi_reactions": chi_reactions,
@@ -1099,6 +1365,19 @@ def main() -> int:
             "chi_reaction_events": sum(len(row.get("events", [])) for row in chi_reactions.values()),
             "chi_unknown": sum(1 for row in chi_reactions.values()
                                if row.get("resolution") == "unresolved_body"),
+            "face_calls": sum(len(e["resources"]["face"]) for e in events.values()),
+            "face_unique": len({r["index"] for e in events.values() for r in e["resources"]["face"]}),
+            "face_unknown": sum(1 for e in events.values() for r in e["resources"]["face"]
+                                if r.get("resolution") == "unknown"),
+            "cloth_calls": sum(len(e["resources"]["cloth"]) for e in events.values()),
+            "cloth_unique": len({r["index"] for e in events.values() for r in e["resources"]["cloth"]}),
+            "cloth_unknown": sum(1 for e in events.values() for r in e["resources"]["cloth"]
+                                 if r.get("resolution") == "unknown"),
+            "background_calls": sum(len(e["resources"]["background"]) for e in events.values()),
+            "background_unknown": sum(1 for e in events.values() for r in e["resources"]["background"]
+                                      if r.get("resolution") == "unknown"),
+            "background_dummy": sum(1 for e in events.values() for r in e["resources"]["background"]
+                                    if r.get("resolution") == "rom_dummy_verified"),
         },
     }
     if args.verify:
@@ -1142,6 +1421,24 @@ def main() -> int:
                         problems.append(f"{name}: PlayMusic(0) is not stop")
                 elif not row.get("table_entry") or not row.get("available"):
                     problems.append(f"{name}: BGM {row.get('index')} not resolved by 0x93074")
+            for row in event["resources"]["background"]:
+                res = row.get("resolution")
+                if res not in ("rom_table_verified", "rom_dummy_verified"):
+                    problems.append(f"{name}: background {row.get('call')}({row.get('index')}) resolution={res}")
+                elif res == "rom_table_verified":
+                    pair = row.get("asset_pair")
+                    if not row.get("available") or not isinstance(pair, list) or len(pair) != 2:
+                        problems.append(f"{name}: background {row.get('call')}({row.get('index')}) invalid pair={pair}")
+            for row in event["resources"]["face"]:
+                if row.get("resolution") != "rom_table_verified" or not row.get("available"):
+                    problems.append(f"{name}: face {row.get('index')} resolution={row.get('resolution')}")
+                elif not isinstance(row.get("asset_pair"), list) or len(row["asset_pair"]) != 2:
+                    problems.append(f"{name}: face {row.get('index')} invalid pair")
+            for row in event["resources"]["cloth"]:
+                if row.get("resolution") != "rom_table_verified" or not row.get("available"):
+                    problems.append(f"{name}: cloth {row.get('index')} resolution={row.get('resolution')}")
+                elif not isinstance(row.get("asset_pair"), list) or len(row["asset_pair"]) != 2:
+                    problems.append(f"{name}: cloth {row.get('index')} invalid pair")
         for name, day in days.items():
             if name == "day15":
                 continue

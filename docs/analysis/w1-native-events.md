@@ -1,6 +1,7 @@
 # W1 取证：ROM 脚本 VM 事件层已解出
 
-**日期** 2026-12-02（运行时复核更新）  
+**日期** 12 月 2 日（运行时复核更新）；12 月 5 日补资源表解码
+
 **结论** 原版日程、选项、旗标/数值、资源触发和尾声判定都由 **ROM 脚本 VM** 执行。
 `Event000…Event087`、`day01…day15`、`SelectDay01…15`、`ending` 的入口都是字节码
 `0x32 <u24 body>`，不是独立的第二套原生事件函数。文本指针组只保留为回退层，不再决定
@@ -10,9 +11,10 @@
 
 - VM 解释器、128 项 opcode 分发表、符号表、字节码基址全部落到可复现脚本；
 - `port/data/event_script_disasm.json`（约 28 MB）保存每条指令的 ROM 字节码偏移；
-- `port/data/event_vm.json`（约 9.3 MB）保存按事件/天/选项/尾声组织的权威数据；
-- `port/data/scenes.json` 现有 1,323 个场景、16,153 个 say，由 `event_vm.json`
+- `port/data/event_vm.json`（约 12.1 MB）保存按事件/天/选项/尾声组织的权威数据；
+- `port/data/scenes.json` 现有 1,277 个场景、16,153 个 say，由 `event_vm.json`
   生成 `vm_Event*`、`vm_day*_flow`、`vm_SelectDay*`、`vm_ending` 场景；
+  45 个 SelectDay 回退场景已删除，SelectDay15 不生成可玩场景；
 - 17 个日程 flow（14 天 + Day8 Morning/Noon/Evening）共 394 块、167 个 Event 调用，
   `flow_unsupported=0`；
 - Day8 子流程嵌在 `vm_day08_flow.subflows`，运行时用返回栈执行；
@@ -20,13 +22,20 @@
   `GetChiEmotion` 与常量比较生成，`ending_registry.gd` 已直接读取并求值；
 - `Event013/Event029/Event058` 在 ROM 符号表中不存在，显式记录为 missing，没有补造。
 
-**仍未闭环**：`DrawFace`/`DrawBg`/`DrawEventBg`/服装只有 index，缺少经过验证的 index→资源 id 表；
+**12 月 5 日更新**：`DrawFace`（ROM `0x92a68`，`index = 角色号<<4 | 表情帧`，68 个唯一 index）、
+`AddCloth`/`SetCurrentCloth`（ROM `0x925a0`，60 字节记录表，10 个唯一 index）与
+`DrawBg`/`DrawEventBg`（482 条实资源 + 4 条 `dammy_asc` ROM 占位）均已解码，运行时
+`resolution:"unknown"` 为 0；本节及 §12 的“仍未闭环”文字保留为 12 月 2 日的历史结论，
+以 12 月 5 日数据与 [final_tree_2026-12-05.log](../quality/evidence/final_tree_2026-12-05.log) 为准。
+
+**（历史，12 月 2 日）仍未闭环**：`DrawFace`/`DrawBg`/`DrawEventBg`/服装只有 index，缺少经过验证的 index→资源 id 表；
 `AddChiParam0/1/2/3`、`Down`、`Data0/1/2/3`、`DataDown` 已由 VM body（符号索引
 204–213）确认只调用 `PlaySound`/`DrawChiWindow`/`Print`（文本 id 184–193），不读写
 属性槽；真正写属性的是紧邻的 `AddParam(channel,value)`（105 条，channel 0/1/2
 → intelligence/trust/affection，有符号 16 位）。`AddChiParam*` 在运行时已按 body
 顺序执行 SE/DrawChi/Chi 窗口/Print（不是 no-op）；数据保留 236 条调用、48 个
-helper 事件和逐函数文本/声音常量。资源 index 仍保留 `resolution:"unknown"` 和地址，不写成已证实。
+helper 事件和逐函数文本/声音常量。资源 index 已按 12 月 5 日的 ROM 表解码，
+`resolution:"unknown"` 为 0（见本节上方更新）。
 
 ## 1. VM 入口与运行时上下文
 
@@ -159,21 +168,21 @@ TRANSLATION_SYNC_VERIFY_OK
   15 Select + ending 及其它公开 VM 函数），`vm_functions=160`，`unknown_blocks=0`；
 - `event_vm.json`：125 个运行期 Event（含 `EventOmeza*`、`Event042_2` 等）、15 天、
   15 个 Select、10 个尾声；三个缺失编号是 ROM 符号表本身没有记录；
-- `scenes.json`：1,323 个场景（`say=16,153`），`vm_*` 场景及 Day8 子流程由 VM 生成。
+- `scenes.json`：当时 1,323 个场景（`say=16,153`）；最终树删除 SelectDay 回退后为 1,277。`vm_*` 场景及 Day8 子流程由 VM 生成。
 
-运行时回归（2026-12-02，本机实际输出）：
+运行时回归（12 月 2 日，本机实际输出）：
 
 ```text
-Godot day_flow_checks.tscn       checks=47 failures=0  DAY_FLOW_CHECKS_OK
-Godot ending_gallery_checks.tscn checks=24 failures=0  ENDING_GALLERY_CHECKS_OK
-Godot scene_checks.tscn          17715 项检查，失败 0 项  SCENE_CHECKS_OK
+Godot day_flow_checks.tscn       checks=50 failures=0  DAY_FLOW_CHECKS_OK
+Godot ending_gallery_checks.tscn checks=37 failures=0  ENDING_GALLERY_CHECKS_OK
+Godot scene_checks.tscn          17734 项检查，失败 0 项  SCENE_CHECKS_OK
 Godot --script verify/day_flow_probe.gd   checks=56 failures=0  DAY_FLOW_E2E_OK
 APPDATA=<temp> Godot --headless --fixed-fps 60 --path port \
   --script verify/full_route_probe.gd
   [full-route] DAY 1 … DAY 14
   [full-route] summary days=14 says=1989 choices=94 minigames=4 cold_starts=2
   checks=142 failures=0  FULL_ROUTE_OK
-Godot --script verify/mainline_probe.gd   checks=46 failures=0  MAINLINE_PROBE_OK
+Godot --script verify/mainline_probe.gd   checks=57 failures=0  MAINLINE_PROBE_OK
 ```
 
 `day_flow_probe.gd` 从真实 `touch_shell.tscn` 新建记录，经 OP、序章、
@@ -305,14 +314,14 @@ draw_chi_window → print(187, 「唧——！」) → get_current_cloth → dra
   表共 32 项（B01–B04、S06、B06–B20、B06 count、V01–V08 等）。`event_vm.json` 同时保存
   `index`、`table_index`、`table_entry`、`table_addr`；`B17` 等 id 与
   `audio_manifest.json` 交叉验证存在。
-- **立绘**：`DrawFace(index)` 只保存 `index`、调用地址和 `resolution:"unknown"`。
-  原因：`05_kao_rgba` 没有 index 列，ROM 符号表没有 `DrawFace` 资源表；
-  不把 `index` 猜成 `face_XX`。
-- **CG/背景**：`DrawBg(index)` / `DrawEventBg(index)` 同样只有 index；
-   `0x731a04` 是场景图形数据表，不是事件 VM 资源表，当前不拿它冒充
-   CG/背景 id。每条都带调用地址、index 和原因。
-- **换装**：`AddCloth` / `SetCurrentCloth` 保存 index，映射到 `04_cloth`
-  仍为 `unknown`。
+- **立绘（12 月 5 日已解码）**：`DrawFace(index)` 按 ROM `0x92a68` 的 KAO 表解析，
+  `index = 角色号<<4 | 表情帧`；68 个唯一 index 全部命中 74 张 `05_kao_rgba`，
+  数据写 `face`、`character_index`、`frame`、`table_entry` 和 `resolution:"rom_table_verified"`。
+- **CG/背景（12 月 5 日已解码）**：`DrawBg`/`DrawEventBg` 按 ROM `0x9103c` 图形表解析，
+  486 处中 482 处为实资源，4 条 `dammy_asc` 标 `rom_dummy_verified` 并按原版留空。
+  此前的“只有 index”结论已不适用。
+- **换装（12 月 5 日已解码）**：`AddCloth` / `SetCurrentCloth` 按 ROM `0x925a0` 的 18 条
+  60 字节表映射到 `04_chii_bust_rgba/NN_BU_*`，10/10 命中，`chi_unknown=0`。
 - **选项**：`vm_SelectDay*` 的 `choice` 选项带 `vm_text_id`、`vm_event`、
   `vm_condition`、`vm_condition_text` 和跳转目标；文本已用 refs 解析成译稿。
 
@@ -341,7 +350,7 @@ END1–3、5、8 是 flag[101]/flag[89]/flag[29]、trust/intelligence/affection 
 用 `flag_101 + trust/intelligence/affection = 20` 的状态验证只解锁 END7，
 并确认未命中的 END1 保持锁定。
 
-### 8.1 尾声路线实测与不可达证据（2026-12-02）
+### 8.1 尾声路线实测与不可达证据（12 月 2 日）
 
 第 14 天结束就是原版 day15 进入尾声 VM 的时点。`port/game/game.gd` 在
 `_on_day_flow_finished(14)` 里以真实 `GameState` 调
@@ -377,7 +386,7 @@ END5 的 146 条来自 `CASE_FLOW=middle` 打开的第二组真实行动点；EN
 来自 Day7 的 Event044/Event068 两处真实行动点和 Day13 的 Event074→Event078 路线；
 其余四条为 142 条。所有路线仍然只点真实 UI 选项，没有写死状态。
 
-2026-12-03 已把小游戏胜负和有符号属性累加纳入枚举。下方数值保留为 12 月 2 日的验收记录，最新结果见 [V3 第 8 节](../plans/2026-11-28-port-v3.md#8-2026-12-03-审阅修复与复验)。
+12 月 3 日 已把小游戏胜负和有符号属性累加纳入枚举。下方数值保留为 12 月 2 日的验收记录，最新结果见 [V3 第 8 节](../plans/2026-11-28-port-v3.md#8-12-月-3-日-审阅修复与复验)。
 
 **END1–4 的 verdict：deliberately out of scope（shipped 14 天内容不可达）。**
 
@@ -510,7 +519,7 @@ Event*/day*/SelectDay*  --0x32--> bytecode body
 地图 8 个外地点与「回家」保留原有文本组理由；如果 VM 事件给出进入条件，以
 `days`/`SelectDay`/`Event` 的 VM 数据为准。
 
-## 11. 检查完整性审计（2026-12-02）
+## 11. 检查完整性审计（12 月 2 日）
 
 这一节审计迁移期间改过的测试、探针和白名单；结论以当前文件与临时 mutation 的
 实际运行结果为准，不以“看起来更严”代替验证。
@@ -653,30 +662,31 @@ python -B -X utf8 tools/port/verify_translation_sync.py --verify
 python -B -X utf8 -m unittest discover -s tools/port/tests -p 'test_*.py'
 ```
 
-最终全套：`scene_checks` 17715/0、`vn_click_checks` 63/0、`minigame_checks` 151/0、
-`event_rules_checks` 87/0、`schedule_checks` 47/0、`save_migration_checks` 33/0、
-`save_recovery_checks` 12/0、`startup_checks` 49/0、`asset_checks` 74/0、
-`audio_op_checks` 94/0、`shop_wardrobe_checks` 36/0、`pack_checks` 23/0、
-`day_flow_checks` 47/0、`ending_gallery_checks` 24/0；`full_route` 默认 142/0，
+最终全套（当前数字，逐项输出见 `docs/quality/evidence/final_suite_2026-12-05.log`）：`scene_checks` 17734/0、
+`vn_click_checks` 82/0、`minigame_checks` 175/0、`event_rules_checks` 106/0、
+`schedule_checks` 47/0、`save_migration_checks` 33/0、`save_recovery_checks` 12/0、
+`startup_checks` 43/0、`asset_checks` 74/0、`audio_op_checks` 94/0、
+`shop_wardrobe_checks` 36/0、`pack_checks` 23/0、`day_flow_checks` 50/0、
+`ending_gallery_checks` 37/0；`full_route` 默认 142/0，
 六条尾声路线 END5/6/7/8/9/10 分别 146/0、144/0、142/0、142/0、142/0、142/0；
-核心探针 `mainline` 46/0、`op_handoff` 30/30、`gallery` 154/154、
-`sound_room` 110/110。Python 的
-`disasm`、`build_event_vm`、`build_scenes`、`translation_sync` 和 19 个 unittest
+核心探针 `mainline` 57/0、`op_handoff` 29/29、`gallery` 170/170、
+`sound_room` 112/112。Python 的
+`disasm`、`build_event_vm`、`build_scenes`、`translation_sync` 和 21 个 unittest
 全部通过；生成物 `event_vm.json`/`scenes.json` 重生成前后哈希一致。
 
-## 12. 仍保留的显式 unknown 与已关闭卡点
+## 12. 显式缺口与已关闭卡点
 
 1. **Event013 / Event029 / Event058**：ROM 符号表没有这三条记录，
    `event_vm.json.stats.events_missing` 显式列出；没有用 Event200+ 或文本组补位。
-2. **立绘 / 事件背景 / 服装资源 id（不可由现有数据闭包）**：`DrawFace` 4,984 处、
-   `DrawBg`/`DrawEventBg` 486 处、`AddCloth`/`SetCurrentCloth` 30 处仍只有 index。
-   逐项保留 `addr`、`index`、`call`、`resolution:"unknown"` 和具体 reason；
-   运行时不把 index 猜成资源 id，缺失时按无资源处理，不伪造舞台图。证据：
-   ROM 符号表没有 `DrawFace` 资源表，`05_kao_rgba` 没有 index 列；唯一候选
-   `0x731a04` 是场景图形表而不是事件 VM 资源表；`04_cloth` 没有已验证的
-   index→asset 映射。这不是“尚未查”的 TODO，而是现有 ROM/资源数据无法
-   唯一确定的映射，继续猜会引入错误素材。
-3. **AddChiParam（已关闭，2026-12-02）**：`AddChiParam0/1/2/3`、`Down`、`Data0/1/2/3`、
+2. **立绘 / 事件背景 / 服装资源 id（12 月 5 日已关闭）**：`DrawFace` 4,984 处、
+   `DrawBg`/`DrawEventBg` 486 处、`AddCloth`/`SetCurrentCloth` 30 处均已解析到资源：
+   立绘用 ROM `0x92a68` 的 KAO 表（`index = 角色号<<4 | 表情帧`，68/68 命中 74 张
+   `05_kao_rgba`）；服装用 ROM `0x925a0` 的 18 条 60 字节表（10/10 命中
+   `04_chii_bust_rgba/NN_BU_*`）；背景 482 条实资源 + 4 条 `dammy_asc`，后者标
+   `rom_dummy_verified` 并按原版留空。`event_vm.json` 现在 `chi_unknown=0`、
+   `resolution:"unknown"` 为 0。下文“唯一候选 `0x731a04`”是 12 月 2 日未找到
+   KAO 表时的历史记录，已被 `0x92a68` 表推翻。
+3. **AddChiParam（已关闭，12 月 2 日）**：`AddChiParam0/1/2/3`、`Down`、`Data0/1/2/3`、
    `DataDown` 的 VM body（符号索引 204–213）只调用 `PlaySound`、`DrawChiWindow`、
    `Print`（文本 id 184–193），不读写 global-41 属性槽；真正的属性变更是紧邻的
    `AddParam(channel,value)`，channel 0/1/2 映射 intelligence/trust/affection，
