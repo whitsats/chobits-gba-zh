@@ -1,0 +1,1022 @@
+12-05 17:33:35.939 31218  4273 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+12-05 17:33:38.240 31218  4273 I godot   : [device-routes] BEGIN case=end7 ending=166_end7
+12-05 17:33:38.241 31218  4273 I godot   : [full-route] PASS 自动加载 GameState/SceneData/SaveSystem
+12-05 17:33:39.475 31218  4273 I godot   : [full-route] PASS 标题显示开始/继续游戏
+12-05 17:33:39.475 31218  4273 I godot   : [full-route] PASS 标题提供新建记录入口
+12-05 17:33:39.962 31218  4273 I godot   : [full-route] PASS 新建记录后进入真实 game.tscn
+12-05 17:33:40.106 31218  4273 I godot   : [full-route] PASS OP 后进入序章
+12-05 17:33:44.920 31218  4273 I godot   : [full-route] PASS 序章跳转启动 Day1 DayFlow
+12-05 17:33:44.921 31218  4273 I godot   : [full-route] PASS Day1 首个事件为 Event000
+12-05 17:33:44.921 31218  4273 I godot   : [full-route] DAY 1 period=0 flow=day01 scene=vm_Event000
+12-05 17:33:46.694 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:48.407 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:49.080 31218  4273 I godot   : [full-route] PASS 选项卡存在第 2 项
+12-05 17:33:49.379 31218  4273 I godot   : [full-route] DAY 2 period=0 flow=day02 scene=vm_Event300
+12-05 17:33:49.998 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:50.040 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:51.170 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:52.056 31218  4273 I godot   : [full-route] DAY 3 period=0 flow=day03 scene=vm_EventOmeza05
+12-05 17:33:52.064 31218  4273 I godot   : [full-route] PASS 第 3 天事件 vm_EventOmeza05 推进到节点 6
+12-05 17:33:52.071 31218  4273 I godot   : [full-route] PASS 第 3 天自动档保存事件 vm_EventOmeza05 节点 6
+12-05 17:33:52.071 31218  4273 I godot   : [full-route] PASS 第 3 天自动档保存 day_name
+12-05 17:33:52.251 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动标题显示继续游戏
+12-05 17:33:52.543 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复到 vm_EventOmeza05 节点 6
+12-05 17:33:52.543 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复 DayFlow
+12-05 17:33:52.543 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复 day_name
+12-05 17:33:52.544 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复日期
+12-05 17:33:52.701 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:52.727 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:53.284 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:53.775 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:53.899 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:54.064 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:54.336 31218  4273 I godot   : [full-route] DAY 4 period=0 flow=day04 scene=vm_EventOmeza01
+12-05 17:33:54.379 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:54.402 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:55.214 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:55.371 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:55.558 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:56.147 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:56.493 31218  4273 I godot   : [full-route] PASS 选项卡存在第 2 项
+12-05 17:33:56.705 31218  4273 I godot   : [full-route] DAY 5 period=0 flow=day05 scene=vm_EventOmeza02
+12-05 17:33:56.748 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:56.773 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:56.997 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:57.245 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:57.371 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:57.552 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:58.664 31218  4273 I godot   : [full-route] DAY 6 period=0 flow=day06 scene=vm_EventOmeza03
+12-05 17:33:58.742 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:58.775 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:58.929 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:59.134 31218  4273 I godot   : [full-route] PASS 选项卡存在第 2 项
+12-05 17:33:59.398 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:59.712 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:33:59.979 31218  4273 I godot   : [full-route] PASS 选项卡存在第 2 项
+12-05 17:34:00.227 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:00.288 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:00.858 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:01.315 31218  4273 I godot   : [full-route] DAY 7 period=0 flow=day07 scene=vm_EventOmeza04
+12-05 17:34:01.427 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:01.457 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:02.283 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:02.932 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:02.997 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:03.666 31218  4273 I godot   : [full-route] DAY 8 period=0 flow=day08 scene=vm_EventOmeza01
+12-05 17:34:03.688 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:03.713 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:04.447 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:34:04.547 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:05.222 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:34:05.331 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:05.958 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:34:06.162 31218  4273 I godot   : [full-route] DAY 9 period=0 flow=day09 scene=vm_EventOmeza02
+12-05 17:34:06.203 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:06.226 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:06.545 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:06.718 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:07.135 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:07.930 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:08.488 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:34:08.564 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:08.862 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:09.166 31218  4273 I godot   : [full-route] DAY 10 period=0 flow=day10 scene=vm_EventOmeza03
+12-05 17:34:09.171 31218  4273 I godot   : [full-route] PASS 第 10 天事件 vm_EventOmeza03 推进到节点 5
+12-05 17:34:09.183 31218  4273 I godot   : [full-route] PASS 第 10 天自动档保存事件 vm_EventOmeza03 节点 5
+12-05 17:34:09.183 31218  4273 I godot   : [full-route] PASS 第 10 天自动档保存 day_name
+12-05 17:34:09.351 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动标题显示继续游戏
+12-05 17:34:09.668 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复到 vm_EventOmeza03 节点 5
+12-05 17:34:09.668 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复 DayFlow
+12-05 17:34:09.669 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复 day_name
+12-05 17:34:09.669 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复日期
+12-05 17:34:09.759 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:09.798 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:10.074 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:10.130 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:10.305 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:10.484 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:10.628 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:34:10.945 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:11.180 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:11.362 31218  4273 I godot   : [full-route] DAY 11 period=0 flow=day11 scene=vm_EventOmeza04
+12-05 17:34:11.464 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:11.501 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:11.660 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:11.863 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:34:12.777 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:12.873 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:13.391 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:13.482 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:13.755 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:13.928 31218  4273 I godot   : [full-route] DAY 12 period=0 flow=day12 scene=vm_EventOmeza01
+12-05 17:34:13.951 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:13.974 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:14.292 31218  4273 I godot   : [full-route] PASS 选项卡存在第 2 项
+12-05 17:34:14.375 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:14.833 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:34:14.999 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:15.174 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:15.324 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:34:15.956 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:16.278 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:16.506 31218  4273 I godot   : [full-route] DAY 13 period=0 flow=day13 scene=vm_EventOmeza01
+12-05 17:34:16.536 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:16.559 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:16.773 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:16.933 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:17.160 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:17.943 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:18.006 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:18.650 31218  4273 I godot   : [full-route] DAY 14 period=0 flow=day14 scene=vm_EventOmeza02
+12-05 17:34:18.691 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:18.725 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:19.054 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:19.179 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:19.478 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:34:19.711 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:20.998 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 自然路线在 2156 步内到达第 14 天结束
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 结束状态停在第 14 天
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS Day14 只记录预期尾声 166_end7（实际 ["166_end7"]）
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 结局回顾记录 166_end7
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS Day14 结束卡标题为 尾声 7
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 第 14 天结束后清除 flow 状态
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 结束位置指向 Day14 日程
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 两次中途冷启动均已执行
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 实际到达第 1 天
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 实际到达第 2 天
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 实际到达第 3 天
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 实际到达第 4 天
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 实际到达第 5 天
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 实际到达第 6 天
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 实际到达第 7 天
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 实际到达第 8 天
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 实际到达第 9 天
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 实际到达第 10 天
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 实际到达第 11 天
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 实际到达第 12 天
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 实际到达第 13 天
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 实际到达第 14 天
+12-05 17:34:21.577 31218  4273 I godot   : [full-route] PASS 显示结束卡时自动档已记录本次尾声
+12-05 17:34:21.579 31218  4273 I godot   : [full-route] PASS 结束卡切后台保留通关存档
+12-05 17:34:21.579 31218  4273 I godot   : [full-route] PASS 结束卡的保存返回按钮可见
+12-05 17:34:22.259 31218  4273 I godot   : [full-route] PASS 通关后标题提供继续游戏
+12-05 17:34:22.260 31218  4273 I godot   : [full-route] PASS 标题仍持有完整的通关自动档
+12-05 17:34:23.193 31218  4273 I godot   : [full-route] PASS 继续游戏进入游戏画面
+12-05 17:34:23.193 31218  4273 I godot   : [full-route] PASS 继续游戏直接显示同一尾声
+12-05 17:34:23.193 31218  4273 I godot   : [full-route] PASS 恢复尾声不重跑事件、不重复结算奖励
+12-05 17:34:23.194 31218  4273 I godot   : [full-route] summary days=14 says=2055 choices=94 minigames=4 cold_starts=2
+12-05 17:34:23.194 31218  4273 I godot   : [full-route] checks=151 failures=0
+12-05 17:34:23.194 31218  4273 I godot   : [device-routes] END case=end7 checks=151 failures=0
+12-05 17:34:23.221 31218  4273 I godot   : [device-routes] BEGIN case=end9 ending=168_end9
+12-05 17:34:23.221 31218  4273 I godot   : [full-route] PASS 自动加载 GameState/SceneData/SaveSystem
+12-05 17:34:24.575 31218  4273 I godot   : [full-route] PASS 标题显示开始/继续游戏
+12-05 17:34:24.576 31218  4273 I godot   : [full-route] PASS 标题提供新建记录入口
+12-05 17:34:24.908 31218  4273 I godot   : [full-route] PASS 新建记录后进入真实 game.tscn
+12-05 17:34:25.094 31218  4273 I godot   : [full-route] PASS OP 后进入序章
+12-05 17:34:30.849 31218  4273 I godot   : [full-route] PASS 序章跳转启动 Day1 DayFlow
+12-05 17:34:30.850 31218  4273 I godot   : [full-route] PASS Day1 首个事件为 Event000
+12-05 17:34:30.850 31218  4273 I godot   : [full-route] DAY 1 period=0 flow=day01 scene=vm_Event000
+12-05 17:34:32.919 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:34.897 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:35.526 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:35.821 31218  4273 I godot   : [full-route] DAY 2 period=0 flow=day02 scene=vm_Event300
+12-05 17:34:36.435 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:36.487 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:37.622 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:38.467 31218  4273 I godot   : [full-route] DAY 3 period=0 flow=day03 scene=vm_EventOmeza05
+12-05 17:34:38.478 31218  4273 I godot   : [full-route] PASS 第 3 天事件 vm_EventOmeza05 推进到节点 6
+12-05 17:34:38.489 31218  4273 I godot   : [full-route] PASS 第 3 天自动档保存事件 vm_EventOmeza05 节点 6
+12-05 17:34:38.489 31218  4273 I godot   : [full-route] PASS 第 3 天自动档保存 day_name
+12-05 17:34:38.664 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动标题显示继续游戏
+12-05 17:34:38.971 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复到 vm_EventOmeza05 节点 6
+12-05 17:34:38.972 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复 DayFlow
+12-05 17:34:38.972 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复 day_name
+12-05 17:34:38.972 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复日期
+12-05 17:34:39.113 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:39.150 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:39.721 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:40.181 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:40.313 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:40.473 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:40.741 31218  4273 I godot   : [full-route] DAY 4 period=0 flow=day04 scene=vm_EventOmeza01
+12-05 17:34:40.791 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:40.815 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:41.595 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:41.765 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:41.956 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:42.524 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:42.845 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:43.046 31218  4273 I godot   : [full-route] DAY 5 period=0 flow=day05 scene=vm_EventOmeza02
+12-05 17:34:43.084 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:43.116 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:43.337 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:43.570 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:43.702 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:43.876 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:44.958 31218  4273 I godot   : [full-route] DAY 6 period=0 flow=day06 scene=vm_EventOmeza03
+12-05 17:34:45.043 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:45.070 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:45.227 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:45.426 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:45.707 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:46.020 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:46.282 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:46.565 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:46.635 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:47.195 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:47.657 31218  4273 I godot   : [full-route] DAY 7 period=0 flow=day07 scene=vm_EventOmeza04
+12-05 17:34:47.771 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:47.801 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:48.629 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:49.251 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:49.321 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:49.999 31218  4273 I godot   : [full-route] DAY 8 period=0 flow=day08 scene=vm_EventOmeza01
+12-05 17:34:50.021 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:50.041 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:50.577 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:34:50.662 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:51.352 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:34:51.455 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:52.074 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:34:52.267 31218  4273 I godot   : [full-route] DAY 9 period=0 flow=day09 scene=vm_EventOmeza02
+12-05 17:34:52.322 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:52.342 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:52.663 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:52.827 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:53.256 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:54.008 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:54.546 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:34:54.621 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:54.908 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:55.219 31218  4273 I godot   : [full-route] DAY 10 period=0 flow=day10 scene=vm_EventOmeza03
+12-05 17:34:55.225 31218  4273 I godot   : [full-route] PASS 第 10 天事件 vm_EventOmeza03 推进到节点 5
+12-05 17:34:55.236 31218  4273 I godot   : [full-route] PASS 第 10 天自动档保存事件 vm_EventOmeza03 节点 5
+12-05 17:34:55.236 31218  4273 I godot   : [full-route] PASS 第 10 天自动档保存 day_name
+12-05 17:34:55.413 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动标题显示继续游戏
+12-05 17:34:55.722 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复到 vm_EventOmeza03 节点 5
+12-05 17:34:55.722 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复 DayFlow
+12-05 17:34:55.723 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复 day_name
+12-05 17:34:55.723 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复日期
+12-05 17:34:55.815 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:55.844 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:56.105 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:56.177 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:56.329 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:56.496 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:56.636 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:34:56.948 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:57.203 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:57.398 31218  4273 I godot   : [full-route] DAY 11 period=0 flow=day11 scene=vm_EventOmeza04
+12-05 17:34:57.506 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:57.529 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:57.692 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:57.885 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:34:58.776 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:58.871 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:59.390 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:59.497 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:59.771 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:59.935 31218  4273 I godot   : [full-route] DAY 12 period=0 flow=day12 scene=vm_EventOmeza01
+12-05 17:34:59.959 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:34:59.983 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:00.283 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:00.377 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:00.834 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:00.959 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:01.130 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:01.245 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:01.766 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:02.072 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:02.307 31218  4273 I godot   : [full-route] DAY 13 period=0 flow=day13 scene=vm_EventOmeza01
+12-05 17:35:02.354 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:02.382 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:02.588 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:02.768 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:02.981 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:03.789 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:03.845 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:04.495 31218  4273 I godot   : [full-route] DAY 14 period=0 flow=day14 scene=vm_EventOmeza02
+12-05 17:35:04.538 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:04.561 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:04.879 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:05.016 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:05.312 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:05.405 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:06.685 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:07.501 31218  4273 I godot   : [full-route] PASS 自然路线在 2136 步内到达第 14 天结束
+12-05 17:35:07.501 31218  4273 I godot   : [full-route] PASS 结束状态停在第 14 天
+12-05 17:35:07.501 31218  4273 I godot   : [full-route] PASS Day14 只记录预期尾声 168_end9（实际 ["168_end9"]）
+12-05 17:35:07.501 31218  4273 I godot   : [full-route] PASS 结局回顾记录 168_end9
+12-05 17:35:07.502 31218  4273 I godot   : [full-route] PASS Day14 结束卡标题为 尾声 9
+12-05 17:35:07.502 31218  4273 I godot   : [full-route] PASS 第 14 天结束后清除 flow 状态
+12-05 17:35:07.502 31218  4273 I godot   : [full-route] PASS 结束位置指向 Day14 日程
+12-05 17:35:07.502 31218  4273 I godot   : [full-route] PASS 两次中途冷启动均已执行
+12-05 17:35:07.502 31218  4273 I godot   : [full-route] PASS 实际到达第 1 天
+12-05 17:35:07.502 31218  4273 I godot   : [full-route] PASS 实际到达第 2 天
+12-05 17:35:07.502 31218  4273 I godot   : [full-route] PASS 实际到达第 3 天
+12-05 17:35:07.502 31218  4273 I godot   : [full-route] PASS 实际到达第 4 天
+12-05 17:35:07.502 31218  4273 I godot   : [full-route] PASS 实际到达第 5 天
+12-05 17:35:07.502 31218  4273 I godot   : [full-route] PASS 实际到达第 6 天
+12-05 17:35:07.502 31218  4273 I godot   : [full-route] PASS 实际到达第 7 天
+12-05 17:35:07.502 31218  4273 I godot   : [full-route] PASS 实际到达第 8 天
+12-05 17:35:07.502 31218  4273 I godot   : [full-route] PASS 实际到达第 9 天
+12-05 17:35:07.502 31218  4273 I godot   : [full-route] PASS 实际到达第 10 天
+12-05 17:35:07.502 31218  4273 I godot   : [full-route] PASS 实际到达第 11 天
+12-05 17:35:07.502 31218  4273 I godot   : [full-route] PASS 实际到达第 12 天
+12-05 17:35:07.502 31218  4273 I godot   : [full-route] PASS 实际到达第 13 天
+12-05 17:35:07.502 31218  4273 I godot   : [full-route] PASS 实际到达第 14 天
+12-05 17:35:07.502 31218  4273 I godot   : [full-route] PASS 显示结束卡时自动档已记录本次尾声
+12-05 17:35:07.505 31218  4273 I godot   : [full-route] PASS 结束卡切后台保留通关存档
+12-05 17:35:07.505 31218  4273 I godot   : [full-route] PASS 结束卡的保存返回按钮可见
+12-05 17:35:08.203 31218  4273 I godot   : [full-route] PASS 通关后标题提供继续游戏
+12-05 17:35:08.204 31218  4273 I godot   : [full-route] PASS 标题仍持有完整的通关自动档
+12-05 17:35:09.240 31218  4273 I godot   : [full-route] PASS 继续游戏进入游戏画面
+12-05 17:35:09.240 31218  4273 I godot   : [full-route] PASS 继续游戏直接显示同一尾声
+12-05 17:35:09.240 31218  4273 I godot   : [full-route] PASS 恢复尾声不重跑事件、不重复结算奖励
+12-05 17:35:09.241 31218  4273 I godot   : [full-route] summary days=14 says=2035 choices=94 minigames=4 cold_starts=2
+12-05 17:35:09.241 31218  4273 I godot   : [full-route] checks=151 failures=0
+12-05 17:35:09.241 31218  4273 I godot   : [device-routes] END case=end9 checks=151 failures=0
+12-05 17:35:09.273 31218  4273 I godot   : [device-routes] BEGIN case=end5 ending=164_end5
+12-05 17:35:09.273 31218  4273 I godot   : [full-route] PASS 自动加载 GameState/SceneData/SaveSystem
+12-05 17:35:10.703 31218  4273 I godot   : [full-route] PASS 标题显示开始/继续游戏
+12-05 17:35:10.703 31218  4273 I godot   : [full-route] PASS 标题提供新建记录入口
+12-05 17:35:11.035 31218  4273 I godot   : [full-route] PASS 新建记录后进入真实 game.tscn
+12-05 17:35:11.197 31218  4273 I godot   : [full-route] PASS OP 后进入序章
+12-05 17:35:16.996 31218  4273 I godot   : [full-route] PASS 序章跳转启动 Day1 DayFlow
+12-05 17:35:16.996 31218  4273 I godot   : [full-route] PASS Day1 首个事件为 Event000
+12-05 17:35:16.996 31218  4273 I godot   : [full-route] DAY 1 period=0 flow=day01 scene=vm_Event000
+12-05 17:35:19.090 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:21.045 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:21.678 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:21.975 31218  4273 I godot   : [full-route] DAY 2 period=0 flow=day02 scene=vm_Event300
+12-05 17:35:22.583 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:22.624 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:23.179 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:24.040 31218  4273 I godot   : [full-route] DAY 3 period=0 flow=day03 scene=vm_EventOmeza05
+12-05 17:35:24.050 31218  4273 I godot   : [full-route] PASS 第 3 天事件 vm_EventOmeza05 推进到节点 6
+12-05 17:35:24.061 31218  4273 I godot   : [full-route] PASS 第 3 天自动档保存事件 vm_EventOmeza05 节点 6
+12-05 17:35:24.061 31218  4273 I godot   : [full-route] PASS 第 3 天自动档保存 day_name
+12-05 17:35:24.229 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动标题显示继续游戏
+12-05 17:35:24.533 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复到 vm_EventOmeza05 节点 6
+12-05 17:35:24.533 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复 DayFlow
+12-05 17:35:24.533 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复 day_name
+12-05 17:35:24.534 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复日期
+12-05 17:35:24.674 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:24.706 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:25.829 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:26.021 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:26.325 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:26.453 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:26.622 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:26.894 31218  4273 I godot   : [full-route] DAY 4 period=0 flow=day04 scene=vm_EventOmeza01
+12-05 17:35:26.935 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:26.958 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:27.759 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:27.924 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:28.115 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:28.694 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:29.056 31218  4273 I godot   : [full-route] DAY 5 period=0 flow=day05 scene=vm_EventOmeza02
+12-05 17:35:29.122 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:29.142 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:29.487 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:29.566 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:29.828 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:29.930 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:30.099 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:31.166 31218  4273 I godot   : [full-route] DAY 6 period=0 flow=day06 scene=vm_EventOmeza03
+12-05 17:35:31.249 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:31.279 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:31.445 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:31.625 31218  4273 I godot   : [full-route] PASS 选项卡存在第 2 项
+12-05 17:35:31.893 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:32.215 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:32.922 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:33.321 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:33.391 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:33.831 31218  4273 I godot   : [full-route] DAY 7 period=0 flow=day07 scene=vm_EventOmeza04
+12-05 17:35:33.939 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:33.965 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:34.221 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:34.314 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:34.609 31218  4273 I godot   : [full-route] PASS 选项卡存在第 2 项
+12-05 17:35:35.318 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:35.390 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:35.883 31218  4273 I godot   : [full-route] DAY 8 period=0 flow=day08 scene=vm_EventOmeza01
+12-05 17:35:35.906 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:35.927 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:36.603 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:35:36.712 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:37.441 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:35:37.577 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:38.127 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:35:38.317 31218  4273 I godot   : [full-route] DAY 9 period=0 flow=day09 scene=vm_EventOmeza02
+12-05 17:35:38.372 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:38.396 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:38.611 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:38.787 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:39.199 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:39.984 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:40.519 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:35:40.596 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:40.872 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:41.147 31218  4273 I godot   : [full-route] DAY 10 period=0 flow=day10 scene=vm_EventOmeza03
+12-05 17:35:41.153 31218  4273 I godot   : [full-route] PASS 第 10 天事件 vm_EventOmeza03 推进到节点 5
+12-05 17:35:41.164 31218  4273 I godot   : [full-route] PASS 第 10 天自动档保存事件 vm_EventOmeza03 节点 5
+12-05 17:35:41.164 31218  4273 I godot   : [full-route] PASS 第 10 天自动档保存 day_name
+12-05 17:35:41.332 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动标题显示继续游戏
+12-05 17:35:41.647 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复到 vm_EventOmeza03 节点 5
+12-05 17:35:41.647 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复 DayFlow
+12-05 17:35:41.647 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复 day_name
+12-05 17:35:41.647 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复日期
+12-05 17:35:41.741 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:41.769 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:41.991 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:42.302 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:35:42.412 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:42.676 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:42.841 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:42.994 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:43.352 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:43.628 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:43.792 31218  4273 I godot   : [full-route] DAY 11 period=0 flow=day11 scene=vm_EventOmeza04
+12-05 17:35:43.908 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:43.935 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:44.103 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:44.295 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:45.242 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:45.338 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:45.864 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:45.967 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:46.813 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:47.028 31218  4273 I godot   : [full-route] DAY 12 period=0 flow=day12 scene=vm_EventOmeza01
+12-05 17:35:47.052 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:47.075 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:47.673 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:47.960 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:48.118 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:48.280 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:48.426 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:48.951 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:49.255 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:49.516 31218  4273 I godot   : [full-route] DAY 13 period=0 flow=day13 scene=vm_EventOmeza01
+12-05 17:35:49.545 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:49.572 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:49.874 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:49.962 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:50.170 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:50.385 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:51.213 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:51.292 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:51.946 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:52.184 31218  4273 I godot   : [full-route] DAY 14 period=0 flow=day14 scene=vm_EventOmeza02
+12-05 17:35:52.222 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:52.260 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:52.848 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:52.982 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:53.317 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:53.482 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:35:54.714 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:35:55.529 31218  4273 I godot   : [full-route] PASS 自然路线在 2218 步内到达第 14 天结束
+12-05 17:35:55.529 31218  4273 I godot   : [full-route] PASS 结束状态停在第 14 天
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS Day14 只记录预期尾声 164_end5（实际 ["164_end5"]）
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS 结局回顾记录 164_end5
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS Day14 结束卡标题为 尾声 5
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS 第 14 天结束后清除 flow 状态
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS 结束位置指向 Day14 日程
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS 两次中途冷启动均已执行
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS 实际到达第 1 天
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS 实际到达第 2 天
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS 实际到达第 3 天
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS 实际到达第 4 天
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS 实际到达第 5 天
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS 实际到达第 6 天
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS 实际到达第 7 天
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS 实际到达第 8 天
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS 实际到达第 9 天
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS 实际到达第 10 天
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS 实际到达第 11 天
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS 实际到达第 12 天
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS 实际到达第 13 天
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS 实际到达第 14 天
+12-05 17:35:55.530 31218  4273 I godot   : [full-route] PASS 显示结束卡时自动档已记录本次尾声
+12-05 17:35:55.532 31218  4273 I godot   : [full-route] PASS 结束卡切后台保留通关存档
+12-05 17:35:55.532 31218  4273 I godot   : [full-route] PASS 结束卡的保存返回按钮可见
+12-05 17:35:56.284 31218  4273 I godot   : [full-route] PASS 通关后标题提供继续游戏
+12-05 17:35:56.284 31218  4273 I godot   : [full-route] PASS 标题仍持有完整的通关自动档
+12-05 17:35:57.234 31218  4273 I godot   : [full-route] PASS 继续游戏进入游戏画面
+12-05 17:35:57.235 31218  4273 I godot   : [full-route] PASS 继续游戏直接显示同一尾声
+12-05 17:35:57.235 31218  4273 I godot   : [full-route] PASS 恢复尾声不重跑事件、不重复结算奖励
+12-05 17:35:57.236 31218  4273 I godot   : [full-route] summary days=14 says=2113 choices=97 minigames=5 cold_starts=2
+12-05 17:35:57.236 31218  4273 I godot   : [full-route] checks=155 failures=0
+12-05 17:35:57.236 31218  4273 I godot   : [device-routes] END case=end5 checks=155 failures=0
+12-05 17:35:57.264 31218  4273 I godot   : [device-routes] BEGIN case=end6 ending=165_end6
+12-05 17:35:57.264 31218  4273 I godot   : [full-route] PASS 自动加载 GameState/SceneData/SaveSystem
+12-05 17:35:59.112 31218  4273 I godot   : [full-route] PASS 标题显示开始/继续游戏
+12-05 17:35:59.112 31218  4273 I godot   : [full-route] PASS 标题提供新建记录入口
+12-05 17:35:59.392 31218  4273 I godot   : [full-route] PASS 新建记录后进入真实 game.tscn
+12-05 17:35:59.545 31218  4273 I godot   : [full-route] PASS OP 后进入序章
+12-05 17:36:05.265 31218  4273 I godot   : [full-route] PASS 序章跳转启动 Day1 DayFlow
+12-05 17:36:05.265 31218  4273 I godot   : [full-route] PASS Day1 首个事件为 Event000
+12-05 17:36:05.265 31218  4273 I godot   : [full-route] DAY 1 period=0 flow=day01 scene=vm_Event000
+12-05 17:36:07.345 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:09.319 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:09.953 31218  4273 I godot   : [full-route] PASS 选项卡存在第 2 项
+12-05 17:36:10.260 31218  4273 I godot   : [full-route] DAY 2 period=0 flow=day02 scene=vm_Event300
+12-05 17:36:10.868 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:10.924 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:11.482 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:12.343 31218  4273 I godot   : [full-route] DAY 3 period=0 flow=day03 scene=vm_EventOmeza05
+12-05 17:36:12.352 31218  4273 I godot   : [full-route] PASS 第 3 天事件 vm_EventOmeza05 推进到节点 6
+12-05 17:36:12.363 31218  4273 I godot   : [full-route] PASS 第 3 天自动档保存事件 vm_EventOmeza05 节点 6
+12-05 17:36:12.363 31218  4273 I godot   : [full-route] PASS 第 3 天自动档保存 day_name
+12-05 17:36:12.549 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动标题显示继续游戏
+12-05 17:36:12.863 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复到 vm_EventOmeza05 节点 6
+12-05 17:36:12.863 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复 DayFlow
+12-05 17:36:12.864 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复 day_name
+12-05 17:36:12.864 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复日期
+12-05 17:36:13.008 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:13.037 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:14.164 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:14.335 31218  4273 I godot   : [full-route] PASS 选项卡存在第 2 项
+12-05 17:36:14.653 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:14.786 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:14.954 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:15.226 31218  4273 I godot   : [full-route] DAY 4 period=0 flow=day04 scene=vm_EventOmeza01
+12-05 17:36:15.275 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:15.297 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:16.065 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:16.233 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:16.411 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:17.003 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:17.377 31218  4273 I godot   : [full-route] DAY 5 period=0 flow=day05 scene=vm_EventOmeza02
+12-05 17:36:17.442 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:17.463 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:17.812 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:17.892 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:18.144 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:18.252 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:18.437 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:19.529 31218  4273 I godot   : [full-route] DAY 6 period=0 flow=day06 scene=vm_EventOmeza03
+12-05 17:36:19.606 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:19.638 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:19.802 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:19.991 31218  4273 I godot   : [full-route] PASS 选项卡存在第 2 项
+12-05 17:36:20.257 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:20.569 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:21.260 31218  4273 I godot   : [full-route] PASS 选项卡存在第 2 项
+12-05 17:36:21.627 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:21.705 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:22.135 31218  4273 I godot   : [full-route] DAY 7 period=0 flow=day07 scene=vm_EventOmeza04
+12-05 17:36:22.238 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:22.278 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:22.512 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:22.622 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:23.248 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:23.317 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:24.015 31218  4273 I godot   : [full-route] DAY 8 period=0 flow=day08 scene=vm_EventOmeza01
+12-05 17:36:24.038 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:24.063 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:24.662 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:36:24.754 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:25.384 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:36:25.491 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:26.031 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:36:26.237 31218  4273 I godot   : [full-route] DAY 9 period=0 flow=day09 scene=vm_EventOmeza02
+12-05 17:36:26.301 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:26.328 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:26.571 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:26.744 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:27.168 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:27.924 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:28.497 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:36:28.582 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:28.863 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:29.167 31218  4273 I godot   : [full-route] DAY 10 period=0 flow=day10 scene=vm_EventOmeza03
+12-05 17:36:29.173 31218  4273 I godot   : [full-route] PASS 第 10 天事件 vm_EventOmeza03 推进到节点 5
+12-05 17:36:29.184 31218  4273 I godot   : [full-route] PASS 第 10 天自动档保存事件 vm_EventOmeza03 节点 5
+12-05 17:36:29.184 31218  4273 I godot   : [full-route] PASS 第 10 天自动档保存 day_name
+12-05 17:36:29.363 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动标题显示继续游戏
+12-05 17:36:29.704 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复到 vm_EventOmeza03 节点 5
+12-05 17:36:29.704 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复 DayFlow
+12-05 17:36:29.704 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复 day_name
+12-05 17:36:29.704 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复日期
+12-05 17:36:29.799 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:29.824 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:30.047 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:30.281 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:36:30.405 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:30.659 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:30.843 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:30.997 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:31.351 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:31.610 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:31.813 31218  4273 I godot   : [full-route] DAY 11 period=0 flow=day11 scene=vm_EventOmeza04
+12-05 17:36:31.922 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:31.948 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:32.138 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:32.338 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:33.310 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:33.410 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:33.947 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:34.065 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:34.834 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:35.068 31218  4273 I godot   : [full-route] DAY 12 period=0 flow=day12 scene=vm_EventOmeza01
+12-05 17:36:35.090 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:35.110 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:35.709 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:35.975 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:36.147 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:36.298 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:36.447 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:37.062 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:37.376 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:37.622 31218  4273 I godot   : [full-route] DAY 13 period=0 flow=day13 scene=vm_EventOmeza01
+12-05 17:36:37.653 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:37.708 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:37.926 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:38.113 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:38.368 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:39.192 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:39.252 31218  4273 I godot   : [full-route] PASS 选项卡存在第 2 项
+12-05 17:36:40.558 31218  4273 I godot   : [full-route] PASS 选项卡存在第 2 项
+12-05 17:36:40.749 31218  4273 I godot   : [full-route] DAY 14 period=0 flow=day14 scene=vm_EventOmeza02
+12-05 17:36:40.793 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:40.820 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:41.432 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:41.571 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:41.895 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:42.061 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:43.354 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 自然路线在 2222 步内到达第 14 天结束
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 结束状态停在第 14 天
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS Day14 只记录预期尾声 165_end6（实际 ["165_end6"]）
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 结局回顾记录 165_end6
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS Day14 结束卡标题为 尾声 6
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 第 14 天结束后清除 flow 状态
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 结束位置指向 Day14 日程
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 两次中途冷启动均已执行
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 实际到达第 1 天
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 实际到达第 2 天
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 实际到达第 3 天
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 实际到达第 4 天
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 实际到达第 5 天
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 实际到达第 6 天
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 实际到达第 7 天
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 实际到达第 8 天
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 实际到达第 9 天
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 实际到达第 10 天
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 实际到达第 11 天
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 实际到达第 12 天
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 实际到达第 13 天
+12-05 17:36:44.214 31218  4273 I godot   : [full-route] PASS 实际到达第 14 天
+12-05 17:36:44.215 31218  4273 I godot   : [full-route] PASS 显示结束卡时自动档已记录本次尾声
+12-05 17:36:44.216 31218  4273 I godot   : [full-route] PASS 结束卡切后台保留通关存档
+12-05 17:36:44.216 31218  4273 I godot   : [full-route] PASS 结束卡的保存返回按钮可见
+12-05 17:36:45.007 31218  4273 I godot   : [full-route] PASS 通关后标题提供继续游戏
+12-05 17:36:45.008 31218  4273 I godot   : [full-route] PASS 标题仍持有完整的通关自动档
+12-05 17:36:46.053 31218  4273 I godot   : [full-route] PASS 继续游戏进入游戏画面
+12-05 17:36:46.054 31218  4273 I godot   : [full-route] PASS 继续游戏直接显示同一尾声
+12-05 17:36:46.054 31218  4273 I godot   : [full-route] PASS 恢复尾声不重跑事件、不重复结算奖励
+12-05 17:36:46.071 31218  4273 I godot   : [full-route] summary days=14 says=2119 choices=95 minigames=5 cold_starts=2
+12-05 17:36:46.071 31218  4273 I godot   : [full-route] checks=153 failures=0
+12-05 17:36:46.071 31218  4273 I godot   : [device-routes] END case=end6 checks=153 failures=0
+12-05 17:36:46.101 31218  4273 I godot   : [device-routes] BEGIN case=end8 ending=167_end8
+12-05 17:36:46.101 31218  4273 I godot   : [full-route] PASS 自动加载 GameState/SceneData/SaveSystem
+12-05 17:36:47.308 31218  4273 I godot   : [full-route] PASS 标题显示开始/继续游戏
+12-05 17:36:47.308 31218  4273 I godot   : [full-route] PASS 标题提供新建记录入口
+12-05 17:36:47.588 31218  4273 I godot   : [full-route] PASS 新建记录后进入真实 game.tscn
+12-05 17:36:47.738 31218  4273 I godot   : [full-route] PASS OP 后进入序章
+12-05 17:36:53.534 31218  4273 I godot   : [full-route] PASS 序章跳转启动 Day1 DayFlow
+12-05 17:36:53.534 31218  4273 I godot   : [full-route] PASS Day1 首个事件为 Event000
+12-05 17:36:53.534 31218  4273 I godot   : [full-route] DAY 1 period=0 flow=day01 scene=vm_Event000
+12-05 17:36:55.634 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:57.600 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:58.252 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:58.544 31218  4273 I godot   : [full-route] DAY 2 period=0 flow=day02 scene=vm_Event300
+12-05 17:36:59.141 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:36:59.179 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:00.334 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:01.217 31218  4273 I godot   : [full-route] DAY 3 period=0 flow=day03 scene=vm_EventOmeza05
+12-05 17:37:01.227 31218  4273 I godot   : [full-route] PASS 第 3 天事件 vm_EventOmeza05 推进到节点 6
+12-05 17:37:01.237 31218  4273 I godot   : [full-route] PASS 第 3 天自动档保存事件 vm_EventOmeza05 节点 6
+12-05 17:37:01.237 31218  4273 I godot   : [full-route] PASS 第 3 天自动档保存 day_name
+12-05 17:37:01.407 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动标题显示继续游戏
+12-05 17:37:01.722 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复到 vm_EventOmeza05 节点 6
+12-05 17:37:01.722 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复 DayFlow
+12-05 17:37:01.722 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复 day_name
+12-05 17:37:01.722 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复日期
+12-05 17:37:01.864 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:01.896 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:02.463 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:02.930 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:03.061 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:03.229 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:03.492 31218  4273 I godot   : [full-route] DAY 4 period=0 flow=day04 scene=vm_EventOmeza01
+12-05 17:37:03.541 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:03.567 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:04.338 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:04.496 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:04.681 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:05.216 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:05.541 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:05.755 31218  4273 I godot   : [full-route] DAY 5 period=0 flow=day05 scene=vm_EventOmeza02
+12-05 17:37:05.799 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:05.825 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:06.053 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:06.274 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:06.419 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:06.595 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:07.668 31218  4273 I godot   : [full-route] DAY 6 period=0 flow=day06 scene=vm_EventOmeza03
+12-05 17:37:07.748 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:07.779 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:07.935 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:08.128 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:08.406 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:08.736 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:08.990 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:09.273 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:09.346 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:09.921 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:10.377 31218  4273 I godot   : [full-route] DAY 7 period=0 flow=day07 scene=vm_EventOmeza04
+12-05 17:37:10.490 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:10.515 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:11.365 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:11.992 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:12.060 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:12.724 31218  4273 I godot   : [full-route] DAY 8 period=0 flow=day08 scene=vm_EventOmeza01
+12-05 17:37:12.746 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:12.765 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:13.312 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:37:13.415 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:14.098 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:37:14.222 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:14.735 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:37:14.927 31218  4273 I godot   : [full-route] DAY 9 period=0 flow=day09 scene=vm_EventOmeza02
+12-05 17:37:14.981 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:15.008 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:15.317 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:15.490 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:15.921 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:16.701 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:17.315 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:37:17.395 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:17.686 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:17.993 31218  4273 I godot   : [full-route] DAY 10 period=0 flow=day10 scene=vm_EventOmeza03
+12-05 17:37:17.998 31218  4273 I godot   : [full-route] PASS 第 10 天事件 vm_EventOmeza03 推进到节点 5
+12-05 17:37:18.010 31218  4273 I godot   : [full-route] PASS 第 10 天自动档保存事件 vm_EventOmeza03 节点 5
+12-05 17:37:18.010 31218  4273 I godot   : [full-route] PASS 第 10 天自动档保存 day_name
+12-05 17:37:18.197 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动标题显示继续游戏
+12-05 17:37:18.537 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复到 vm_EventOmeza03 节点 5
+12-05 17:37:18.537 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复 DayFlow
+12-05 17:37:18.537 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复 day_name
+12-05 17:37:18.538 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复日期
+12-05 17:37:18.631 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:18.659 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:18.924 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:18.994 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:19.169 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:19.338 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:19.474 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:37:19.800 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:20.040 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:20.213 31218  4273 I godot   : [full-route] DAY 11 period=0 flow=day11 scene=vm_EventOmeza04
+12-05 17:37:20.332 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:20.356 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:20.517 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:20.706 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:37:21.600 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:21.698 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:22.206 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:22.313 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:22.592 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:22.755 31218  4273 I godot   : [full-route] DAY 12 period=0 flow=day12 scene=vm_EventOmeza01
+12-05 17:37:22.779 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:22.802 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:23.119 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:23.211 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:23.675 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:23.796 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:23.959 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:24.086 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:24.611 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:24.925 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:25.158 31218  4273 I godot   : [full-route] DAY 13 period=0 flow=day13 scene=vm_EventOmeza01
+12-05 17:37:25.206 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:25.238 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:25.437 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:25.610 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:25.832 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:26.650 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:26.702 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:27.322 31218  4273 I godot   : [full-route] DAY 14 period=0 flow=day14 scene=vm_EventOmeza02
+12-05 17:37:27.361 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:27.389 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:27.720 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:27.861 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:28.149 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:28.252 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:29.538 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 自然路线在 2136 步内到达第 14 天结束
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 结束状态停在第 14 天
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS Day14 只记录预期尾声 167_end8（实际 ["167_end8"]）
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 结局回顾记录 167_end8
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS Day14 结束卡标题为 尾声 8
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 第 14 天结束后清除 flow 状态
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 结束位置指向 Day14 日程
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 两次中途冷启动均已执行
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 实际到达第 1 天
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 实际到达第 2 天
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 实际到达第 3 天
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 实际到达第 4 天
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 实际到达第 5 天
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 实际到达第 6 天
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 实际到达第 7 天
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 实际到达第 8 天
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 实际到达第 9 天
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 实际到达第 10 天
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 实际到达第 11 天
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 实际到达第 12 天
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 实际到达第 13 天
+12-05 17:37:30.156 31218  4273 I godot   : [full-route] PASS 实际到达第 14 天
+12-05 17:37:30.157 31218  4273 I godot   : [full-route] PASS 显示结束卡时自动档已记录本次尾声
+12-05 17:37:30.158 31218  4273 I godot   : [full-route] PASS 结束卡切后台保留通关存档
+12-05 17:37:30.158 31218  4273 I godot   : [full-route] PASS 结束卡的保存返回按钮可见
+12-05 17:37:31.328 31218  4273 I godot   : [full-route] PASS 通关后标题提供继续游戏
+12-05 17:37:31.329 31218  4273 I godot   : [full-route] PASS 标题仍持有完整的通关自动档
+12-05 17:37:32.504 31218  4273 I godot   : [full-route] PASS 继续游戏进入游戏画面
+12-05 17:37:32.505 31218  4273 I godot   : [full-route] PASS 继续游戏直接显示同一尾声
+12-05 17:37:32.505 31218  4273 I godot   : [full-route] PASS 恢复尾声不重跑事件、不重复结算奖励
+12-05 17:37:32.505 31218  4273 I godot   : [full-route] summary days=14 says=2035 choices=94 minigames=4 cold_starts=2
+12-05 17:37:32.505 31218  4273 I godot   : [full-route] checks=151 failures=0
+12-05 17:37:32.505 31218  4273 I godot   : [device-routes] END case=end8 checks=151 failures=0
+12-05 17:37:32.535 31218  4273 I godot   : [device-routes] BEGIN case=end10 ending=169_end10
+12-05 17:37:32.535 31218  4273 I godot   : [full-route] PASS 自动加载 GameState/SceneData/SaveSystem
+12-05 17:37:33.864 31218  4273 I godot   : [full-route] PASS 标题显示开始/继续游戏
+12-05 17:37:33.865 31218  4273 I godot   : [full-route] PASS 标题提供新建记录入口
+12-05 17:37:34.213 31218  4273 I godot   : [full-route] PASS 新建记录后进入真实 game.tscn
+12-05 17:37:34.373 31218  4273 I godot   : [full-route] PASS OP 后进入序章
+12-05 17:37:40.105 31218  4273 I godot   : [full-route] PASS 序章跳转启动 Day1 DayFlow
+12-05 17:37:40.105 31218  4273 I godot   : [full-route] PASS Day1 首个事件为 Event000
+12-05 17:37:40.105 31218  4273 I godot   : [full-route] DAY 1 period=0 flow=day01 scene=vm_Event000
+12-05 17:37:42.218 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:44.221 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:44.874 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:37:45.159 31218  4273 I godot   : [full-route] DAY 2 period=0 flow=day02 scene=vm_Event300
+12-05 17:37:45.763 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:45.814 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:46.932 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:47.812 31218  4273 I godot   : [full-route] DAY 3 period=0 flow=day03 scene=vm_EventOmeza05
+12-05 17:37:47.822 31218  4273 I godot   : [full-route] PASS 第 3 天事件 vm_EventOmeza05 推进到节点 6
+12-05 17:37:47.833 31218  4273 I godot   : [full-route] PASS 第 3 天自动档保存事件 vm_EventOmeza05 节点 6
+12-05 17:37:47.833 31218  4273 I godot   : [full-route] PASS 第 3 天自动档保存 day_name
+12-05 17:37:48.011 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动标题显示继续游戏
+12-05 17:37:48.334 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复到 vm_EventOmeza05 节点 6
+12-05 17:37:48.334 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复 DayFlow
+12-05 17:37:48.334 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复 day_name
+12-05 17:37:48.334 31218  4273 I godot   : [full-route] PASS 第 3 天冷启动恢复日期
+12-05 17:37:48.476 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:48.510 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:49.045 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:49.529 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:49.664 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:49.830 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:50.096 31218  4273 I godot   : [full-route] DAY 4 period=0 flow=day04 scene=vm_EventOmeza01
+12-05 17:37:50.142 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:50.166 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:50.933 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:51.099 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:51.285 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:37:52.122 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:52.455 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:52.657 31218  4273 I godot   : [full-route] DAY 5 period=0 flow=day05 scene=vm_EventOmeza02
+12-05 17:37:52.716 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:52.744 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:52.968 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:53.214 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:53.353 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:53.533 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:54.623 31218  4273 I godot   : [full-route] DAY 6 period=0 flow=day06 scene=vm_EventOmeza03
+12-05 17:37:54.707 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:54.732 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:54.889 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:55.085 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:55.352 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:55.683 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:55.953 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:56.236 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:56.296 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:56.847 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:57.326 31218  4273 I godot   : [full-route] DAY 7 period=0 flow=day07 scene=vm_EventOmeza04
+12-05 17:37:57.445 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:57.472 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:58.330 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:58.943 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:59.011 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:59.662 31218  4273 I godot   : [full-route] DAY 8 period=0 flow=day08 scene=vm_EventOmeza01
+12-05 17:37:59.688 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:37:59.712 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:00.197 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:38:00.285 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:00.891 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:38:01.004 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:01.622 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:38:01.822 31218  4273 I godot   : [full-route] DAY 9 period=0 flow=day09 scene=vm_EventOmeza02
+12-05 17:38:01.874 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:01.901 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:02.222 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:02.397 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:02.813 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:38:03.605 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:38:04.190 31218  4273 I godot   : [full-route] PASS 小游戏真实引擎完成 16/16
+12-05 17:38:04.307 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:04.556 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:38:04.854 31218  4273 I godot   : [full-route] DAY 10 period=0 flow=day10 scene=vm_EventOmeza03
+12-05 17:38:04.860 31218  4273 I godot   : [full-route] PASS 第 10 天事件 vm_EventOmeza03 推进到节点 5
+12-05 17:38:04.871 31218  4273 I godot   : [full-route] PASS 第 10 天自动档保存事件 vm_EventOmeza03 节点 5
+12-05 17:38:04.871 31218  4273 I godot   : [full-route] PASS 第 10 天自动档保存 day_name
+12-05 17:38:05.033 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动标题显示继续游戏
+12-05 17:38:05.343 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复到 vm_EventOmeza03 节点 5
+12-05 17:38:05.343 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复 DayFlow
+12-05 17:38:05.343 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复 day_name
+12-05 17:38:05.343 31218  4273 I godot   : [full-route] PASS 第 10 天冷启动恢复日期
+12-05 17:38:05.433 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:05.468 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:05.737 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:05.797 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:05.975 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:06.158 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:06.296 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:06.618 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:06.859 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:07.033 31218  4273 I godot   : [full-route] DAY 11 period=0 flow=day11 scene=vm_EventOmeza04
+12-05 17:38:07.147 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:07.177 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:07.334 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:07.534 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:08.321 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:08.419 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:08.915 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:38:09.045 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:09.319 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:09.495 31218  4273 I godot   : [full-route] DAY 12 period=0 flow=day12 scene=vm_EventOmeza01
+12-05 17:38:09.520 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:09.542 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:09.855 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:09.948 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:10.405 31218  4273 I godot   : [full-route] PASS 选项卡存在第 2 项
+12-05 17:38:10.521 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:10.687 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:10.812 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:11.326 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:11.632 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:38:11.863 31218  4273 I godot   : [full-route] DAY 13 period=0 flow=day13 scene=vm_EventOmeza01
+12-05 17:38:11.897 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:11.917 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:12.127 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:12.301 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:12.517 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:38:13.316 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:13.370 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:14.015 31218  4273 I godot   : [full-route] DAY 14 period=0 flow=day14 scene=vm_EventOmeza02
+12-05 17:38:14.054 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:14.092 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:14.407 31218  4273 I godot   : [full-route] PASS 选项卡存在第 1 项
+12-05 17:38:14.538 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:14.814 31218  4273 I godot   : [full-route] PASS 选项卡存在第 2 项
+12-05 17:38:14.882 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:16.142 31218  4273 I godot   : [full-route] PASS 选项卡存在第 0 项
+12-05 17:38:16.783 31218  4273 I godot   : [full-route] PASS 自然路线在 2119 步内到达第 14 天结束
+12-05 17:38:16.783 31218  4273 I godot   : [full-route] PASS 结束状态停在第 14 天
+12-05 17:38:16.783 31218  4273 I godot   : [full-route] PASS Day14 只记录预期尾声 169_end10（实际 ["169_end10"]）
+12-05 17:38:16.783 31218  4273 I godot   : [full-route] PASS 结局回顾记录 169_end10
+12-05 17:38:16.783 31218  4273 I godot   : [full-route] PASS Day14 结束卡标题为 尾声 10
+12-05 17:38:16.783 31218  4273 I godot   : [full-route] PASS 第 14 天结束后清除 flow 状态
+12-05 17:38:16.783 31218  4273 I godot   : [full-route] PASS 结束位置指向 Day14 日程
+12-05 17:38:16.783 31218  4273 I godot   : [full-route] PASS 两次中途冷启动均已执行
+12-05 17:38:16.783 31218  4273 I godot   : [full-route] PASS 实际到达第 1 天
+12-05 17:38:16.783 31218  4273 I godot   : [full-route] PASS 实际到达第 2 天
+12-05 17:38:16.783 31218  4273 I godot   : [full-route] PASS 实际到达第 3 天
+12-05 17:38:16.783 31218  4273 I godot   : [full-route] PASS 实际到达第 4 天
+12-05 17:38:16.783 31218  4273 I godot   : [full-route] PASS 实际到达第 5 天
+12-05 17:38:16.783 31218  4273 I godot   : [full-route] PASS 实际到达第 6 天
+12-05 17:38:16.783 31218  4273 I godot   : [full-route] PASS 实际到达第 7 天
+12-05 17:38:16.783 31218  4273 I godot   : [full-route] PASS 实际到达第 8 天
+12-05 17:38:16.783 31218  4273 I godot   : [full-route] PASS 实际到达第 9 天
+12-05 17:38:16.783 31218  4273 I godot   : [full-route] PASS 实际到达第 10 天
+12-05 17:38:16.783 31218  4273 I godot   : [full-route] PASS 实际到达第 11 天
+12-05 17:38:16.784 31218  4273 I godot   : [full-route] PASS 实际到达第 12 天
+12-05 17:38:16.784 31218  4273 I godot   : [full-route] PASS 实际到达第 13 天
+12-05 17:38:16.784 31218  4273 I godot   : [full-route] PASS 实际到达第 14 天
+12-05 17:38:16.784 31218  4273 I godot   : [full-route] PASS 显示结束卡时自动档已记录本次尾声
+12-05 17:38:16.785 31218  4273 I godot   : [full-route] PASS 结束卡切后台保留通关存档
+12-05 17:38:16.786 31218  4273 I godot   : [full-route] PASS 结束卡的保存返回按钮可见
+12-05 17:38:17.570 31218  4273 I godot   : [full-route] PASS 通关后标题提供继续游戏
+12-05 17:38:17.572 31218  4273 I godot   : [full-route] PASS 标题仍持有完整的通关自动档
+12-05 17:38:18.657 31218  4273 I godot   : [full-route] PASS 继续游戏进入游戏画面
+12-05 17:38:18.657 31218  4273 I godot   : [full-route] PASS 继续游戏直接显示同一尾声
+12-05 17:38:18.657 31218  4273 I godot   : [full-route] PASS 恢复尾声不重跑事件、不重复结算奖励
+12-05 17:38:18.664 31218  4273 I godot   : [full-route] summary days=14 says=2018 choices=94 minigames=4 cold_starts=2
+12-05 17:38:18.664 31218  4273 I godot   : [full-route] checks=151 failures=0
+12-05 17:38:18.664 31218  4273 I godot   : [device-routes] END case=end10 checks=151 failures=0
+12-05 17:38:18.702 31218  4273 I godot   : [device-routes] SUMMARY cases=6 failures=0

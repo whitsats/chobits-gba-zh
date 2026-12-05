@@ -15,6 +15,18 @@ const COLD_SPECS := [
 	{"day": 3, "node": 6},
 	{"day": 10, "node": 5},
 ]
+## Android QA 包用 `-- --all-cases` 在真机上连续跑六条真实路线；
+## 每个 case 的策略与 tools/qa/run_ending_routes.sh 保持一致。
+const DEVICE_CASES := [
+	{"name": "end7", "ending": "166_end7", "stat": "total"},
+	{"name": "end9", "ending": "168_end9", "stat": "intelligence", "cap": 5, "final": 0},
+	{"name": "end5", "ending": "164_end5", "stat": "min", "flow": "middle", "final": 1},
+	{"name": "end6", "ending": "165_end6", "stat": "total", "flow": "middle",
+		"day7_event044": true, "day7_event068": true,
+		"flow_first_day": 13, "flow_last_day": 13, "final": 1},
+	{"name": "end8", "ending": "167_end8", "stat": "intelligence", "cap": 5, "final": 1},
+	{"name": "end10", "ending": "169_end10", "min": "affection", "final": 0},
+]
 
 var _checks := 0
 var _failures := 0
@@ -37,10 +49,57 @@ var _days_seen: Dictionary = {}
 var _minigames := 0
 var _choices := 0
 var _says := 0
+var _multi := false
+var _case_index := 0
+var _case_failures := 0
 
 
 func _initialize() -> void:
-	_run.call_deferred()
+	_multi = "--all-cases" in OS.get_cmdline_user_args()
+	if _multi:
+		_run_cases.call_deferred()
+	else:
+		_run.call_deferred()
+
+
+func _run_cases() -> void:
+	for index in DEVICE_CASES.size():
+		_case_index = index
+		_checks = 0
+		_failures = 0
+		_flow_first_seen = false
+		_days_seen = {}
+		_minigames = 0
+		_choices = 0
+		_says = 0
+		var case: Dictionary = DEVICE_CASES[index]
+		print("[device-routes] BEGIN case=%s ending=%s" % [case["name"], case["ending"]])
+		await _run()
+		print("[device-routes] END case=%s checks=%d failures=%d" % [
+			case["name"], _checks, _failures])
+		_case_failures += _failures
+		if current_scene != null:
+			current_scene.queue_free()
+			current_scene = null
+		await _frames(3)
+	print("[device-routes] SUMMARY cases=%d failures=%d" % [DEVICE_CASES.size(), _case_failures])
+	quit(0 if _case_failures == 0 else 1)
+
+
+func _apply_case(case: Dictionary) -> void:
+	_expected_ending = str(case["ending"])
+	var registry = load("res://game/ending_registry.gd").new()
+	_expected_title = str(registry.entry(_expected_ending).get("title", ""))
+	_stat_target = str(case.get("stat", ""))
+	_min_target = str(case.get("min", ""))
+	_force_final = int(case.get("final", -1))
+	_cap_target = int(case.get("cap", -1))
+	_flow_target = str(case.get("flow", ""))
+	_flow_last_day = int(case.get("flow_last_day", -1))
+	_flow_first_day = int(case.get("flow_first_day", -1))
+	_flow_first_all_day = int(case.get("flow_first_all_day", -1))
+	_flow_day7_event068 = bool(case.get("day7_event068", false))
+	_flow_day7_event044 = bool(case.get("day7_event044", false))
 
 
 func _check(ok: bool, message: String) -> void:
@@ -66,21 +125,24 @@ func _run() -> void:
 		_finish()
 		return
 
-	_expected_ending = OS.get_environment("EXPECT_ENDING")
-	if _expected_ending.is_empty():
-		_expected_ending = "169_end10"
-	var registry = load("res://game/ending_registry.gd").new()
-	_expected_title = str(registry.entry(_expected_ending).get("title", ""))
-	_stat_target = OS.get_environment("CASE_STAT")
-	_min_target = OS.get_environment("CASE_MIN")
-	_force_final = int(OS.get_environment("CASE_FINAL")) if OS.get_environment("CASE_FINAL").is_valid_int() else -1
-	_cap_target = int(OS.get_environment("CASE_CAP")) if OS.get_environment("CASE_CAP").is_valid_int() else -1
-	_flow_target = OS.get_environment("CASE_FLOW")
-	_flow_last_day = int(OS.get_environment("CASE_FLOW_LAST_DAY")) if OS.get_environment("CASE_FLOW_LAST_DAY").is_valid_int() else -1
-	_flow_first_day = int(OS.get_environment("CASE_FLOW_FIRST_DAY")) if OS.get_environment("CASE_FLOW_FIRST_DAY").is_valid_int() else -1
-	_flow_first_all_day = int(OS.get_environment("CASE_FLOW_FIRST_ALL_DAY")) if OS.get_environment("CASE_FLOW_FIRST_ALL_DAY").is_valid_int() else -1
-	_flow_day7_event068 = OS.get_environment("CASE_FLOW_DAY7_EVENT068") == "1"
-	_flow_day7_event044 = OS.get_environment("CASE_FLOW_DAY7_EVENT044") == "1"
+	if _multi:
+		_apply_case(DEVICE_CASES[_case_index])
+	else:
+		_expected_ending = OS.get_environment("EXPECT_ENDING")
+		if _expected_ending.is_empty():
+			_expected_ending = "169_end10"
+		var registry = load("res://game/ending_registry.gd").new()
+		_expected_title = str(registry.entry(_expected_ending).get("title", ""))
+		_stat_target = OS.get_environment("CASE_STAT")
+		_min_target = OS.get_environment("CASE_MIN")
+		_force_final = int(OS.get_environment("CASE_FINAL")) if OS.get_environment("CASE_FINAL").is_valid_int() else -1
+		_cap_target = int(OS.get_environment("CASE_CAP")) if OS.get_environment("CASE_CAP").is_valid_int() else -1
+		_flow_target = OS.get_environment("CASE_FLOW")
+		_flow_last_day = int(OS.get_environment("CASE_FLOW_LAST_DAY")) if OS.get_environment("CASE_FLOW_LAST_DAY").is_valid_int() else -1
+		_flow_first_day = int(OS.get_environment("CASE_FLOW_FIRST_DAY")) if OS.get_environment("CASE_FLOW_FIRST_DAY").is_valid_int() else -1
+		_flow_first_all_day = int(OS.get_environment("CASE_FLOW_FIRST_ALL_DAY")) if OS.get_environment("CASE_FLOW_FIRST_ALL_DAY").is_valid_int() else -1
+		_flow_day7_event068 = OS.get_environment("CASE_FLOW_DAY7_EVENT068") == "1"
+		_flow_day7_event044 = OS.get_environment("CASE_FLOW_DAY7_EVENT044") == "1"
 
 	var shell: Control = load("res://touch_shell.tscn").instantiate()
 	root.add_child(shell)
@@ -468,4 +530,6 @@ func _finish() -> void:
 		print("FULL_ROUTE_OK")
 	else:
 		print("FULL_ROUTE_FAILED")
+	if _multi:
+		return
 	quit(0 if _failures == 0 else 1)

@@ -8,12 +8,12 @@
 - 行动地图已换成 ROM 直采底图 `01_ui_screens/town_action_map`，九个地点锚点在 `port/data/action_map_layout.json` 中成对配置，`source` 字段记录底图 BG/OAM 与坐标表地址。严格检查已通过：`custom=true`、`missing={}`、`views_without_all_anchors=0`（75 处行动地图、45 种组合、450 个布局用例、0 失败）。
 - 地点有两个等价入口：玫瑰色**图钉本体**（`action_map.gd` 的 `PIN_HIT_RADIUS = 40` 画布单位，约 45 物理像素半径；取最近图钉并复用该地点按钮的 `pressed`）和旁边的**文字标签**。两者提交同一日程分支，地图空白处不选地点。
 - 本轮打磨已进入本构建：首屏（标题→OP 交接）、背景切换、BGM 切换、地图（描边/压暗/图钉/日期胶囊）与暂停菜单、鉴赏、声音测试；声音测试详情曲名与 `audio_manifest.json` 一一对应（63 条 `id`/`name` 配对断言）。文档与 `port/build` 已按最终包对齐，`SHA256SUMS` 校验通过。
-- 安装包：`port/build/touch-shell-debug.apk`（117,699,358 B，2026-12-05 12:00 由最终源码重导出，SHA256 `6d9412beb10520c28285707eaedd55a2d5bbecd67b6334e72cb07e8e3f4fb24d`；本包包含 DrawFace 表情显示、Select 回退清除、背景/服装 index 映射）+ `port/build/chobits_assets.pck`（658,355,112 B，与当前 `port/assets` 逐文件对齐）。设备 24069RA21C（Android 16，1220×2712）已安装同一 SHA 的 APK，设备端 PCK SHA256 也与本地产物一致；已完成首屏→新建记录→OP→序章→推进→存档→冷启动续档，并做 10 分钟自动推进 soak。用户本人另在手机上手动完成尾声 5–10 六条结局的完整路线并通过（按用户说明，非载入通关档）；代理用六条通关自动档做的 6/6 结局卡补验只覆盖通关档恢复，不冒充完整路线（详见最终证据日志）。
+- 安装包：`port/build/touch-shell-debug.apk`（117,699,358 B，2026-12-05 12:00 由最终源码重导出，SHA256 `6d9412beb10520c28285707eaedd55a2d5bbecd67b6334e72cb07e8e3f4fb24d`；本包包含 DrawFace 表情显示、Select 回退清除、背景/服装 index 映射）+ `port/build/chobits_assets.pck`（658,355,112 B，与当前 `port/assets` 逐文件对齐）。设备 24069RA21C（Android 16，1220×2712）已安装同一 SHA 的 APK，设备端 PCK SHA256 也与本地产物一致；已完成首屏→新建记录→OP→序章→推进→存档→冷启动续档，并做 10 分钟自动推进 soak。用户本人另在手机上手动完成尾声 5–10 六条结局的完整路线并通过（按用户说明，非载入通关档）；代理也在真机上用 QA 探针自动跑完六条完整路线（`SUMMARY cases=6 failures=0`，但驱动真实接口而非手点）；代理另做的 6/6 通关档补验只覆盖结局卡恢复。三种验收分开记录（详见最终证据日志）。
 - 证据：最终树全量验证见 [final_tree_2026-12-05.log](../../docs/quality/evidence/final_tree_2026-12-05.log)，更早的 19 套无头回归见 [final_suite_2026-12-05.log](../../docs/quality/evidence/final_suite_2026-12-05.log)；本轮真机截图见 `.tmp/device/04_unlocked.png`（标题）、`05_new_record.png`（新建记录）、`07_op.png`（OP）、`08_vn.png`（序章立绘/对白）、`12_resume.png`（续档）、`13_cold_resume.png`（冷启动续档）。
 
 ## 剩余工作
 
-1. 真机首屏→新建记录→OP→序章→推进→存档→冷启动续档→Day1 下午地图/事件与 10 分钟自动推进由代理验收；尾声 5–10 六条结局由用户在手机上手动完成完整路线并通过。代理未逐日旁观用户路线；Day1–Day14 的逐日回归仍以 PC 真实控制器路线为证据。
+1. 真机首屏→新建记录→OP→序章→推进→存档→冷启动续档→Day1 下午地图/事件与 10 分钟自动推进由代理验收；尾声 5–10 六条结局由用户在手机上手动完成完整路线并通过；代理另用 QA 探针在真机自动跑完六条完整路线（6/0，非手点）作为补充。代理未逐日旁观用户路线；Day1–Day14 的逐日回归仍以 PC 真实控制器路线为证据。
 2. 可选：用原版 GBA 实拍复核建筑与地名对应关系（坐标已从 ROM 直接解出，此步只做人工看图确认）。
 3. 仅剩语义/资料缺口：CG 鉴赏的原版收藏 ID；建筑与地名对应仍需原版实拍人工复核。`SelectDay` 回退、`DrawFace`/背景/服装 index 已在 2026-12-05 收掉（详见 README「已知边界」）。
 
