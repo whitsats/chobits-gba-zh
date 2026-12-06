@@ -3,7 +3,7 @@
 默认入口 `touch_shell.tscn`，安卓与桌面共用；桌面用 Esc 逐级返回。
 
 当前状态、安装包指纹与真机验收清单见 [GBA 移植交接](../docs/plans/gba-port-handoff.md)；
-最终树的全量验证（19 个登记套件 + 2 个端到端探针、打包与数据校验）见 `docs/quality/evidence/final_tree_2026-12-05.log`；19 个无头套件的历史记录见 `docs/quality/evidence/final_suite_2026-12-05.log`。
+最终树的全量验证（19 个登记套件 + 2 个端到端探针、打包与数据校验）见 `docs/quality/evidence/final_tree_2026-12-05.log`；19 个无头套件的历史记录见 `docs/quality/evidence/final_suite_2026-12-05.log`；存档补写与返回键修复的复验见 `docs/quality/evidence/current_checks_2026-12-06.log`。
 
 ## 当前产物（`port/build/`）
 
@@ -49,6 +49,8 @@ Godot_v4.7.2-stable_win64_console.exe --headless --audio-driver Dummy --fixed-fp
   声音测试（63 条真实音频，19 BGM / 24 SE / 20 VOICE）。
 - 暂停菜单八项：继续、推进时段、商店、换装、结局回顾、写入自动存档、手动存档、返回标题。
   地图、VN、小游戏都能打开，关闭后回到原场景并重新打开暂停菜单。
+- Android 返回键与桌面 Esc 走同一套逐级返回：先关商店/换装等活动界面并回到暂停页，再继续原有地图或对白；
+  日期卡和履历也按此顺序收起。活动界面打开时 Enter/空格不再推进剧情。
 - 日程：`GameState.advance_period()` 上午→下午→晚上→次日，跨天与存档同一次 checkpoint 落盘；
   第 14 天晚上返回 `ERR_UNAVAILABLE` 不越界。
 - 商店/换装（`shop_catalog.gd` + `shop_items.json`，明确是移植层合成商品）：购买、扣款、加服装一次写档，
@@ -57,7 +59,7 @@ Godot_v4.7.2-stable_win64_console.exe --headless --audio-driver Dummy --fixed-fp
   事件交给 `vn_screen.gd` 播放，播到 `end` 回到日程；进度写在 `GameState.flow`，冷启动可从中断块继续。
 - 结局：`ending_registry.gd` 读 10 个原版 `02_end` 槽位；解锁条件取 `event_vm.json` 的 10 个 END 块（`0x36` call），
   由 `EventRunner.vm_condition_met()` 求值并标 `condition_status=vm_decoded`，`endings.json` 只保留资源槽位。
-- 结局/CG 解锁由 `unlock_profile.gd` 存在 `user://ending_profile.json`：跨新档保留；首次启动扫描自动档和 3 个手动档，全部读完才单次写全局档；主档损坏时回退 `.bak`。
+- 结局/CG 跨周目解锁存在 `user://ending_profile.json`。每次启动扫描自动档和 3 个手动档，补回已写入槽位但尚未写入全局档的解锁。槽位和全局档的主文件损坏时都尝试读取 `.bak`。如果全局档写入失败，下次覆盖自动档前会先重试。
 - 事件规则：`event_runner.gd` 供 VN、地图与日程共用，支持 `flag`/`not_flag`/`day`/`period`/`stat`/`all`/`any`/`not`
   以及 VM 条件（`flag`/`stat`/`const`/`0x36` call）；效果走 `apply_effects()`（`stat`/`money`/`flag`），
   `once` 令牌先写自动档再发奖，读档重放不二次入账。
@@ -125,7 +127,7 @@ Godot=local/dl/Godot_v4.7.2-stable_win64_console.exe
 $Godot --headless --path port res://tests/asset_checks.tscn            # 74
 $Godot --headless --audio-driver Dummy --path port res://tests/audio_op_checks.tscn   # 94
 $Godot --headless --path port res://tests/day_flow_checks.tscn         # 50
-$Godot --headless --fixed-fps 60 --path port res://tests/ending_gallery_checks.tscn   # 64
+$Godot --headless --fixed-fps 60 --path port res://tests/ending_gallery_checks.tscn   # 74
 $Godot --headless --fixed-fps 60 --path port res://tests/event_rules_checks.tscn      # 106
 $Godot --headless --path port res://tests/minigame_checks.tscn         # 175
 $Godot --headless --path port res://tests/scene_checks.tscn            # 17734
@@ -134,7 +136,7 @@ $Godot --headless --fixed-fps 60 --path port res://tests/save_recovery_checks.ts
 $Godot --headless --fixed-fps 60 --path port res://tests/schedule_checks.tscn         # 47
 $Godot --headless --fixed-fps 60 --path port res://tests/shop_wardrobe_checks.tscn    # 36
 $Godot --headless --audio-driver Dummy --path port res://tests/startup_checks.tscn    # 43
-$Godot --headless --path port res://tests/vn_click_checks.tscn         # 82
+$Godot --headless --path port res://tests/vn_click_checks.tscn         # 85
 $Godot --headless --path port res://tests/pack_checks.tscn -- build/chobits_assets.pck  # 23
 $Godot --headless --path port res://verify/gallery_checks.tscn         # 170
 $Godot --headless --path port res://verify/sound_room_checks.tscn      # 112
@@ -226,6 +228,16 @@ cd port/build && sha256sum touch-shell-debug.apk chobits_assets.pck > SHA256SUMS
   编辑器与无头测试不受影响；否则依次查 `res://`、`user://`、可执行文件旁、
   `/sdcard/Android/data/<包名>/files/`、`/sdcard/`、`/sdcard/Download/`。
   想证明「只靠包能跑」，把 `assets/hd`、`assets/base` 临时移出工程目录后再跑 `pack_checks`。
+
+### Android 六路线 QA 包
+
+在独立工程副本中使用 `Android` 导出配置，将 `package/unique_name` 设为 `com.chobits.port.routeqa`，
+从 `exclude_filter` 移除 `verify/*`，并将 `command_line/extra_args` 设为 `-- --all-cases`。
+将副本的 `project.godot` 中 `run/main_scene` 设为 `res://verify/device_routes.tscn`，按上述命令将 APK
+导出到 `build/touch-shell-routeqa-debug.apk`。安装 QA 包，将同一份 `chobits_assets.pck` 推到
+`/sdcard/Android/data/com.chobits.port.routeqa/files/`，启动后用 `adb logcat` 查看 `[device-routes]` 日志。
+测试会反复开新档。Android 跑测入口在启动用例前检查 QA 包的内部存档目录。日常游玩的 APK 使用
+`com.chobits.port.shell`，导出配置继续排除 `verify/*`。
 
 ## 全屏与刘海
 

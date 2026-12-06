@@ -8,7 +8,6 @@ const BASE_ROOT := "res://assets/base"
 const MANIFEST_PATH := "res://assets/manifest.json"
 ## APK 与贴图分离（同父项目 port 的「壳 + 离线资源包」）：贴图全部在独立 PCK 里。
 const PACK_FILE := "chobits_assets.pck"
-const ANDROID_PACKAGE := "com.chobits.port.shell"
 const SETTINGS_PATH := "user://asset_preferences.cfg"
 const BUST_OUTFIT_CATEGORY := "04_chii_bust_rgba"
 const BUST_PART_CATEGORY := "04_chii_bust_parts_rgba"
@@ -39,7 +38,7 @@ func pack_state() -> String:
 
 
 ## 幂等：工程目录/APK 内已有贴图时不动；否则依次尝试各处的 chobits_assets.pck。
-## Android 外部私有目录可用 `adb push <pck> /sdcard/Android/data/%s/files/` 直推。
+## Android 外部私有目录可用 `adb push <pck> /sdcard/Android/data/<包名>/files/` 直推。
 static func mount_asset_pack() -> String:
 	if not _pack_state.is_empty():
 		return _pack_state
@@ -52,7 +51,9 @@ static func mount_asset_pack() -> String:
 		OS.get_executable_path().get_base_dir().path_join(PACK_FILE),
 	])
 	if OS.has_feature("android"):
-		candidates.append("/storage/emulated/0/Android/data/%s/files/%s" % [ANDROID_PACKAGE, PACK_FILE])
+		# 内部目录为 <包名>/files。用当前包名定位外部资源，QA 与正式包各自读取。
+		var package_name := OS.get_user_data_dir().get_base_dir().get_file()
+		candidates.append("/sdcard/Android/data/%s/files/%s" % [package_name, PACK_FILE])
 		candidates.append("/sdcard/" + PACK_FILE)
 		candidates.append("/sdcard/Download/" + PACK_FILE)
 	for path in candidates:

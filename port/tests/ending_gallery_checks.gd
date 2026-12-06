@@ -31,6 +31,7 @@ func _check(ok: bool, message: String) -> void:
 func _run() -> void:
 	UnlockProfile.reset()
 	await _check_legacy_merge()
+	_check_profile_write_recovery()
 	UnlockProfile.reset()
 	_check(GameState.create_session("结局测试") == OK, "建立测试记录")
 	var registry = ENDING_REGISTRY.new()
@@ -200,7 +201,8 @@ func _check_legacy_merge() -> void:
 	DirAccess.copy_absolute(
 		ProjectSettings.globalize_path(primary), ProjectSettings.globalize_path(valid_copy))
 	var broken := backed_up.duplicate(true)
-	broken["version"] = 99
+	broken["day"] = 99
+	broken["endings"] = PackedStringArray(["169_end10"])
 	_check(SaveSystem.write_slot(3, broken) == OK, "写入结构损坏的主档")
 	# SaveSystem 正常提交会清掉旧 .bak；这里在损坏主档之后放回有效备份，模拟中断遗留。
 	if FileAccess.file_exists(backup):
@@ -224,6 +226,23 @@ func _check_legacy_merge() -> void:
 	DirAccess.remove_absolute(pending_dir)
 	_check(UnlockProfile.migrate_from_saves() == OK, "清理中断残留后迁移成功")
 	_check(UnlockProfile.has_ending("167_end8"), "重试迁移保留备份来源结局")
+
+
+func _check_profile_write_recovery() -> void:
+	_check(GameState.create_session("写盘中断前的记录") == OK, "为全局档写入失败建立自动档")
+	var ending := "168_end9"
+	var temp_dir := ProjectSettings.globalize_path(UnlockProfile.PROFILE_PATH + ".tmp")
+	_check(DirAccess.make_dir_absolute(temp_dir) == OK, "阻塞全局档写入")
+	_check(not GameState.unlock_ending(ending), "全局档写入失败会报告给调用方")
+	var saved := GameState.read_slot(SaveSystem.AUTO_SLOT)
+	_check(saved.get("endings", PackedStringArray()).has(ending), "写入失败后，自动档仍保有新解锁")
+	_check(GameState.create_session("新记录") != OK, "待补写的全局档阻止开新档")
+	_check(GameState.read_slot(SaveSystem.AUTO_SLOT) == saved, "开新档失败后，原自动档仍可读取")
+	_check(DirAccess.remove_absolute(temp_dir) == OK, "解除全局档写入阻塞")
+	_check(UnlockProfile.recover_from_saves() == OK and UnlockProfile.has_ending(ending),
+		"模拟重启后从自动档恢复尚未写入全局档的结局")
+	_check(GameState.create_session("新记录") == OK, "恢复后可以开新档")
+	_check(UnlockProfile.load_profile() and UnlockProfile.has_ending(ending), "新档覆盖后，磁盘全局档仍保有结局")
 
 
 func _check_ending_entry_points() -> void:

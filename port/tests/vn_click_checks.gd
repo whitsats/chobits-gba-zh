@@ -135,8 +135,29 @@ func _run() -> void:
 		"日期胶囊不拦截输入")
 
 	await _check_reading_experience()
+	_check_activity_back()
 	_vp.queue_free()
 	await _frames(2)
+
+
+func _check_activity_back() -> void:
+	_vn.present_flow_choice("行动地图 · 第 7 天 · 下午", [
+		{"text": "公园", "location_id": "kouenn", "flow_point": 1, "vm_arg1": 1},
+	])
+	_vn._toggle_pause()
+	_vn._pause_overlay.shop_requested.emit()
+	_check(_vn._activity_open and _vn._shop.visible and _vn._paused and not _vn._action_map.visible,
+		"在行动地图暂停页打开商店")
+	_vn.propagate_notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	_check(not _vn._activity_open and not _vn._shop.visible and not _vn._activity_backdrop.visible
+		and _vn._paused and _vn._pause_overlay.visible and _vn._action_map.visible,
+		"Android 返回先关闭商店并回到原行动地图的暂停页")
+	var cancel := InputEventAction.new()
+	cancel.action = "ui_cancel"
+	cancel.pressed = true
+	_vn._unhandled_input(cancel)
+	_check(not _vn._paused and not _vn._pause_overlay.visible and _vn._action_map.visible
+		and _vn.choice_buttons().size() == 1, "再次返回可继续选择原有地图地点")
 
 
 func _check_reading_experience() -> void:

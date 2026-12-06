@@ -1579,8 +1579,12 @@ func _gui_input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		return
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_request_back()
+		return
 	# 桌面/手柄：Enter、空格与手柄 A 等同一次点击；手机仍以触摸为主。
-	if event.is_action_pressed("ui_accept"):
+	if event.is_action_pressed("ui_accept") and not _activity_open:
 		get_viewport().set_input_as_handled()
 		if _day_card != null and _day_card.visible:
 			_dismiss_day_card()
@@ -1592,34 +1596,23 @@ func _unhandled_input(event: InputEvent) -> void:
 			_pause_continue()
 		else:
 			_advance()
+
+
+func _request_back() -> void:
+	if _activity_open:
+		_close_activity()
+	elif _day_card != null and _day_card.visible:
+		_dismiss_day_card()
+	elif _end_overlay.visible:
 		return
-	if _day_card != null and _day_card.visible:
-		if event.is_action_pressed("ui_cancel"):
-			get_viewport().set_input_as_handled()
-			_dismiss_day_card()
-		return
-	if event.is_action_pressed("ui_cancel"):
-		get_viewport().set_input_as_handled()
-		if _end_overlay.visible:
-			return
-		if _history_overlay.visible:
-			_close_history()
-		elif _paused:
-			_pause_continue()
-		else:
-			_toggle_pause()
+	elif _history_overlay.visible:
+		_close_history()
+	elif _paused:
+		_pause_continue()
+	else:
+		_toggle_pause()
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST and is_node_ready() and is_visible_in_tree():
-		if _day_card != null and _day_card.visible:
-			_dismiss_day_card()
-			return
-		if _end_overlay.visible:
-			return
-		if _history_overlay.visible:
-			_close_history()
-		elif _paused:
-			_pause_continue()
-		else:
-			_toggle_pause()
+		_request_back()

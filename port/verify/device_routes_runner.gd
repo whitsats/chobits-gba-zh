@@ -6,11 +6,11 @@ extends Node
 ## PC 直接跑（不导出 APK）：
 ##   Godot_v4.7.2-stable_win64_console.exe --headless --fixed-fps 60 --path port \
 ##     res://verify/device_routes.tscn -- --all-cases
-## Android QA APK：临时把 run/main_scene 指向本场景，export 时带
-##   command_line/extra_args="--fixed-fps 60 -- --all-cases"。
-## 正式 APK 不包含 verify/*，也不会用这个主场景。
+## Android QA APK：使用独立包名 com.chobits.port.routeqa，构建方法见 port/README.md。
+## 只接受 QA 包的内部存档目录。正式 APK 不包含 verify/*。
 
 const AUTO_SLOT := 0
+const QA_ANDROID_PACKAGE := "com.chobits.port.routeqa"
 const COLD_SPECS := [
 	{"day": 3, "node": 6},
 	{"day": 10, "node": 5},
@@ -55,11 +55,22 @@ var _case_failures := 0
 
 
 func _ready() -> void:
+	if OS.has_feature("android") and not has_isolated_android_storage(OS.get_user_data_dir()):
+		printerr("[device-routes] Refusing to run outside the Android QA package data directory")
+		get_tree().quit(2)
+		return
 	_multi = "--all-cases" in OS.get_cmdline_user_args()
 	if _multi:
 		_run_cases.call_deferred()
 	else:
 		_run.call_deferred()
+
+
+static func has_isolated_android_storage(path: String) -> bool:
+	var parts := path.simplify_path().split("/", false)
+	# OS.get_user_data_dir() uses the app's private files directory on Android.
+	return parts.size() >= 3 and parts[0] == "data" and parts[parts.size() - 2] == QA_ANDROID_PACKAGE \
+		and parts[parts.size() - 1] == "files"
 
 
 func _run_cases() -> void:

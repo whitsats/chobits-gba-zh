@@ -1,0 +1,52 @@
+2026-12-06 当前工作树复验（存档补写 / 返回键 / QA 包隔离）
+
+源码状态：56090a7 之上的未提交修复
+  port/unlock_profile.gd   每次启动扫描全部槽位；dirty + flush_pending()；写入失败留待下次补写
+  port/game_state.gd       checkpoint 先补写全局档再覆盖自动档；写入后合并解锁并再次补写
+  port/game/vn_screen.gd   Android 返回与 Esc 共用 _request_back()；活动界面打开时不响应推进
+  port/asset_resolver.gd   外部 PCK 路径按当前包名定位，QA 包与正式包各自读取
+  port/verify/device_routes_runner.gd  真机跑测只接受 QA 包内部存档目录
+  port/project.godot       UnlockProfile 置于 GameState 之后（启动扫描调用 GameState.read_slot）
+
+无头套件（每项独立空 APPDATA，Godot 4.7.2）：
+  ending_gallery_checks   74 项，0 失败  ENDING_GALLERY_CHECKS_OK
+  vn_click_checks         85 项，0 失败  VN_CLICK_CHECKS_OK
+  save_recovery_checks    12 项，0 失败  SAVE_RECOVERY_CHECKS_OK
+  save_migration_checks   33 项，0 失败  SAVE_MIGRATION_CHECKS_OK
+  day_flow_checks         50 项，0 失败  DAY_FLOW_CHECKS_OK
+  startup_checks          43 项，0 失败
+  gallery_checks         170 项，0 失败  GALLERY_CHECKS_OK
+  mainline_probe          57 项，0 失败  MAINLINE_PROBE_OK
+
+新增覆盖：
+  - 扫描全部槽位阶段不写全局档、落盘次数不变；扫描中断后重扫只写一次。
+  - 主档可解码但字段损坏时显式读该槽位 .bak，不读入损坏主档里的假解锁。
+  - 全局档提交中断（主档已变 .bak）时 load_profile() 回退 .bak。
+  - 阻塞全局档写入时 unlock_ending() 返回失败但自动档保有解锁；待补写期间开新档失败且原自动档不变；
+    解除阻塞后 recover_from_saves() 从自动档补回，之后开新档不再丢解锁。
+  - 活动界面（暂停页商店）中 Android 返回先关商店回到暂停页，再返回继续原有地图选择；
+    活动界面打开时 Enter/空格不推进剧情。
+
+PC 六路线（同一进程、同一 APPDATA，res://verify/device_routes.tscn -- --all-cases）：
+  END7   checks=150 failures=0
+  END9   checks=151 failures=0
+  END5   checks=155 failures=0
+  END6   checks=153 failures=0
+  END8   checks=151 failures=0
+  END10  checks=151 failures=0
+  [device-routes] ending-gallery 已达成 6/10
+  [device-routes] SUMMARY cases=6 failures=0 gallery=已达成 6/10
+  退出码 0
+
+交付物重导出与校验（当前源码）：
+  Godot --headless --path port --export-debug "Android" build/touch-shell-debug.apk
+  APK   117,703,601 B
+  SHA256 cb346c53b45a39494e0105c0f5bbb97a61a86436c74bb408862e03787d276f8d
+  PCK   658,355,112 B  SHA256 db8a6bc86ebb61622e9d9dab61b192989a7d7367ad6f574f3207c878a1d7f368
+  verify_apk.py：325 个条目，内嵌贴图 0，运行时 JSON 11/11 一致，APK_SPLIT_CHECKS_OK
+  pack_checks：PACK_CHECKS_OK
+
+边界：
+  - 本轮没有连接 Android 设备（adb devices 为空），因此上述结果是桌面无头与 PC 六路线证据；
+    2026-12-05 的真机六路线 6/10 证据对应上一版 APK（c2d0f85e…6f64），不能替代对新包的验证。
+  - 新包尚未装机；返回键、外部 PCK 包名定位和 QA 包存档目录守卫都需在真机上复验。

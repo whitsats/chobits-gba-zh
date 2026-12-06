@@ -76,14 +76,20 @@ func snapshot() -> Dictionary:
 func checkpoint(progress: Dictionary) -> Error:
 	if not _is_valid(progress):
 		return ERR_INVALID_DATA
+	# 上次自动档可能是某个待落盘解锁的唯一磁盘副本。先补写，再覆盖该槽。
+	var profile_error := UnlockProfile.flush_pending()
+	if profile_error != OK:
+		return profile_error
 	var pending := progress.duplicate(true)
 	# 格式与内容分别版本化：格式随存档结构升级，内容随 scenes.json 的节点表升级。
 	pending["version"] = FORMAT_VERSION
 	pending["content_version"] = _content_version()
 	var result := SaveSystem.write_slot(SaveSystem.AUTO_SLOT, pending)
-	if result == OK:
-		_progress = pending
-	return result
+	if result != OK:
+		return result
+	_progress = pending
+	UnlockProfile.merge_progress(pending)
+	return UnlockProfile.flush_pending()
 
 
 func save_manual(slot: int) -> Error:
@@ -92,17 +98,22 @@ func save_manual(slot: int) -> Error:
 	return SaveSystem.write_slot(slot, _progress)
 
 
-func read_slot(slot: int) -> Dictionary:
-	last_recovery = ""
+func read_slot(slot: int, report_recovery := true) -> Dictionary:
+	if report_recovery:
+		last_recovery = ""
 	var progress: Variant = SaveSystem.read_slot(slot, false)
 	if progress is Dictionary and _is_valid(progress):
-		return _migrate(progress as Dictionary)
+		var primary := _migrate(progress as Dictionary)
+		if not primary.is_empty():
+			return primary
 	# 主槽能解码但字段损坏（例如写了一半 / 未来版本）时，尝试同目录 .bak。
 	var backup: Variant = SaveSystem.read_backup(slot)
 	if backup is Dictionary and _is_valid(backup):
-		last_recovery = "备份槽恢复：slot %d" % slot
-		print("[save] %s" % last_recovery)
-		return _migrate(backup as Dictionary)
+		var recovered := _migrate(backup as Dictionary)
+		if report_recovery and not recovered.is_empty():
+			last_recovery = "备份槽恢复：slot %d" % slot
+			print("[save] %s" % last_recovery)
+		return recovered
 	return {}
 
 
@@ -111,13 +122,12 @@ func restore_slot(slot: int, use_as_auto_save := false) -> Error:
 	if progress.is_empty():
 		return ERR_INVALID_DATA
 	if use_as_auto_save and slot != SaveSystem.AUTO_SLOT:
-		var result := checkpoint(progress)
-		if result == OK:
-			UnlockProfile.merge_progress(progress)
-		return result
+		return checkpoint(progress)
 	_progress = progress
 	# 旧档可能早于全局档存在：载入时把它的历史解锁并进去。
 	UnlockProfile.merge_progress(progress)
+	# 只读载入不覆盖旧档。补写失败可继续读取，后续自动档写入仍会要求先补写。
+	UnlockProfile.flush_pending()
 	return OK
 
 
@@ -280,10 +290,7 @@ func unlock_gallery(id: String) -> bool:
 	var items: PackedStringArray = pending.get("gallery", PackedStringArray())
 	items.append(id)
 	pending["gallery"] = items
-	if checkpoint(pending) != OK:
-		return false
-	UnlockProfile.unlock_gallery(id)
-	return true
+	return checkpoint(pending) == OK
 
 
 ## 通关位置写自动档；尾声/CG 解锁同时写全局档。写盘失败时保留内存状态供重试。
@@ -299,10 +306,7 @@ func complete_day_flow(matches: PackedStringArray) -> Error:
 			endings.append(id)
 	_progress["endings"] = endings
 	_progress["presentation"] = {"ending_id": matches[0] if not matches.is_empty() else ""}
-	var error := checkpoint_position()
-	if error == OK:
-		UnlockProfile.merge_ending_ids(matches)
-	return error
+	return checkpoint_position()
 
 
 func has_ending(id: String) -> bool:
@@ -323,10 +327,7 @@ func unlock_ending(id: String) -> bool:
 	var items: PackedStringArray = pending.get("endings", PackedStringArray())
 	items.append(id)
 	pending["endings"] = items
-	if checkpoint(pending) != OK:
-		return false
-	UnlockProfile.unlock_ending(id)
-	return true
+	return checkpoint(pending) == OK
 
 
 func record_exercise_score(score: int) -> void:
