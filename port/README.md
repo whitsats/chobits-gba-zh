@@ -9,9 +9,9 @@
 
 | 文件 | 大小 | 说明 |
 | --- | --- | --- |
-| `touch-shell-debug.apk` | 117,703,601 B | 代码、场景、JSON 清单、63 个音频、应用图标；不含贴图 |
-| `touch-shell-debug.apk.idsig` | 935,393 B | `adb install` 用的 v4 签名分片 |
-| `chobits_assets.pck` | 658,355,112 B | 1,925 张贴图（`assets/hd` + `assets/base`），运行时挂载 |
+| `touch-shell-debug.apk` | 118,096,817 B | 代码、场景、JSON 清单、63 个音频、应用图标；不含贴图 |
+| `touch-shell-debug.apk.idsig` | 939,489 B | `adb install` 用的 v4 签名分片 |
+| `chobits_assets.pck` | 658,439,220 B | 1,925 张贴图（`assets/hd` + `assets/base`），运行时挂载 |
 | `debug.keystore` | 2,666 B | debug 签名密钥 |
 | `content-coverage.json` | 352,923 B | `build_scenes.py` 的覆盖清单 |
 | `runtime_text_manifest.json` | 185,133 B | `scene_checks` 生成的运行时文本清单 |
@@ -232,12 +232,12 @@ cd port/build && sha256sum touch-shell-debug.apk chobits_assets.pck > SHA256SUMS
   `/sdcard/Android/data/<包名>/files/`、`/sdcard/`、`/sdcard/Download/`。
   想证明「只靠包能跑」，把 `assets/hd`、`assets/base` 临时移出工程目录后再跑 `pack_checks`。
 
-### Android 六路线 QA 包
+### Android 十路线 QA 包
 
 在独立工程副本中使用 `Android` 导出配置，将 `package/unique_name` 设为 `com.chobits.port.routeqa`，
 从 `exclude_filter` 移除 `verify/*`，并将 `command_line/extra_args` 设为 `-- --all-cases`。
 将副本的 `project.godot` 中 `run/main_scene` 设为 `res://verify/device_routes.tscn`，按上述命令将 APK
-导出到 `build/touch-shell-routeqa-debug.apk`。安装 QA 包，将同一份 `chobits_assets.pck` 推到
+导出到 `build/touch-shell-routeqa-debug.apk`（自动跑十条结局路线并核对结局画廊 10/10）。安装 QA 包，将同一份 `chobits_assets.pck` 推到
 `/sdcard/Android/data/com.chobits.port.routeqa/files/`，启动后用 `adb logcat` 查看 `[device-routes]` 日志。
 测试会反复开新档。Android 跑测入口在启动用例前检查 QA 包的内部存档目录。日常游玩的 APK 使用
 `com.chobits.port.shell`，导出配置继续排除 `verify/*`。

@@ -8,13 +8,13 @@
 - 行动地图已换成 ROM 直采底图 `01_ui_screens/town_action_map`，九个地点锚点在 `port/data/action_map_layout.json` 中成对配置，`source` 字段记录底图 BG/OAM 与坐标表地址。严格检查已通过：`custom=true`、`missing={}`、`views_without_all_anchors=0`（75 处行动地图、45 种组合、450 个布局用例、0 失败）。
 - 地点有两个等价入口：玫瑰色**图钉本体**（`action_map.gd` 的 `PIN_HIT_RADIUS = 40` 画布单位，约 45 物理像素半径；取最近图钉并复用该地点按钮的 `pressed`）和旁边的**文字标签**。两者提交同一日程分支，地图空白处不选地点。
 - 本轮打磨已进入本构建：首屏（标题→OP 交接）、背景切换、BGM 切换、地图（描边/压暗/图钉/日期胶囊）与暂停菜单、鉴赏、声音测试；声音测试详情曲名与 `audio_manifest.json` 一一对应（63 条 `id`/`name` 配对断言）。文档与 `port/build` 已按最终包对齐，`SHA256SUMS` 校验通过。
-- 安装包：`port/build/touch-shell-debug.apk`（117,703,601 B，2026-12-06 由当前源码重导出，SHA256 `cb346c53b45a39494e0105c0f5bbb97a61a86436c74bb408862e03787d276f8d`；含全局结局/CG 解锁档、写入失败补写、返回键修复）+ `port/build/chobits_assets.pck`（658,355,112 B，SHA256 `db8a6bc8…f368`，与当前 `port/assets` 逐文件对齐）。设备 24069RA21C（Android 16，1220×2712）此前安装并验收的是上一版 `c2d0f85e…6f64`（2026-12-05），本轮设备未连接、新包尚未装机复验；12-05 的真机证据（首屏→新建记录→OP→序章→推进→存档→冷启动续档、10 分钟 soak、用户手打尾声 5–10 六条完整路线、代理 QA 探针六路线 `SUMMARY cases=6 failures=0`）对应那个历史包。三种验收分开记录（详见最终证据日志）。
-- 结局/CG 解锁已改为全局档 `user://ending_profile.json`：新建记录只清当前局；每次启动扫描自动档和 3 个手动档，补回已写入槽位但尚未写入全局档的解锁，写失败时下次覆盖自动档前先重试。本次修复后十条结局都有真实路线证据（每条路线独立存档目录，`ENDING_ROUTES_OK (10/10)`）；设备上的 6/10 对应 12-05 历史包。
+- 安装包：`port/build/touch-shell-debug.apk`（118,096,817 B，2026-12-07 用十条结局数据重导出，SHA256 `5121d23b4ea4cec60dbbdbd2a7f92088200eaa12ded58d4f872dbbb6ea639b44`；含全局结局/CG 解锁档、写入失败补写、返回键修复、早操/育成成长与 `flag_18` 来源）+ `port/build/chobits_assets.pck`（658,439,220 B，SHA256 `53b062b78cebec6465d5609660d4397bf30ec0a31400660f4fc5a0b564d0aa40`，与当前 `port/assets` 逐文件对齐）。2026-12-07 在 POCO 2509FPN0BC（HyperOS V816，Android 17）装机：正式包启动即挂载 PCK（manifest 1636 项）无脚本错误；QA 包（`com.chobits.port.routeqa`）自动跑完十条真实路线，`SUMMARY cases=10 failures=0`，结局画廊 `已达成 10/10`。12-05 的历史真机证据（首屏→新建记录→OP→序章→推进→存档→冷启动续档、10 分钟 soak、用户手打尾声 5–10 六条完整路线、代理 QA 探针六路线）对应旧包，保留作历史记录。三种验收分开记录（详见最终证据日志）。
+- 结局/CG 解锁已改为全局档 `user://ending_profile.json`：新建记录只清当前局；每次启动扫描自动档和 3 个手动档，补回已写入槽位但尚未写入全局档的解锁，写失败时下次覆盖自动档前先重试。本次修复后十条结局都有真实路线证据（每条路线独立存档目录，`ENDING_ROUTES_OK (10/10)`）；设备上的 6/10 对应 12-05 历史包，12-07 新包在 2509FPN0BC 上已是 10/10。
 - 证据：本轮修复复验见 [current_checks_2026-12-06.log](../../docs/quality/evidence/current_checks_2026-12-06.log)；当前数据 21 个目标的全量回归见 [full_regression_2026-12-07.log](../../docs/quality/evidence/full_regression_2026-12-07.log)（rc 全 0）；最终树全量验证见 [final_tree_2026-12-05.log](../../docs/quality/evidence/final_tree_2026-12-05.log)，更早的 19 套无头回归见 [final_suite_2026-12-05.log](../../docs/quality/evidence/final_suite_2026-12-05.log)；本轮真机截图见 `.tmp/device/04_unlocked.png`（标题）、`05_new_record.png`（新建记录）、`07_op.png`（OP）、`08_vn.png`（序章立绘/对白）、`12_resume.png`（续档）、`13_cold_resume.png`（冷启动续档）。
 
 ## 剩余工作
 
-1. 真机首屏→新建记录→OP→序章→推进→存档→冷启动续档→Day1 下午地图/事件与 10 分钟自动推进由代理验收；尾声 5–10 六条结局由用户在手机上手动完成完整路线并通过；代理另用 QA 探针在真机自动跑完六条完整路线（6/0，非手点）作为补充。代理未逐日旁观用户路线；Day1–Day14 的逐日回归仍以 PC 真实控制器路线为证据。
+1. 真机首屏→新建记录→OP→序章→推进→存档→冷启动续档→Day1 下午地图/事件与 10 分钟自动推进由代理验收；尾声 5–10 六条结局由用户在手机上手动完成完整路线并通过；代理另用 QA 探针在真机自动跑完六条完整路线（6/0，非手点）作为补充；2026-12-07 在 2509FPN0BC 上扩到十条（10/0，含四条新增路线的育成/`flag_18` 策略）。代理未逐日旁观用户路线；Day1–Day14 的逐日回归仍以 PC 真实控制器路线为证据。
 2. 可选：用原版 GBA 实拍复核建筑与地名对应关系（坐标已从 ROM 直接解出，此步只做人工看图确认）。
 3. 仅剩语义/资料缺口：CG 鉴赏的原版收藏 ID；建筑与地名对应仍需原版实拍人工复核。`SelectDay` 回退、`DrawFace`/背景/服装 index 已在 2026-12-05 收掉（详见 README「已知边界」）。结局/CG 跨周目全局档已完成。
 

@@ -1,0 +1,87 @@
+# 2026-12-07 Android 真机十路线验收
+
+设备：POCO 2509FPN0BC · HyperOS V816 · Android 17 · adb 序列号 8b1f490e
+（与 12-05 的 24069RA21C 不是同一台；本机此前未装过移植包。）
+
+## 产物
+
+| 文件 | 大小 | SHA256 |
+| --- | --- | --- |
+| `port/build/touch-shell-debug.apk` | 118,096,817 B | `5121d23b4ea4cec60dbbdbd2a7f92088200eaa12ded58d4f872dbbb6ea639b44` |
+| `port/build/touch-shell-routeqa-debug.apk` | 118,264,598 B | QA 专用，包名 `com.chobits.port.routeqa` |
+| `port/build/chobits_assets.pck` | 658,439,220 B | `53b062b78cebec6465d5609660d4397bf30ec0a31400660f4fc5a0b564d0aa40` |
+
+导出与校验（全部 rc=0）：
+
+```
+Godot=local/dl/Godot_v4.7.2-stable_win64_console.exe
+$Godot --headless --path port --export-pack "Android Assets" build/chobits_assets.pck
+$Godot --headless --path port --export-debug "Android" build/touch-shell-debug.apk
+py -3 tools/port/verify_apk.py port/build/touch-shell-debug.apk port/build/chobits_assets.pck
+  → APK 325 个条目 · 内嵌贴图 0 · JSON 11/11 · APK_SPLIT_CHECKS_OK
+$Godot --headless --path port res://tests/pack_checks.tscn -- build/chobits_assets.pck
+  → 23 项检查，失败 0 项 · PACK_CHECKS_OK
+sha256sum -c SHA256SUMS → OK / OK
+```
+
+QA 包用同一份 `Android` preset 临时改 `unique_name=com.chobits.port.routeqa`、
+`exclude_filter` 去掉 `verify/*`、`extra_args="-- --all-cases"`、`run/main_scene=res://verify/device_routes.tscn`
+导出，导出后 `git checkout -- port/project.godot port/export_presets.cfg` 还原并确认无残留改动。
+
+## 装机
+
+```
+adb install -r port/build/touch-shell-debug.apk        → Success
+adb install -r port/build/touch-shell-routeqa-debug.apk → Success
+adb push port/build/chobits_assets.pck /sdcard/Android/data/com.chobits.port.routeqa/files/
+adb push port/build/chobits_assets.pck /sdcard/Android/data/com.chobits.port.shell/files/
+```
+
+（首次 `adb install` 因 HyperOS「USB 安装」确认超时返回 `INSTALL_FAILED_USER_RESTRICTED`，
+在设备上重新确认后重装成功。）
+
+## 十路线结果（QA 包，`-- --all-cases`，logcat tag `godot`）
+
+```
+[device-routes] BEGIN case=end7 ending=166_end7
+[device-routes] END case=end7 checks=158 failures=0
+[device-routes] BEGIN case=end9 ending=168_end9
+[device-routes] END case=end9 checks=164 failures=0
+[device-routes] BEGIN case=end5 ending=164_end5
+[device-routes] END case=end5 checks=161 failures=0
+[device-routes] BEGIN case=end6 ending=165_end6
+[device-routes] END case=end6 checks=166 failures=0
+[device-routes] BEGIN case=end8 ending=167_end8
+[device-routes] END case=end8 checks=164 failures=0
+[device-routes] BEGIN case=end10 ending=169_end10
+[device-routes] END case=end10 checks=164 failures=0
+[device-routes] BEGIN case=end1 ending=160_end1
+[device-routes] END case=end1 checks=159 failures=0
+[device-routes] BEGIN case=end2 ending=161_end2
+[device-routes] END case=end2 checks=159 failures=0
+[device-routes] BEGIN case=end3 ending=162_end3
+[device-routes] END case=end3 checks=159 failures=0
+[device-routes] BEGIN case=end4 ending=163_end4
+[device-routes] END case=end4 checks=154 failures=0
+[device-routes] ending-gallery 已达成 10/10
+[device-routes] SUMMARY cases=10 failures=0 gallery=已达成 10/10
+```
+
+- 每个 case 从标题新建记录 → OP → 序章 → Day1–Day14 真实流程 → 尾声判定，与
+  `tools/qa/run_ending_routes.sh` 同一套策略（育成、flow 点、Event017 `flag_18`、尾声三选一）。
+- 全程 `SCRIPT ERROR|Cannot open|FATAL` 计数 0；进程在 SUMMARY 后自行退出。
+- 结束后全局档显示 `已达成 10/10`，十张结局互不相同。
+
+同一台机器上 PC 无头跑同一份 `device_routes.tscn` 的结果与真机逐项一致
+（`SUMMARY cases=10 failures=0 gallery=已达成 10/10`），说明真机没有额外差异。
+
+## 正式包启动
+
+```
+adb logcat -c
+adb shell am start -n com.chobits.port.shell/com.godot.game.GodotAppLauncher
+→ [assets] 已挂载 /sdcard/Android/data/com.chobits.port.shell/files/chobits_assets.pck
+→ [assets] manifest 1636 项
+```
+
+无 `SCRIPT ERROR`，随后 `am force-stop` 收尾。本轮未在正式包内手点通关（十路线由 QA 包自动跑通）。
