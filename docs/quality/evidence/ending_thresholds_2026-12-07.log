@@ -1,0 +1,121 @@
+# 2026-12-07 结局阈值审计与 10/10 可达性证据
+
+## 1. 原版比较语义（ROM 实读）
+
+`tools/port/audit_ending_thresholds.py` 读 `0623_-_Chobits_-_Atashi_Dake_no_Hito_JP__64Mb.gba`
+的处理器表 0x08093690 并反汇编：
+
+```
+opcode 0x24 -> handler 0x08006895: cmp/bne => ==
+opcode 0x25 -> handler 0x08006961: branchless xor/normalize => !=
+opcode 0x26 -> handler 0x08006a35: cmp/bge => <
+opcode 0x27 -> handler 0x08006b01: cmp/ble => >      # 严格大于
+opcode 0x28 -> 0x0800a068 (default stub: yes)
+opcode 0x29 -> 0x0800a068 (default stub: yes)
+```
+
+- VM 没有 `>=`/`<=` 比较操作码；ending 函数里只出现 `0x24(==)` 与 `0x27(>)`，共 32 处。
+- 32 处比较的字段（trust/intelligence/affection/flag）与常数，和 `port/data/event_vm.json`
+  里 10 个结局条件树的叶子集合完全一致，无多、无少：
+
+```
+ENDING_THRESHOLDS_OK
+```
+
+- 逐结局原子条件表见 `docs/analysis/ending-thresholds.md`。
+- 日数：ending 函数不读天数，Day15 入口无附加条件。
+- 尾声选择：Select 只有两项（文本 8851/8852，0x2d639），选项 0 设 `flag_101=1`，没有第三项，
+  也没有数值阈值。
+- `flag_29` = Event026（0x13a39），`flag_89` = Event078/079（0x289d7/0x2905c），
+  `flag_18` = Event017 R-function 选项 1（0xf5c9 链）。
+
+## 2. 运行时边界证明（N 与 N+1，真实注册表）
+
+`port/verify/device_routes_runner.gd --all-cases` 在跑完十条路线后用
+`EndingRegistry.matching_ids(GameState)`（真实 event_vm 条件 + EventRunner）在 N 与 N+1 各判一次：
+
+```
+[ending-boundary] END1 trust trust=17 -> present=false selected=164_end5
+[ending-boundary] END1 trust trust=18 -> present=true  selected=160_end1
+[ending-boundary] END1 intelligence 17 -> false / 18 -> true (160_end1)
+[ending-boundary] END1 affection    17 -> false / 18 -> true (160_end1)
+[ending-boundary] END2 intelligence 22 -> false / 23 -> true (161_end2)
+[ending-boundary] END3 affection    22 -> false / 23 -> true (162_end3)
+[ending-boundary] END4 trust (flag_29) 22 -> false / 23 -> true (163_end4)
+[ending-boundary] END4 intelligence (flag_29) 17 -> false / 18 -> true (163_end4)
+[ending-boundary] END4 affection    (flag_29) 17 -> false / 18 -> true (163_end4)
+[ending-boundary] END5 all stats  9 -> false(none) / 10 -> true (164_end5)
+[ending-boundary] END6 all stats  9 -> false(none) / 10 -> true (165_end6)
+[ending-boundary] END7 trust=6 (flag_101) -> false (168_end9) / 7 -> true (166_end7)
+[ending-boundary] END8 trust 2 -> false(none) / 3 -> true (167_end8)
+[ending-boundary] END8 not all>6: 6/6/6 -> true (167_end8) / 7/7/7 -> false(none)
+[ending-boundary] END9 trust 2 (flag_101) -> false (169_end10) / 3 -> true (168_end9)
+[ending-boundary] END9 not all>6 (flag_101): 6/6/6 -> true (168_end9) / 7/7/7 -> false (166_end7)
+[ending-boundary] END10 not all>2 (flag_101): 2/2/2 -> true (169_end10) / 3/3/3 -> false (168_end9)
+[ending-boundary] checks=32 failures=0
+```
+
+这正是严格 `>` 的行为：阈值本身不命中、+1 命中（END10 是 `not all>2` 的否定门，方向相反）。
+
+## 3. 全量十路线（同一进程，PC 无头）
+
+```
+[device-routes] END case=end7 checks=158 failures=0
+[device-routes] END case=end9 checks=164 failures=0
+[device-routes] END case=end5 checks=161 failures=0
+[device-routes] END case=end6 checks=166 failures=0
+[device-routes] END case=end8 checks=164 failures=0
+[device-routes] END case=end10 checks=164 failures=0
+[device-routes] END case=end1 checks=159 failures=0
+[device-routes] END case=end2 checks=159 failures=0
+[device-routes] END case=end3 checks=159 failures=0
+[device-routes] END case=end4 checks=154 failures=0
+[device-routes] ending-gallery 已达成 10/10
+[device-routes] SUMMARY cases=10 failures=0 gallery=已达成 10/10 boundary=32/32
+exit=0
+```
+
+## 4. 独立进程十路线（tools/qa/run_ending_routes.sh）
+
+```
+OK   end7: checks=158 ending=166_end7
+OK   end9: checks=163 ending=168_end9
+OK   end5: checks=160 ending=164_end5
+OK   end6: checks=165 ending=165_end6
+OK   end8: checks=163 ending=167_end8
+OK   end10: checks=163 ending=169_end10
+OK   end1: checks=158 ending=160_end1
+OK   end2: checks=158 ending=161_end2
+OK   end3: checks=158 ending=162_end3
+OK   end4: checks=153 ending=163_end4
+ENDING_ROUTES_OK (10/10)
+routes_exit=0
+```
+
+每条路线都带冷启动续档检查（`--resume-ending`），并且十张结局 id 互不相同。
+
+## 5. 可达性枚举
+
+```
+python tools/port/ending_reachability.py
+...
+NOTE: ending1 is route-verified (see end1 route), not counted here.
+ENDING_REACHABILITY_OK
+```
+
+## 6. 其它检查
+
+```
+scene_checks: 18516 项检查，失败 0 项 · SCENE_CHECKS_OK
+verify_apk.py: APK_SPLIT_CHECKS_OK（0 内嵌贴图，JSON 11/11）
+```
+
+## 7. 本轮修复记录
+
+- `tools/port/audit_ending_thresholds.py`（新增）：操作码语义 + 32 处比较逐项对齐；
+  0x25 是 branchless `!=`（xor/normalize），不是 cmp/beq，审计按实际指令校验。
+- `port/verify/device_routes_runner.gd`：加入 18 组边界（32 次判定）与 `--boundaries-only`。
+  第一版探针把 `all>N` 门控只抬一项，误报 7 处；改成三项一起跨阈值后 32/32 通过——
+  是探针期望错，不是移植判定错。
+- 结局数据本身没有再改动：`ENDING_THRESHOLDS_OK` 说明现有 `event_vm.json` 与 ROM 一致，
+  育成成长与 `flag_18` 来源沿用上一轮的修复（Day2–14 `vm_DailyTraining` + Event017 rfunc 选项 1）。

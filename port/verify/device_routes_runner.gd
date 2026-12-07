@@ -41,8 +41,54 @@ const DEVICE_CASES := [
 		"train_focus": "trust", "flag18": true, "final": 1},
 ]
 
+## 结局阈值边界：同一状态在 N 与 N+1 各跑一次真实的 EndingRegistry 判定。
+## 数值来自原版 ending 函数的 0x27(cmp/ble => 严格 >) 与 0x24(bne => ==)。
+const BOUNDARY_ROWS := [
+	{"name": "END1 trust", "ending": "160_end1", "field": "trust",
+		"base": {"trust": 17, "intelligence": 18, "affection": 18}, "values": [17, 18], "expect": [false, true]},
+	{"name": "END1 intelligence", "ending": "160_end1", "field": "intelligence",
+		"base": {"trust": 18, "intelligence": 17, "affection": 18}, "values": [17, 18], "expect": [false, true]},
+	{"name": "END1 affection", "ending": "160_end1", "field": "affection",
+		"base": {"trust": 18, "intelligence": 18, "affection": 17}, "values": [17, 18], "expect": [false, true]},
+	{"name": "END2 intelligence", "ending": "161_end2", "field": "intelligence",
+		"base": {"trust": 18, "intelligence": 22, "affection": 18}, "values": [22, 23], "expect": [false, true]},
+	{"name": "END3 affection", "ending": "162_end3", "field": "affection",
+		"base": {"trust": 18, "intelligence": 22, "affection": 22}, "values": [22, 23], "expect": [false, true]},
+	{"name": "END4 trust", "ending": "163_end4", "field": "trust",
+		"base": {"trust": 22, "intelligence": 18, "affection": 18},
+		"flags": ["flag_29"], "values": [22, 23], "expect": [false, true]},
+	{"name": "END4 intelligence", "ending": "163_end4", "field": "intelligence",
+		"base": {"trust": 23, "intelligence": 17, "affection": 18},
+		"flags": ["flag_29"], "values": [17, 18], "expect": [false, true]},
+	{"name": "END4 affection", "ending": "163_end4", "field": "affection",
+		"base": {"trust": 23, "intelligence": 18, "affection": 17},
+		"flags": ["flag_29"], "values": [17, 18], "expect": [false, true]},
+	{"name": "END5 all stats", "ending": "164_end5", "field": "trust", "all": true,
+		"base": {"trust": 9, "intelligence": 9, "affection": 9}, "values": [9, 10], "expect": [false, true]},
+	{"name": "END6 all stats", "ending": "165_end6", "field": "trust", "all": true,
+		"base": {"trust": 9, "intelligence": 9, "affection": 9},
+		"flags": ["flag_89"], "values": [9, 10], "expect": [false, true]},
+	{"name": "END7 trust", "ending": "166_end7", "field": "trust",
+		"base": {"trust": 6, "intelligence": 7, "affection": 7},
+		"flags": ["flag_101"], "values": [6, 7], "expect": [false, true]},
+	{"name": "END8 trust", "ending": "167_end8", "field": "trust",
+		"base": {"trust": 2, "intelligence": 3, "affection": 3}, "values": [2, 3], "expect": [false, true]},
+	{"name": "END8 not all>6", "ending": "167_end8", "field": "trust", "all": true,
+		"base": {"trust": 6, "intelligence": 6, "affection": 6}, "values": [6, 7], "expect": [true, false]},
+	{"name": "END9 trust", "ending": "168_end9", "field": "trust",
+		"base": {"trust": 2, "intelligence": 3, "affection": 3},
+		"flags": ["flag_101"], "values": [2, 3], "expect": [false, true]},
+	{"name": "END9 not all>6", "ending": "168_end9", "field": "trust", "all": true,
+		"base": {"trust": 6, "intelligence": 6, "affection": 6},
+		"flags": ["flag_101"], "values": [6, 7], "expect": [true, false]},
+	{"name": "END10 not all>2", "ending": "169_end10", "field": "trust", "all": true,
+		"base": {"trust": 2, "intelligence": 2, "affection": 2},
+		"flags": ["flag_101"], "values": [2, 3], "expect": [true, false]},
+]
+
 var _checks := 0
 var _failures := 0
+var _boundary_checks := 0
 var _state: Node
 var _data: Node
 var _expected_ending := "169_end10"
@@ -91,6 +137,13 @@ static func has_isolated_android_storage(path: String) -> bool:
 
 
 func _run_cases() -> void:
+	if "--boundaries-only" in OS.get_cmdline_user_args():
+		_state = get_tree().root.get_node_or_null("GameState")
+		var quick_failures := _run_boundaries()
+		print("[device-routes] SUMMARY cases=0 failures=%d boundary=%d/%d" % [
+			quick_failures, _boundary_checks - quick_failures, _boundary_checks])
+		get_tree().quit(0 if quick_failures == 0 else 1)
+		return
 	for index in DEVICE_CASES.size():
 		_case_index = index
 		_checks = 0
@@ -121,9 +174,43 @@ func _run_cases() -> void:
 		_case_failures += 1
 	gallery.queue_free()
 	await _frames(2)
-	print("[device-routes] SUMMARY cases=%d failures=%d gallery=%s" % [
-		DEVICE_CASES.size(), _case_failures, gallery_status])
+	var boundary_failures := _run_boundaries()
+	_case_failures += boundary_failures
+	print("[device-routes] SUMMARY cases=%d failures=%d gallery=%s boundary=%d/%d" % [
+		DEVICE_CASES.size(), _case_failures, gallery_status,
+		_boundary_checks - boundary_failures, _boundary_checks])
 	get_tree().quit(0 if _case_failures == 0 else 1)
+
+
+## 用真实注册表（event_vm.json 解码条件 + EventRunner）在 N 与 N+1 各判一次，
+## 证明每个结局的门控是严格大于，而不是 >=。
+func _run_boundaries() -> int:
+	var registry = load("res://game/ending_registry.gd").new()
+	var failures := 0
+	for row: Dictionary in BOUNDARY_ROWS:
+		var values: Array = row["values"]
+		var expect: Array = row["expect"]
+		for index in values.size():
+			var value := int(values[index])
+			_state.create_session("阈值边界")
+			var base: Dictionary = row["base"]
+			for key: String in base.keys():
+				var amount := value if (bool(row.get("all", false)) or key == str(row["field"])) else int(base[key])
+				_state.add_stat(key, amount)
+			for flag: Variant in row.get("flags", []):
+				_state.add_flag(str(flag))
+			var matches: PackedStringArray = registry.matching_ids(_state)
+			var present := matches.has(str(row["ending"]))
+			var selected := "(none)" if matches.is_empty() else str(matches[0])
+			_boundary_checks += 1
+			print("[ending-boundary] %s %s=%d -> present=%s selected=%s matches=%s" % [
+				str(row["name"]), str(row["field"]), value, str(present), selected, str(matches)])
+			if present != bool(expect[index]):
+				failures += 1
+				printerr("[ending-boundary] FAIL %s: %s=%d present=%s expected=%s" % [
+					str(row["name"]), str(row["field"]), value, str(present), str(expect[index])])
+	print("[ending-boundary] checks=%d failures=%d" % [_boundary_checks, failures])
+	return failures
 
 
 func _apply_case(case: Dictionary) -> void:
