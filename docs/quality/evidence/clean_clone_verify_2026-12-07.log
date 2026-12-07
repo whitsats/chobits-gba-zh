@@ -1,0 +1,141 @@
+# 发布仓干净 clone 验证 — 2026-12-07
+
+验证对象：https://github.com/whitsats/chobits-gba-port @ 6986a98
+主机：Windows Git Bash + Godot 4.7.2.stable.official.ed1daf0bf（`local/dl/Godot_v4.7.2-stable_win64_console.exe`）
+clone 路径：系统临时目录（未使用主仓工作区），APPDATA 每个探针独立。
+
+## 1. 发布快照与主仓一致性
+
+| 检查 | 命令 | 结果 |
+| --- | --- | --- |
+| port/ 共同文件逐字节一致 | `git ls-tree -r <ref> -- port` 取 blob SHA 后 join 比对 | 188 个共同文件，mismatched=0 |
+| 仅主仓有的文件 | 同上 | 17 个，全部是 `.gitignore` 排除项：16 个 `*.import` 旁文件 + `port/screenshots/frame_2400x1080.png` |
+| 仅 clone 有的文件 | 同上 | 0 |
+
+`port/data/`（scenes.json、event_vm.json、event_script_disasm.json 等）全部落在 188 个共同文件里，blob SHA 相同，
+发布快照未落后于主仓 master 的数据。
+
+## 2. release 附件校验
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `chobits-gba-port-v1.0.0.apk`（release 下载） | `5455e2b16cb80b5b863f5f333b19b490331ea31ac1ebe300d939fc6ac5ddc8dd` |
+| 真机验收包 `port/build/touch-shell-debug.apk`（主仓） | `5455e2b16cb80b5b863f5f333b19b490331ea31ac1ebe300d939fc6ac5ddc8dd` |
+| `cmp` | `APK_IDENTICAL` |
+
+## 3. 干净 clone 起步
+
+```bash
+git clone https://github.com/whitsats/chobits-gba-port.git
+export APPDATA="$PWD/.tmp/app_check" && mkdir -p "$APPDATA"
+Godot --headless --path port --import      # import rc=0，0 条 ERROR
+```
+
+未导入时首跑的结果（已修，留档）：`SCRIPT ERROR: Parse Error: Identifier "MinigameEngine" not declared in the current scope.`
+at `game_state.gd:335/342/531` → autoload 实例化失败 → `unlock_profile.gd:44` 读 `Nil.read_slot()`。
+导入生成 `.godot/global_script_class_cache.cfg` 后消失。
+
+仓库不含 ROM 直采贴图与音频，clone 里 `[assets] 未找到 chobits_assets.pck`、`[audio] missing` 只写日志，不影响判定。
+
+## 4. 十条路线（device_routes 全案）
+
+命令：
+
+```bash
+"$Godot" --headless --fixed-fps 60 --path port res://verify/device_routes.tscn -- --all-cases
+```
+
+逐案输出：
+
+```
+[device-routes] BEGIN case=end7 ending=166_end7
+[device-routes] END case=end7 checks=174 failures=0 growth=25 event_growth=35 event_writes=28 flag18=0
+[device-routes] BEGIN case=end9 ending=168_end9
+[device-routes] END case=end9 checks=180 failures=0 growth=0 event_growth=24 event_writes=21 flag18=0
+[device-routes] BEGIN case=end5 ending=164_end5
+[device-routes] END case=end5 checks=177 failures=0 growth=20 event_growth=29 event_writes=25 flag18=0
+[device-routes] BEGIN case=end6 ending=165_end6
+[device-routes] END case=end6 checks=182 failures=0 growth=0 event_growth=37 event_writes=29 flag18=0
+[device-routes] BEGIN case=end8 ending=167_end8
+[device-routes] END case=end8 checks=180 failures=0 growth=0 event_growth=24 event_writes=21 flag18=0
+[device-routes] BEGIN case=end10 ending=169_end10
+[device-routes] END case=end10 checks=180 failures=0 growth=0 event_growth=6 event_writes=12 flag18=0
+[device-routes] BEGIN case=end1 ending=160_end1
+[device-routes] END case=end1 checks=175 failures=0 growth=50 event_growth=9 event_writes=13 flag18=0
+[device-routes] BEGIN case=end2 ending=161_end2
+[device-routes] END case=end2 checks=175 failures=0 growth=65 event_growth=9 event_writes=13 flag18=0
+[device-routes] BEGIN case=end3 ending=162_end3
+[device-routes] END case=end3 checks=175 failures=0 growth=65 event_growth=9 event_writes=13 flag18=0
+[device-routes] BEGIN case=end4 ending=163_end4
+[device-routes] END case=end4 checks=171 failures=0 growth=65 event_growth=28 event_writes=21 flag18=1
+[device-routes] ending-gallery 已达成 10/10
+[device-routes] SUMMARY cases=10 failures=0 gallery=已达成 10/10 boundary=32/32
+```
+
+`SCRIPT ERROR` 计数 0。
+
+## 5. 十条独立路线（tools/qa/run_ending_routes.sh）
+
+命令：
+
+```bash
+GODOT="/path/Godot_v4.7.2-stable_win64_console.exe" bash tools/qa/run_ending_routes.sh
+```
+
+```
+OK   end7: checks=174 ending=166_end7
+OK   end9: checks=179 ending=168_end9
+OK   end5: checks=176 ending=164_end5
+OK   end6: checks=181 ending=165_end6
+OK   end8: checks=179 ending=167_end8
+OK   end10: checks=179 ending=169_end10
+OK   end1: checks=174 ending=160_end1
+OK   end2: checks=174 ending=161_end2
+OK   end3: checks=174 ending=162_end3
+OK   end4: checks=170 ending=163_end4
+ENDING_ROUTES_OK (10/10)
+```
+
+每条路线各自 `FULL_ROUTE_OK`，冷启动续玩（`--resume-ending`）也各自 `FULL_ROUTE_OK`。
+
+## 6. 静态可达性枚举
+
+```bash
+py -3 -B tools/port/ending_reachability.py
+```
+
+```
+daily training writes: [('intelligence', 5), ('trust', 5), ('affection', 5)]
+daily training options: ['intelligence', 'trust', 'affection', 'rest']
+Event300 AddParam writes: [('0x0b31a', [0, 2], 'intelligence', 2), ('0x0b43a', [0, 1], 'intelligence', 1)]
+day01 first ops: ['Event000', 'next_time']
+ENDING_REACHABILITY_OK
+```
+
+## 结局 ↔ 路线对应
+
+| 结局 | 槽位 | device_routes 用例 | run_ending_routes 用例 | checks |
+| --- | --- | --- | --- | --- |
+| END1 | 160_end1 | end1 | end1（balanced, target 19） | 175 / 174 |
+| END2 | 161_end2 | end2 | end2（focus intelligence） | 175 / 174 |
+| END3 | 162_end3 | end3 | end3（focus affection） | 175 / 174 |
+| END4 | 163_end4 | end4 | end4（focus trust + flag_18） | 171 / 170 |
+| END5 | 164_end5 | end5 | end5（middle flow） | 177 / 176 |
+| END6 | 165_end6 | end6 | end6（Day7 Event044+Event068） | 182 / 181 |
+| END7 | 166_end7 | end7 | end7（total, cap 10） | 174 / 174 |
+| END8 | 167_end8 | end8 | end8（intelligence cap 5） | 180 / 179 |
+| END9 | 168_end9 | end9 | end9（intelligence cap 5, rest） | 180 / 179 |
+| END10 | 169_end10 | end10 | end10（min affection） | 180 / 179 |
+
+十行十个不同槽位；`end4` 是唯一 `flag18=1` 的用例，与 `vm_Event017_rfunc` 的写入点一致。
+
+## 本轮修掉的问题
+
+1. `tools/qa/` 没随发布仓上线，README 引用的 `run_ending_routes.sh` 在 clone 里不存在 → 已补入 30 个文件。
+2. README 没写干净 clone 首次必须 `--import`，直接跑探针会在 autoload 解析阶段失败 → README 与 `port/README.md` 都补了起步步骤与失败症状。
+3. `audit_ending_thresholds.py` 需要仓库根放日版 ROM，README 原先没标注 → 已注明 ROM 文件名、SHA-256 与「缺 ROM 直接退出、不降级」的行为。
+
+## 未覆盖
+
+- 审计脚本对 ROM 的字节级复查未在 clone 里执行（clone 不带 ROM）；该步仍以主仓环境的结果为准。
+- `scene_checks`、截图基线等依赖真实贴图的套件未在 clone 里跑（clone 无 `port/assets`）。
