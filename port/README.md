@@ -9,7 +9,7 @@
 
 | 文件 | 大小 | 说明 |
 | --- | --- | --- |
-| `touch-shell-debug.apk` | 118,096,817 B | 代码、场景、JSON 清单、63 个音频、应用图标；不含贴图 |
+| `touch-shell-debug.apk` | 118,101,271 B | 代码、场景、JSON 清单、63 个音频、应用图标；包名 `com.chobits.chii`，应用名「人形电脑天使心」；不含贴图 |
 | `touch-shell-debug.apk.idsig` | 939,489 B | `adb install` 用的 v4 签名分片 |
 | `chobits_assets.pck` | 658,439,220 B | 1,925 张贴图（`assets/hd` + `assets/base`），运行时挂载 |
 | `debug.keystore` | 2,666 B | debug 签名密钥 |
@@ -21,8 +21,12 @@
 
 ```bash
 adb install -r port/build/touch-shell-debug.apk
-adb push port/build/chobits_assets.pck /sdcard/Android/data/com.chobits.port.shell/files/
+adb push port/build/chobits_assets.pck /sdcard/Android/data/com.chobits.chii/files/
 ```
+
+启动时先显示 `splash_screen.tscn`：从 `assets/hd/02_end` 的结局 CG 里随机挑一张淡入，
+点击或约 1.6 秒后进入标题。包名 `com.chobits.chii`，应用名「人形电脑天使心」。
+
 
 ## 主线行动地图
 
@@ -240,7 +244,8 @@ cd port/build && sha256sum touch-shell-debug.apk chobits_assets.pck > SHA256SUMS
 导出到 `build/touch-shell-routeqa-debug.apk`（自动跑十条结局路线并核对结局画廊 10/10）。安装 QA 包，将同一份 `chobits_assets.pck` 推到
 `/sdcard/Android/data/com.chobits.port.routeqa/files/`，启动后用 `adb logcat` 查看 `[device-routes]` 日志。
 测试会反复开新档。Android 跑测入口在启动用例前检查 QA 包的内部存档目录。日常游玩的 APK 使用
-`com.chobits.port.shell`，导出配置继续排除 `verify/*`。
+`com.chobits.chii`，导出配置继续排除 `verify/*`；QA 包只用于自动跑测，验证完应卸载，
+手机上只保留正式包。
 
 ## 全屏与刘海
 
