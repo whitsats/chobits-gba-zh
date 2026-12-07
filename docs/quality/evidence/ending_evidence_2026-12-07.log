@@ -1,0 +1,337 @@
+=== py -3 tools/port/audit_ending_thresholds.py ===
+== comparison handlers
+  opcode 0x24 -> handler 0x08006895: cmp/bne => ==
+  opcode 0x25 -> handler 0x08006961: branchless xor/normalize => !=
+  opcode 0x26 -> handler 0x08006a35: cmp/bge => <
+  opcode 0x27 -> handler 0x08006b01: cmp/ble => >
+  opcode 0x28 -> 0x0800a068 (default stub: yes)
+  opcode 0x29 -> 0x0800a068 (default stub: yes)
+
+== raw comparisons in the ending function: 32
+   opcodes used: 0x24(==), 0x27(>)
+
+== per-ending gate leaves
+END1:
+  affection > 17                           0x2d977/opcode 0x27
+  affection > 22                           0x2d9a9/opcode 0x27
+  affection > 9                            0x2d9dd/opcode 0x27
+  affection > intelligence                 0x2d9b0/opcode 0x27
+  flag[101] == 1                           0x2d8b7/opcode 0x24
+  flag[29] == 1                            0x2d93e/opcode 0x24
+  flag[89] == 1                            0x2d911/opcode 0x24
+  intelligence == affection                0x2d991/opcode 0x24
+  intelligence > 17                        0x2d96f/opcode 0x27
+  intelligence > 22                        0x2d983/opcode 0x27
+  intelligence > 9                         0x2d9d5/opcode 0x27
+  intelligence > affection                 0x2d98a/opcode 0x27
+  trust > 17                               0x2d968/opcode 0x27
+  trust > 22                               0x2d945/opcode 0x27
+  trust > 9                                0x2d9ce/opcode 0x27
+END2:
+  affection > 17                           0x2d977/opcode 0x27
+  affection > 9                            0x2d9dd/opcode 0x27
+  flag[101] == 1                           0x2d8b7/opcode 0x24
+  flag[29] == 1                            0x2d93e/opcode 0x24
+  flag[89] == 1                            0x2d911/opcode 0x24
+  intelligence == affection                0x2d991/opcode 0x24
+  intelligence > 17                        0x2d96f/opcode 0x27
+  intelligence > 22                        0x2d983/opcode 0x27
+  intelligence > 9                         0x2d9d5/opcode 0x27
+  intelligence > affection                 0x2d98a/opcode 0x27
+  trust > 17                               0x2d968/opcode 0x27
+  trust > 22                               0x2d945/opcode 0x27
+  trust > 9                                0x2d9ce/opcode 0x27
+END3:
+  affection > 17                           0x2d977/opcode 0x27
+  affection > 22                           0x2d9a9/opcode 0x27
+  affection > 9                            0x2d9dd/opcode 0x27
+  affection > intelligence                 0x2d9b0/opcode 0x27
+  flag[101] == 1                           0x2d8b7/opcode 0x24
+  flag[29] == 1                            0x2d93e/opcode 0x24
+  flag[89] == 1                            0x2d911/opcode 0x24
+  intelligence == affection                0x2d991/opcode 0x24
+  intelligence > 17                        0x2d96f/opcode 0x27
+  intelligence > 22                        0x2d983/opcode 0x27
+  intelligence > 9                         0x2d9d5/opcode 0x27
+  intelligence > affection                 0x2d98a/opcode 0x27
+  trust > 17                               0x2d968/opcode 0x27
+  trust > 22                               0x2d945/opcode 0x27
+  trust > 9                                0x2d9ce/opcode 0x27
+END4:
+  affection > 17                           0x2d977/opcode 0x27
+  affection > 9                            0x2d9dd/opcode 0x27
+  flag[101] == 1                           0x2d8b7/opcode 0x24
+  flag[29] == 1                            0x2d93e/opcode 0x24
+  flag[89] == 1                            0x2d911/opcode 0x24
+  intelligence > 17                        0x2d96f/opcode 0x27
+  intelligence > 9                         0x2d9d5/opcode 0x27
+  trust > 22                               0x2d945/opcode 0x27
+  trust > 9                                0x2d9ce/opcode 0x27
+END5:
+  affection > 17                           0x2d977/opcode 0x27
+  affection > 9                            0x2d9dd/opcode 0x27
+  flag[101] == 1                           0x2d8b7/opcode 0x24
+  flag[29] == 1                            0x2d93e/opcode 0x24
+  flag[89] == 1                            0x2d911/opcode 0x24
+  intelligence > 17                        0x2d96f/opcode 0x27
+  intelligence > 9                         0x2d9d5/opcode 0x27
+  trust > 17                               0x2d968/opcode 0x27
+  trust > 22                               0x2d945/opcode 0x27
+  trust > 9                                0x2d9ce/opcode 0x27
+END6:
+  affection > 9                            0x2d9dd/opcode 0x27
+  flag[101] == 1                           0x2d8b7/opcode 0x24
+  flag[89] == 1                            0x2d911/opcode 0x24
+  intelligence > 9                         0x2d9d5/opcode 0x27
+  trust > 9                                0x2d9ce/opcode 0x27
+END7:
+  affection > 6                            0x2d9ff/opcode 0x27
+  flag[101] == 1                           0x2d8b7/opcode 0x24
+  intelligence > 6                         0x2d9f7/opcode 0x27
+  trust > 6                                0x2d9f0/opcode 0x27
+END8:
+  affection > 17                           0x2d977/opcode 0x27
+  affection > 2                            0x2da21/opcode 0x27
+  affection > 6                            0x2d9ff/opcode 0x27
+  affection > 9                            0x2d9dd/opcode 0x27
+  flag[101] == 1                           0x2d8b7/opcode 0x24
+  flag[29] == 1                            0x2d93e/opcode 0x24
+  flag[89] == 1                            0x2d911/opcode 0x24
+  intelligence > 17                        0x2d96f/opcode 0x27
+  intelligence > 2                         0x2da19/opcode 0x27
+  intelligence > 6                         0x2d9f7/opcode 0x27
+  intelligence > 9                         0x2d9d5/opcode 0x27
+  trust > 17                               0x2d968/opcode 0x27
+  trust > 2                                0x2da12/opcode 0x27
+  trust > 22                               0x2d945/opcode 0x27
+  trust > 6                                0x2d9f0/opcode 0x27
+  trust > 9                                0x2d9ce/opcode 0x27
+END9:
+  affection > 2                            0x2da21/opcode 0x27
+  affection > 6                            0x2d9ff/opcode 0x27
+  flag[101] == 1                           0x2d8b7/opcode 0x24
+  intelligence > 2                         0x2da19/opcode 0x27
+  intelligence > 6                         0x2d9f7/opcode 0x27
+  trust > 2                                0x2da12/opcode 0x27
+  trust > 6                                0x2d9f0/opcode 0x27
+END10:
+  affection > 2                            0x2da21/opcode 0x27
+  affection > 6                            0x2d9ff/opcode 0x27
+  flag[101] == 1                           0x2d8b7/opcode 0x24
+  intelligence > 2                         0x2da19/opcode 0x27
+  intelligence > 6                         0x2d9f7/opcode 0x27
+  trust > 2                                0x2da12/opcode 0x27
+  trust > 6                                0x2d9f0/opcode 0x27
+
+ENDING_THRESHOLDS_OK
+=== py -3 tools/port/ending_reachability.py ===
+=== END1-END4 strict reachability audit ===
+tracked flags: 30; signed stats; day_flows=17
+=== policy: balanced ===
+day01: states=    12 max_trust= 3 max_int= 3 max_aff= 5 max_total= 5 (trust/int/aff=0/3/2)
+day02: states=   144 max_trust= 5 max_int= 7 max_aff= 6 max_total=13 (trust/int/aff=5/5/3)
+day03: states=   944 max_trust= 8 max_int= 8 max_aff=10 max_total=20 (trust/int/aff=5/5/10)
+day04: states=  1440 max_trust=15 max_int=10 max_aff=11 max_total=31 (trust/int/aff=13/7/11)
+day05: states=   411 max_trust=15 max_int=16 max_aff=16 max_total=38 (trust/int/aff=10/15/13)
+day06: states=  3544 max_trust=24 max_int=17 max_aff=17 max_total=50 (trust/int/aff=24/13/13)
+day07: states= 34940 max_trust=26 max_int=23 max_aff=25 max_total=62 (trust/int/aff=24/20/18)
+day08: states=  8043 max_trust=27 max_int=24 max_aff=25 max_total=69 (trust/int/aff=22/23/24)
+day09: states=  4222 max_trust=27 max_int=24 max_aff=28 max_total=73 (trust/int/aff=26/23/24)
+day10: states= 12028 max_trust=28 max_int=27 max_aff=29 max_total=77 (trust/int/aff=24/27/26)
+day11: states= 11572 max_trust=30 max_int=28 max_aff=33 max_total=82 (trust/int/aff=30/27/25)
+day12: states= 53280 max_trust=31 max_int=30 max_aff=38 max_total=89 (trust/int/aff=27/27/35)
+day13: states= 36312 max_trust=31 max_int=32 max_aff=41 max_total=95 (trust/int/aff=29/28/38)
+day14: states= 75744 max_trust=32 max_int=32 max_aff=44 max_total=98 (trust/int/aff=30/28/40)
+=== policy: intelligence ===
+day01: states=    12 max_trust= 3 max_int= 3 max_aff= 5 max_total= 5 (trust/int/aff=0/3/2)
+day02: states=   144 max_trust= 5 max_int= 7 max_aff= 6 max_total=13 (trust/int/aff=5/5/3)
+day03: states=   944 max_trust= 8 max_int= 8 max_aff=10 max_total=20 (trust/int/aff=5/5/10)
+day04: states=  1440 max_trust=15 max_int=10 max_aff=11 max_total=31 (trust/int/aff=13/7/11)
+day05: states=   411 max_trust=15 max_int=16 max_aff=16 max_total=38 (trust/int/aff=10/15/13)
+day06: states=  3544 max_trust=24 max_int=17 max_aff=17 max_total=50 (trust/int/aff=24/13/13)
+day07: states= 34940 max_trust=26 max_int=23 max_aff=25 max_total=62 (trust/int/aff=24/20/18)
+day08: states=  8084 max_trust=27 max_int=25 max_aff=25 max_total=69 (trust/int/aff=22/23/24)
+day09: states=  6390 max_trust=27 max_int=30 max_aff=28 max_total=75 (trust/int/aff=22/27/26)
+day10: states= 19484 max_trust=28 max_int=37 max_aff=29 max_total=83 (trust/int/aff=23/35/25)
+day11: states= 19152 max_trust=30 max_int=44 max_aff=33 max_total=93 (trust/int/aff=24/42/27)
+day12: states= 90456 max_trust=31 max_int=51 max_aff=38 max_total=105 (trust/int/aff=26/48/31)
+day13: states= 60024 max_trust=31 max_int=58 max_aff=41 max_total=115 (trust/int/aff=25/55/35)
+day14: states=126416 max_trust=32 max_int=63 max_aff=44 max_total=123 (trust/int/aff=25/60/38)
+=== policy: trust ===
+day01: states=    12 max_trust= 3 max_int= 3 max_aff= 5 max_total= 5 (trust/int/aff=0/3/2)
+day02: states=   144 max_trust= 5 max_int= 7 max_aff= 6 max_total=13 (trust/int/aff=5/5/3)
+day03: states=   944 max_trust= 8 max_int= 8 max_aff=10 max_total=20 (trust/int/aff=5/5/10)
+day04: states=  1440 max_trust=15 max_int=10 max_aff=11 max_total=31 (trust/int/aff=13/7/11)
+day05: states=   411 max_trust=15 max_int=16 max_aff=16 max_total=38 (trust/int/aff=10/15/13)
+day06: states=  3544 max_trust=24 max_int=17 max_aff=17 max_total=50 (trust/int/aff=24/13/13)
+day07: states= 34940 max_trust=26 max_int=23 max_aff=25 max_total=62 (trust/int/aff=24/20/18)
+day08: states=  8059 max_trust=27 max_int=24 max_aff=25 max_total=69 (trust/int/aff=22/23/24)
+day09: states=  5952 max_trust=32 max_int=24 max_aff=28 max_total=75 (trust/int/aff=27/23/25)
+day10: states= 17944 max_trust=38 max_int=27 max_aff=29 max_total=83 (trust/int/aff=33/25/25)
+day11: states= 17852 max_trust=45 max_int=28 max_aff=33 max_total=93 (trust/int/aff=39/27/27)
+day12: states= 86064 max_trust=51 max_int=30 max_aff=38 max_total=105 (trust/int/aff=46/28/31)
+day13: states= 58152 max_trust=56 max_int=32 max_aff=41 max_total=115 (trust/int/aff=51/30/34)
+day14: states=122800 max_trust=62 max_int=32 max_aff=44 max_total=123 (trust/int/aff=56/30/37)
+=== policy: affection ===
+day01: states=    12 max_trust= 3 max_int= 3 max_aff= 5 max_total= 5 (trust/int/aff=0/3/2)
+day02: states=   144 max_trust= 5 max_int= 7 max_aff= 6 max_total=13 (trust/int/aff=5/5/3)
+day03: states=   944 max_trust= 8 max_int= 8 max_aff=10 max_total=20 (trust/int/aff=5/5/10)
+day04: states=  1440 max_trust=15 max_int=10 max_aff=11 max_total=31 (trust/int/aff=13/7/11)
+day05: states=   411 max_trust=15 max_int=16 max_aff=16 max_total=38 (trust/int/aff=10/15/13)
+day06: states=  3544 max_trust=24 max_int=17 max_aff=17 max_total=50 (trust/int/aff=24/13/13)
+day07: states= 34940 max_trust=26 max_int=23 max_aff=25 max_total=62 (trust/int/aff=24/20/18)
+day08: states=  8055 max_trust=27 max_int=24 max_aff=26 max_total=69 (trust/int/aff=22/23/24)
+day09: states=  6264 max_trust=27 max_int=24 max_aff=32 max_total=75 (trust/int/aff=21/23/31)
+day10: states= 19444 max_trust=28 max_int=27 max_aff=38 max_total=83 (trust/int/aff=23/24/36)
+day11: states= 19080 max_trust=30 max_int=28 max_aff=46 max_total=93 (trust/int/aff=25/27/41)
+day12: states= 86168 max_trust=31 max_int=30 max_aff=56 max_total=105 (trust/int/aff=26/28/51)
+day13: states= 56888 max_trust=31 max_int=32 max_aff=64 max_total=115 (trust/int/aff=25/30/60)
+day14: states=116288 max_trust=32 max_int=32 max_aff=72 max_total=123 (trust/int/aff=26/30/67)
+=== day-by-day cumulative witness policy (balanced) ===
+day01: states=    12 max_trust= 3 max_int= 3 max_aff= 5 max_total= 5 (trust/int/aff=0/3/2)
+day02: states=   144 max_trust= 5 max_int= 7 max_aff= 6 max_total=13 (trust/int/aff=5/5/3)
+day03: states=   944 max_trust= 8 max_int= 8 max_aff=10 max_total=20 (trust/int/aff=5/5/10)
+day04: states=  1440 max_trust=15 max_int=10 max_aff=11 max_total=31 (trust/int/aff=13/7/11)
+day05: states=   411 max_trust=15 max_int=16 max_aff=16 max_total=38 (trust/int/aff=10/15/13)
+day06: states=  3544 max_trust=24 max_int=17 max_aff=17 max_total=50 (trust/int/aff=24/13/13)
+day07: states= 34940 max_trust=26 max_int=23 max_aff=25 max_total=62 (trust/int/aff=24/20/18)
+day08: states=  8043 max_trust=27 max_int=24 max_aff=25 max_total=69 (trust/int/aff=22/23/24)
+day09: states=  4222 max_trust=27 max_int=24 max_aff=28 max_total=73 (trust/int/aff=26/23/24)
+day10: states= 12028 max_trust=28 max_int=27 max_aff=29 max_total=77 (trust/int/aff=24/27/26)
+day11: states= 11572 max_trust=30 max_int=28 max_aff=33 max_total=82 (trust/int/aff=30/27/25)
+day12: states= 53280 max_trust=31 max_int=30 max_aff=38 max_total=89 (trust/int/aff=27/27/35)
+day13: states= 36312 max_trust=31 max_int=32 max_aff=41 max_total=95 (trust/int/aff=29/28/38)
+day14: states= 75744 max_trust=32 max_int=32 max_aff=44 max_total=98 (trust/int/aff=30/28/40)
+FINAL states=441248 max_trust/int/aff=62/63/72 max_total=123 witness=25/60/38
+=== ending predicate counts (model states) ===
+ending1: 0
+ending2: 40540
+ending3: 72044
+ending4: 78048
+ending5: 0
+ending6: 29992
+ending7: 220624
+ending8: 0
+ending9: 0
+ending10: 0
+=== END1-END4 box counts ===
+END1-3_box_17/17/17: 441248
+END2_box_17/22/17: 441248
+END3_box_17/17/22: 441248
+END4_box_flag29_22/17/17: 181728
+control_box_0/0/0: 441248 (must be > 0)
+flag29 setters: [('vm_Event026', 111, 1)]
+flag18 setters: [('vm_Event017_rfunc', 16, 1)]
+flag18 references: [('day_flows.day06', '/blocks[2]/branch/condition/left', 18)]
+AddChiParam/AddOmeza counts: {'AddChiParam0': 171, 'AddChiParam1': 80, 'AddChiParam2': 20, 'AddChiParam3': 11, 'AddChiParamData0': 1, 'AddChiParamData1': 1, 'AddChiParamData3': 2, 'AddChiParamDataDown': 2, 'AddChiParamDown': 21, 'AddOmezaEmotion': 1}
+ending stat names: ['affection', 'intelligence', 'trust']
+missing events: {'Event013': [], 'Event029': [], 'Event058': []}
+daily training entry: day02-day14 flow head -> vm_DailyTraining
+daily training writes: [('intelligence', 5), ('trust', 5), ('affection', 5)]
+daily training options: ['intelligence', 'trust', 'affection', 'rest']
+Event300 AddParam writes: [('0x0b31a', [0, 2], 'intelligence', 2), ('0x0b43a', [0, 1], 'intelligence', 1)]
+day01 first ops: ['Event000', 'next_time']
+NOTE: ending1 is route-verified (see end1 route), not counted here.
+ENDING_REACHABILITY_OK
+=== bash tools/qa/run_ending_routes.sh ===
+=== end7 (166_end7) ===
+OK   end7: checks=174 ending=166_end7 log=.tmp/ending_routes/end7.log
+=== end9 (168_end9) ===
+OK   end9: checks=179 ending=168_end9 log=.tmp/ending_routes/end9.log
+=== end5 (164_end5) ===
+OK   end5: checks=176 ending=164_end5 log=.tmp/ending_routes/end5.log
+=== end6 (165_end6) ===
+OK   end6: checks=181 ending=165_end6 log=.tmp/ending_routes/end6.log
+=== end8 (167_end8) ===
+OK   end8: checks=179 ending=167_end8 log=.tmp/ending_routes/end8.log
+=== end10 (169_end10) ===
+OK   end10: checks=179 ending=169_end10 log=.tmp/ending_routes/end10.log
+=== end1 (160_end1) ===
+OK   end1: checks=174 ending=160_end1 log=.tmp/ending_routes/end1.log
+=== end2 (161_end2) ===
+OK   end2: checks=174 ending=161_end2 log=.tmp/ending_routes/end2.log
+=== end3 (162_end3) ===
+OK   end3: checks=174 ending=162_end3 log=.tmp/ending_routes/end3.log
+=== end4 (163_end4) ===
+OK   end4: checks=170 ending=163_end4 log=.tmp/ending_routes/end4.log
+ENDING_ROUTES_OK (10/10)
+ENDING_EVIDENCE_OK (docs/quality/evidence/ending_evidence_2026-12-07.log)
+
+=== 运行期成长/flag 写入（device_routes.tscn 单路线，提交 bd38272 的代码） ===
+[route-stat-write] scene=vm_DailyTraining key=intelligence delta=+5 before=0 after=5
+[route-growth] scene=vm_DailyTraining choice=intelligence before={ "trust": 0, "intelligence": 0, "affection": 0 } after={ "trust": 0, "intelligence": 5, "affection": 0 } delta={ "intelligence": 5 }
+[route-stat-write] scene=vm_Event300 key=affection delta=+1 before=0 after=1
+[route-stat-write] scene=vm_Event300 key=intelligence delta=+2 before=5 after=7
+[route-stat-write] scene=vm_DailyTraining key=trust delta=+5 before=0 after=5
+[route-growth] scene=vm_DailyTraining choice=trust before={ "trust": 0, "intelligence": 7, "affection": 1 } after={ "trust": 5, "intelligence": 7, "affection": 1 } delta={ "trust": 5 }
+[route-stat-write] scene=vm_DailyTraining key=affection delta=+5 before=1 after=6
+[route-growth] scene=vm_DailyTraining choice=affection before={ "trust": 5, "intelligence": 7, "affection": 1 } after={ "trust": 5, "intelligence": 7, "affection": 6 } delta={ "affection": 5 }
+[route-stat-write] scene=vm_DailyTraining key=trust delta=+5 before=5 after=10
+[route-growth] scene=vm_DailyTraining choice=trust before={ "trust": 5, "intelligence": 7, "affection": 6 } after={ "trust": 10, "intelligence": 7, "affection": 6 } delta={ "trust": 5 }
+[route-stat-write] scene=vm_Event018 key=trust delta=+2 before=10 after=12
+[route-stat-write] scene=vm_DailyTraining key=affection delta=+5 before=6 after=11
+[route-growth] scene=vm_DailyTraining choice=affection before={ "trust": 12, "intelligence": 7, "affection": 6 } after={ "trust": 12, "intelligence": 7, "affection": 11 } delta={ "affection": 5 }
+[route-stat-write] scene=vm_Event306 key=trust delta=+1 before=12 after=13
+[route-stat-write] scene=vm_Event031 key=intelligence delta=+1 before=7 after=8
+[route-stat-write] scene=vm_DailyTraining key=intelligence delta=+5 before=8 after=13
+[route-growth] scene=vm_DailyTraining choice=intelligence before={ "trust": 13, "intelligence": 8, "affection": 11 } after={ "trust": 13, "intelligence": 13, "affection": 11 } delta={ "intelligence": 5 }
+[route-stat-write] scene=vm_DailyTraining key=affection delta=+5 before=11 after=16
+[route-growth] scene=vm_DailyTraining choice=affection before={ "trust": 13, "intelligence": 13, "affection": 11 } after={ "trust": 13, "intelligence": 13, "affection": 16 } delta={ "affection": 5 }
+[route-stat-write] scene=vm_Event209 key=intelligence delta=+3 before=13 after=16
+[route-stat-write] scene=vm_DailyTraining key=trust delta=+5 before=13 after=18
+[route-growth] scene=vm_DailyTraining choice=trust before={ "trust": 13, "intelligence": 16, "affection": 16 } after={ "trust": 18, "intelligence": 16, "affection": 16 } delta={ "trust": 5 }
+[route-stat-write] scene=vm_DailyTraining key=intelligence delta=+5 before=16 after=21
+[route-growth] scene=vm_DailyTraining choice=intelligence before={ "trust": 18, "intelligence": 16, "affection": 16 } after={ "trust": 18, "intelligence": 21, "affection": 16 } delta={ "intelligence": 5 }
+[route-stat-write] scene=vm_Event309 key=intelligence delta=-1 before=21 after=20
+[route-stat-write] scene=vm_DailyTraining key=affection delta=+5 before=16 after=21
+[route-growth] scene=vm_DailyTraining choice=affection before={ "trust": 18, "intelligence": 20, "affection": 16 } after={ "trust": 18, "intelligence": 20, "affection": 21 } delta={ "affection": 5 }
+[route-stat-write] scene=vm_Event310 key=intelligence delta=-1 before=20 after=19
+[route-stat-write] scene=vm_Event310 key=trust delta=+1 before=18 after=19
+[route-stat-write] scene=vm_Event061 key=trust delta=+1 before=19 after=20
+[route-growth] scene=vm_DailyTraining choice=rest before={ "trust": 20, "intelligence": 19, "affection": 21 } after={ "trust": 20, "intelligence": 19, "affection": 21 } delta={  }
+[route-stat-write] scene=vm_Event313_CHI key=trust delta=+1 before=20 after=21
+[route-growth] scene=vm_DailyTraining choice=rest before={ "trust": 21, "intelligence": 19, "affection": 21 } after={ "trust": 21, "intelligence": 19, "affection": 21 } delta={  }
+[route-stat-write] scene=vm_Event315 key=trust delta=+1 before=21 after=22
+[route-growth] scene=vm_DailyTraining choice=rest before={ "trust": 22, "intelligence": 19, "affection": 21 } after={ "trust": 22, "intelligence": 19, "affection": 21 } delta={  }
+[route-stat-write] scene=vm_Event084 key=affection delta=-3 before=21 after=18
+[route-growth-summary] training_choices=13 training_growth=+50 event_writes=13 event_growth=+9 all_writes=23 flag18_writes=0
+
+=== end4 flag_18 写入 ===
+[route-flag] scene=vm_Event017_rfunc option_set_flag_18 source=GameState.add_flag
+[route-growth-summary] training_choices=13 training_growth=+65 event_writes=21 event_growth=+28 all_writes=34 flag18_writes=1
+
+=== 敏感度：end7 育成 rest（去掉 +5）===
+[full-route] FAIL: Day14 只记录预期尾声 166_end7（实际 ["168_end9"]）
+[route-growth-summary] training_choices=13 training_growth=+0 event_writes=27 event_growth=+34 all_writes=27 flag18_writes=0
+=== 对照：end7 正常路线 ===
+[full-route] PASS Day14 只记录预期尾声 166_end7（实际 ["166_end7"]）
+[route-growth-summary] training_choices=13 training_growth=+25 event_writes=28 event_growth=+35 all_writes=33 flag18_writes=0
+=== 敏感度：end4 去掉 CASE_FLAG18 ===
+[full-route] FAIL: Day14 只记录预期尾声 163_end4（实际 ["162_end3"]）
+[route-growth-summary] training_choices=13 training_growth=+65 event_writes=22 event_growth=+23 all_writes=35 flag18_writes=0
+=== 对照：end4 正常路线 ===
+[route-flag] scene=vm_Event017_rfunc option_set_flag_18 source=GameState.add_flag
+[full-route] PASS Day14 只记录预期尾声 163_end4（实际 ["163_end4"]）
+[route-growth-summary] training_choices=13 training_growth=+65 event_writes=21 event_growth=+28 all_writes=34 flag18_writes=1
+
+=== 十条路线（device_routes.tscn --all-cases，PC）===
+[device-routes] END case=end7 checks=174 failures=0 growth=25 event_growth=35 event_writes=28 flag18=0
+[device-routes] END case=end9 checks=180 failures=0 growth=0 event_growth=24 event_writes=21 flag18=0
+[device-routes] END case=end5 checks=177 failures=0 growth=20 event_growth=29 event_writes=25 flag18=0
+[device-routes] END case=end6 checks=182 failures=0 growth=0 event_growth=37 event_writes=29 flag18=0
+[device-routes] END case=end8 checks=180 failures=0 growth=0 event_growth=24 event_writes=21 flag18=0
+[device-routes] END case=end10 checks=180 failures=0 growth=0 event_growth=6 event_writes=12 flag18=0
+[device-routes] END case=end1 checks=175 failures=0 growth=50 event_growth=9 event_writes=13 flag18=0
+[device-routes] END case=end2 checks=175 failures=0 growth=65 event_growth=9 event_writes=13 flag18=0
+[device-routes] END case=end3 checks=175 failures=0 growth=65 event_growth=9 event_writes=13 flag18=0
+[device-routes] END case=end4 checks=171 failures=0 growth=65 event_growth=28 event_writes=21 flag18=1
+[device-routes] SUMMARY cases=10 failures=0 gallery=已达成 10/10 boundary=32/32
+
+=== scene_checks ===
+[scene-checks] 18516 项检查，失败 0 项
+SCENE_CHECKS_OK
+
+=== APK/PCK ===
+
+APK_SPLIT_CHECKS_OK
+贴图内容与尺寸请运行: godot --headless --path port res://tests/pack_checks.tscn -- <pck>

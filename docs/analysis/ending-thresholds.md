@@ -218,7 +218,7 @@ option_set_flag_18 source=GameState.add_flag`。
 
 | 来源 | 路线 | 正常结果 | 拿掉来源 | 恢复 |
 | --- | --- | --- | --- | --- |
-| 育成 +5 | end7（`CASE_STAT=total`） | `166_end7`，`training_growth=+65` | `CASE_TRAIN=rest` → `168_end9` | 恢复 `CASE_TRAIN=balanced` → `166_end7` |
+| 育成 +5 | end7（`CASE_STAT=total`） | `166_end7`，`training_growth=+25` | `CASE_TRAIN=rest`（`training_growth=+0`）→ `168_end9` | 恢复 `CASE_TRAIN=balanced` → `166_end7` |
 | `flag_18` | end4（`CASE_FLAG18=1`） | `163_end4`，`flag18_writes=1` | 去掉 `CASE_FLAG18` → `162_end3` | 恢复 `CASE_FLAG18=1` → `163_end4` |
 
 （`CASE_TRAIN=rest` 的 end1 路线会掉到无结局可匹配，说明 +5 育成是 END1 数值门槛的必要来源；
