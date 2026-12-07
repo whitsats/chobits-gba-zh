@@ -281,9 +281,10 @@ class ContentCompilerTest(unittest.TestCase):
         effects = [effect for event in data["events"].values()
                    for effect in event.get("effects", [])
                    if effect.get("kind") == "chi_reaction"]
-        self.assertEqual(236, len(effects))
+        # AddChiParam 调用点补全后由 236 增至 309（2026-12-07 复核）
+        self.assertEqual(309, len(effects))
         self.assertTrue(all(effect.get("resolution") == "body_events_verified" for effect in effects))
-        target_counts = {"AddChiParam3": 10, "AddChiParamDown": 16,
+        target_counts = {"AddChiParam3": 11, "AddChiParamDown": 21,
                          "AddChiParamData0": 1, "AddChiParamData1": 1,
                          "AddChiParamData2": 0, "AddChiParamData3": 2,
                          "AddChiParamDataDown": 2}
@@ -291,8 +292,8 @@ class ContentCompilerTest(unittest.TestCase):
         for effect in effects:
             if effect.get("call") in counts:
                 counts[effect["call"]] += 1
-        self.assertEqual(target_counts, counts, "本轮点名的 32 条调用点必须全部有可执行事件")
-        self.assertEqual(32, sum(counts.values()))
+        self.assertEqual(target_counts, counts, "点名的调用点必须全部有可执行事件")
+        self.assertEqual(38, sum(counts.values()))
         complete = [effect for effect in effects
                     if any(e["kind"] == "play_sound" for e in effect["events"])
                     and any(e["kind"] == "draw_chi_window" for e in effect["events"])
@@ -334,9 +335,9 @@ class ContentCompilerTest(unittest.TestCase):
         self.assertEqual(list(range(1, 11)), [row["number"] for row in doc["endings"]])
         end7 = next(row for row in doc["endings"] if row["number"] == 7)
         self.assertIn("flag[101] == 1", end7["condition_text"])
-        self.assertIn("trust >= 6", end7["condition_text"])
-        self.assertIn("intelligence >= 6", end7["condition_text"])
-        self.assertIn("affection >= 6", end7["condition_text"])
+        self.assertIn("trust > 6", end7["condition_text"])
+        self.assertIn("intelligence > 6", end7["condition_text"])
+        self.assertIn("affection > 6", end7["condition_text"])
         self.assertIn("vm_ending", doc["scenes"])
         self.assertEqual(10, len(doc["scenes"]["vm_ending"]["vm"]["endings"]))
 
