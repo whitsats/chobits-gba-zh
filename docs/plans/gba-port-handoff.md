@@ -10,7 +10,7 @@
 - 本轮打磨已进入本构建：首屏（标题→OP 交接）、背景切换、BGM 切换、地图（描边/压暗/图钉/日期胶囊）与暂停菜单、鉴赏、声音测试；声音测试详情曲名与 `audio_manifest.json` 一一对应（63 条 `id`/`name` 配对断言）。文档与 `port/build` 已按最终包对齐，`SHA256SUMS` 校验通过。
 - 安装包：`port/build/touch-shell-debug.apk`（117,703,601 B，2026-12-06 由当前源码重导出，SHA256 `cb346c53b45a39494e0105c0f5bbb97a61a86436c74bb408862e03787d276f8d`；含全局结局/CG 解锁档、写入失败补写、返回键修复）+ `port/build/chobits_assets.pck`（658,355,112 B，SHA256 `db8a6bc8…f368`，与当前 `port/assets` 逐文件对齐）。设备 24069RA21C（Android 16，1220×2712）此前安装并验收的是上一版 `c2d0f85e…6f64`（2026-12-05），本轮设备未连接、新包尚未装机复验；12-05 的真机证据（首屏→新建记录→OP→序章→推进→存档→冷启动续档、10 分钟 soak、用户手打尾声 5–10 六条完整路线、代理 QA 探针六路线 `SUMMARY cases=6 failures=0`）对应那个历史包。三种验收分开记录（详见最终证据日志）。
 - 结局/CG 解锁已改为全局档 `user://ending_profile.json`：新建记录只清当前局；每次启动扫描自动档和 3 个手动档，补回已写入槽位但尚未写入全局档的解锁，写失败时下次覆盖自动档前先重试。本次修复后十条结局都有真实路线证据（每条路线独立存档目录，`ENDING_ROUTES_OK (10/10)`）；设备上的 6/10 对应 12-05 历史包。
-- 证据：本轮修复复验见 [current_checks_2026-12-06.log](../../docs/quality/evidence/current_checks_2026-12-06.log)；最终树全量验证见 [final_tree_2026-12-05.log](../../docs/quality/evidence/final_tree_2026-12-05.log)，更早的 19 套无头回归见 [final_suite_2026-12-05.log](../../docs/quality/evidence/final_suite_2026-12-05.log)；本轮真机截图见 `.tmp/device/04_unlocked.png`（标题）、`05_new_record.png`（新建记录）、`07_op.png`（OP）、`08_vn.png`（序章立绘/对白）、`12_resume.png`（续档）、`13_cold_resume.png`（冷启动续档）。
+- 证据：本轮修复复验见 [current_checks_2026-12-06.log](../../docs/quality/evidence/current_checks_2026-12-06.log)；当前数据 21 个目标的全量回归见 [full_regression_2026-12-07.log](../../docs/quality/evidence/full_regression_2026-12-07.log)（rc 全 0）；最终树全量验证见 [final_tree_2026-12-05.log](../../docs/quality/evidence/final_tree_2026-12-05.log)，更早的 19 套无头回归见 [final_suite_2026-12-05.log](../../docs/quality/evidence/final_suite_2026-12-05.log)；本轮真机截图见 `.tmp/device/04_unlocked.png`（标题）、`05_new_record.png`（新建记录）、`07_op.png`（OP）、`08_vn.png`（序章立绘/对白）、`12_resume.png`（续档）、`13_cold_resume.png`（冷启动续档）。
 
 ## 剩余工作
 
@@ -72,12 +72,12 @@ try {
 | 行动地图组合 | 450 个布局用例，0 失败。 |
 | 行动地图 `--require-complete` | 退出 0：`custom=true`、`missing={}`、`views_without_all_anchors=0`。 |
 | 日程 | `day_flow_checks` 50 / `schedule_checks` 47，0 失败。 |
-| 剧本与场景 | `scene_checks` 17734，0 失败。 |
+| 剧本与场景 | `scene_checks` 18516，0 失败。 |
 | VN 点击 | `vn_click_checks` 85，含点图钉、点标签、空白不选、独立底图坐标、返回键逐级关闭活动界面。 |
 | 鉴赏与声音测试 | `gallery_checks` 170（两种横屏）、`sound_room_checks` 112。 |
 | 首屏与音频 | `startup_checks` 43、`audio_op_checks` 94、`op_handoff_probe` 29。 |
 | 其余系统 | `event_rules` 106、`minigame` 175、`save_migration` 33、`save_recovery` 12、`shop_wardrobe` 36、`ending_gallery` 74、`asset_checks` 74、`pack_checks` 23。 |
-| 主线 E2E | `mainline_probe` 57，含自动/手动存档、读档恢复、返回标题继续。 |
+| 主线 E2E | `mainline_probe` 59，含自动/手动存档、读档恢复、返回标题继续；另有 `day_flow_probe` 77、`story_continuity_probe` 36。 |
 | 十条结局路线 | END1–END10 各路线均无失败（END7 158、END9 163、END5 160、END6 165、END8 163、END10 163、END1/2/3 158、END4 153），收尾 `ENDING_ROUTES_OK (10/10)`；`ending_reachability.py` 输出 `ENDING_REACHABILITY_OK`。需要复跑时在仓库根目录用 Git Bash 执行 `bash tools/qa/run_ending_routes.sh`。 |
 
 ## 已完成的旧验收项

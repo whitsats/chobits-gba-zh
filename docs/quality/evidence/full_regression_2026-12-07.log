@@ -1,0 +1,90 @@
+# 2026-12-07 全量无头回归（十条结局可达性修正后的最终数据）
+# 套件：14 个 tests/*.tscn + 5 个 verify 探针 + 2 个端到端探针；全部使用隔离的空 APPDATA。
+# 命令模板：Godot --headless --fixed-fps 60 --path port res://tests/<name>.tscn
+#          Godot --headless --fixed-fps 60 --path port --script res://verify/<name>.gd
+
+===== asset_checks rc=0
+[asset-checks] 74 项检查，失败 0 项
+ASSET_CHECKS_OK
+
+===== audio_op_checks rc=0
+[audio-op-checks] 94 项检查，失败 0 项
+AUDIO_OP_CHECKS_OK
+
+===== day_flow_checks rc=0
+[day-flow] checks=52 failures=0
+DAY_FLOW_CHECKS_OK
+
+===== ending_gallery_checks rc=0
+[ending-gallery] checks=74 failures=0
+ENDING_GALLERY_CHECKS_OK
+
+===== event_rules_checks rc=0
+[event-rules] checks=106 failures=0
+EVENT_RULES_CHECKS_OK
+
+===== minigame_checks rc=0
+[minigame-checks] 175 项检查，失败 0 项
+MINIGAME_CHECKS_OK
+
+===== scene_checks rc=0
+[scene-checks] 18516 项检查，失败 0 项
+SCENE_CHECKS_OK
+
+===== save_migration_checks rc=0
+[save-migration] checks=33 failures=0
+SAVE_MIGRATION_CHECKS_OK
+
+===== save_recovery_checks rc=0
+[save-recovery] checks=12 failures=0
+SAVE_RECOVERY_CHECKS_OK
+
+===== schedule_checks rc=0
+[schedule] checks=47 failures=0
+SCHEDULE_CHECKS_OK
+
+===== shop_wardrobe_checks rc=0
+[shop-wardrobe] checks=36 failures=0
+SHOP_WARDROBE_CHECKS_OK
+
+===== startup_checks rc=0
+[startup-checks] checks=43 failures=0
+STARTUP_CHECKS_OK 43/43
+
+===== vn_click_checks rc=0
+[vn-click-checks] checks=85 failures=0
+VN_CLICK_CHECKS_OK
+
+===== pack_checks rc=0
+[pack-checks] 23 项检查，失败 0 项
+PACK_CHECKS_OK
+
+===== gallery_checks rc=0
+[gallery] checks=170 failures=0 elapsed_ms=3015 sizes=1920x1080,2520x1080
+GALLERY_CHECKS_OK
+
+===== sound_room_checks rc=0
+[sound-room] checks=112 failures=0
+SOUND_ROOM_CHECKS_OK
+
+===== op_handoff_probe rc=0
+[probe] summary checks=29 failures=0 op_bgm=B01 prologue_bgm=B15
+OP_HANDOFF_PROBE_OK 29/29
+
+===== mainline_probe rc=0
+[mainline] checks=59 failures=0
+MAINLINE_PROBE_OK
+
+===== action_map_layout_probe rc=0
+[action-map] layout_cases=450 failures=0
+
+===== day_flow_probe rc=0
+[day-flow-e2e] checks=77 failures=0
+DAY_FLOW_E2E_OK
+
+===== story_continuity_probe rc=0
+[story-continuity] checks=36 failures=0
+STORY_CONTINUITY_OK
+
+FAILURES=0
+FULL_REGRESSION_OK

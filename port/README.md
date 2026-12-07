@@ -126,11 +126,11 @@ Godot=local/dl/Godot_v4.7.2-stable_win64_console.exe
 
 $Godot --headless --path port res://tests/asset_checks.tscn            # 74
 $Godot --headless --audio-driver Dummy --path port res://tests/audio_op_checks.tscn   # 94
-$Godot --headless --path port res://tests/day_flow_checks.tscn         # 50
+$Godot --headless --path port res://tests/day_flow_checks.tscn         # 52
 $Godot --headless --fixed-fps 60 --path port res://tests/ending_gallery_checks.tscn   # 74
 $Godot --headless --fixed-fps 60 --path port res://tests/event_rules_checks.tscn      # 106
 $Godot --headless --path port res://tests/minigame_checks.tscn         # 175
-$Godot --headless --path port res://tests/scene_checks.tscn            # 17734
+$Godot --headless --path port res://tests/scene_checks.tscn            # 18516
 $Godot --headless --fixed-fps 60 --path port res://tests/save_migration_checks.tscn   # 33
 $Godot --headless --fixed-fps 60 --path port res://tests/save_recovery_checks.tscn    # 12
 $Godot --headless --fixed-fps 60 --path port res://tests/schedule_checks.tscn         # 47
@@ -141,17 +141,20 @@ $Godot --headless --path port res://tests/pack_checks.tscn -- build/chobits_asse
 $Godot --headless --path port res://verify/gallery_checks.tscn         # 170
 $Godot --headless --path port res://verify/sound_room_checks.tscn      # 112
 $Godot --headless --audio-driver Dummy --fixed-fps 60 --path port res://verify/op_handoff_probe.tscn  # 29
-$Godot --headless --audio-driver Dummy --fixed-fps 60 --path port --script res://verify/mainline_probe.gd  # 57
+$Godot --headless --audio-driver Dummy --fixed-fps 60 --path port --script res://verify/mainline_probe.gd  # 59
+$Godot --headless --fixed-fps 60 --path port --script res://verify/day_flow_probe.gd     # 77
+$Godot --headless --fixed-fps 60 --path port --script res://verify/story_continuity_probe.gd  # 36
 ```
 
 第 19 个套件是上面「主线行动地图」里的 `action_map_layout_probe --require-complete`（450 个布局用例）；
-`final_suite_2026-12-05.log` 记录的就是这 19 个套件全部 rc=0。
+外加 `day_flow_probe`、`story_continuity_probe` 两个端到端探针。`final_suite_2026-12-05.log` 记录 19 个套件，
+`full_regression_2026-12-07.log` 记录当前数据下 21 个目标全部 rc=0。
 
 `tests/` 里是断言套件，`verify/` 里是探针与截图工具（`ui_aspect_capture`、`stage_capture`、`startup_capture`、
 `game_capture`）——截图输出在 `port/screenshots/`，改动布局后可重建。
 
 `scene_checks.gd` 每次运行都扫描 26 个运行时 UI 源文件与 `scenes.json` 的显示字段，按 v0.9.6 译稿做正向比对，
-非译稿项必须列进 `tests/runtime_text_whitelist.json` 并写明理由；当前 `total=621 translation=382 whitelist=239 unaligned=0`，
+非译稿项必须列进 `tests/runtime_text_whitelist.json` 并写明理由；当前 `total=704 translation=452 whitelist=252 unaligned=0`，
 清单写入 `build/runtime_text_manifest.json`。把「开始游戏」改成「开始游戏X」会让场景检查退出码为 1。
 
 内容侧（`scenes.json`、覆盖清单、译稿同步）由 Python 侧编译与校验：
