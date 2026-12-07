@@ -442,7 +442,7 @@ def _arg1_targets(fn: dict) -> dict[int, int]:
             right = cond.get("right") or {}
             if cond.get("kind") != "cmp" or cond.get("op") != "==":
                 continue
-            if left.get("kind") != "arg1" or right.get("kind") != "const":
+            if left.get("kind") not in ("arg1", "arg2") or right.get("kind") != "const":
                 continue
             target = block.get("end") if branch.get("op") == "jump_if_zero" else branch.get("target")
             if isinstance(target, int):
@@ -719,7 +719,7 @@ def compile_event_graph(name: str, fn: dict, flat_nodes: list[dict], corpus: dic
             cond = branch.get("condition") or {}
             left = cond.get("left") or {}
             right = cond.get("right") or {}
-            if (cond.get("kind") != "cmp" or left.get("kind") != "arg1"
+            if (cond.get("kind") != "cmp" or left.get("kind") not in ("arg1", "arg2")
                     or right.get("kind") != "const"):
                 break
             key = int(right.get("value"))
@@ -744,7 +744,7 @@ def compile_event_graph(name: str, fn: dict, flat_nodes: list[dict], corpus: dic
             cond = branch.get("condition") or {}
             left = cond.get("left") or {}
             right = cond.get("right") or {}
-            if (cond.get("kind") != "cmp" or left.get("kind") != "arg1"
+            if (cond.get("kind") != "cmp" or left.get("kind") not in ("arg1", "arg2")
                     or right.get("kind") != "const"):
                 break
             nxt = branch.get("target") if branch.get("op") == "jump_if_zero" else block["end"]
@@ -1090,6 +1090,36 @@ def build_events(disasm: dict, corpus: dict, audio: dict, sound_table: list[dict
                     node["reason"] = row.get("reason")
                 nodes.append(node)
         graph_nodes, unsupported = compile_event_graph(name, fn, nodes, corpus)
+        if name.endswith("_rfunc"):
+            # The R-function receives the Select result in arg2; the VN and
+            # model carry a single selector in arg1, so normalize it here.
+            def _to_arg1(value):
+                if isinstance(value, dict):
+                    if value.get("kind") == "arg2":
+                        value["kind"] = "arg1"
+                    for child in value.values():
+                        _to_arg1(child)
+                elif isinstance(value, list):
+                    for child in value:
+                        _to_arg1(child)
+            for node in graph_nodes:
+                if node.get("type") == "branch":
+                    _to_arg1(node.get("condition"))
+        rfunc_name = f"{name}_rfunc"
+        if name == "Event017" and rfunc_name in disasm["functions"] and graph_nodes:
+            # SetRFunc installs this body as the event's continuation.  Keep
+            # the decoded choice/flags by running it after the event body.
+            jump = {
+                "id": f"vm_rfunc:{graph_nodes[-1].get('source_offset', '0x0').replace('0x', '')}",
+                "type": "jump",
+                "scene": f"vm_{rfunc_name}",
+                "node": 0,
+                "source_offset": graph_nodes[-1].get("source_offset", "0x0"),
+            }
+            if graph_nodes[-1].get("type") == "end":
+                graph_nodes.insert(-1, jump)
+            else:
+                graph_nodes.append(jump)
         events[name] = {
             "scene": f"vm_{name}",
             "entry": f"0x{fn['entry']:05x}",
@@ -1256,6 +1286,11 @@ def compile_day_flow(name: str, fn: dict, events: dict[str, dict], subflows: set
         end_day = branch is None and next_index >= end_index
         out.append({"start": f"0x{cut:05x}", "ops": ops, "next": None if branch else next_index,
                     "branch": branch, "end_day": end_day})
+    import re as _re
+    if _re.fullmatch(r"day(?:0[2-9]|1[0-4])", name) and out:
+        out[0]["ops"].insert(0, {"op": "event", "event": "DailyTraining",
+                                 "scene": "vm_DailyTraining",
+                                 "addr": "synthetic:daily_training"})
     return {"entry": 0, "blocks": out, "unsupported": unsupported_count}
 
 

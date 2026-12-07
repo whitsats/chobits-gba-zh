@@ -102,7 +102,7 @@ OPCODE_INFO: dict[int, tuple[str, str]] = {
     0x24: ("cmp_eq", "pop two, push equality"),
     0x25: ("cmp_ne", "pop two, push inequality"),
     0x26: ("cmp_lt", "pop two, push less-than"),
-    0x27: ("cmp_ge", "pop two, push greater-or-equal"),
+    0x27: ("cmp_gt", "pop two, push greater-than (handler 0x6b00: cmp/ble)"),
     0x30: ("jump_if_zero", "3-byte target"),
     0x31: ("jump_if_nonzero", "3-byte target"),
     0x32: ("jump", "3-byte target; also function entry header"),
@@ -252,7 +252,7 @@ def decode_block(rom: bytes, start: int, limit: int, symbols: list[dict]) -> dic
         elif op in (0x24, 0x25, 0x26, 0x27):
             right = symbolic.pop() if symbolic else None
             left = symbolic.pop() if symbolic else None
-            names = {0x24: "==", 0x25: "!=", 0x26: "<", 0x27: ">="}
+            names = {0x24: "==", 0x25: "!=", 0x26: "<", 0x27: ">"}
             if left is not None and right is not None:
                 symbolic.append({"kind": "cmp", "op": names[op], "left": left, "right": right, "addr": p})
             pending = []
@@ -784,6 +784,31 @@ def main() -> int:
         fn.update(summary)
         fn.update(build_conditions(fn))
         functions[name] = fn
+
+    # Some VM events install an R-function continuation with SetRFunc.  The
+    # symbol table names those continuation bodies "B" and places their entry
+    # four bytes after the owning Event entry; the body ends exactly where the
+    # Event body starts.  Export them under a unique name so the event compiler
+    # can link the continuation instead of dropping its flags/choices.
+    events_by_entry = {fn["entry"]: name for name, fn in functions.items()
+                       if TARGET_EVENT_RE.fullmatch(name)}
+    for sym in ordered:
+        if sym["name"] != "B":
+            continue
+        owner = events_by_entry.get(sym["ident"] - 4)
+        if owner is None or f"{owner}_rfunc" in functions:
+            continue
+        fn = decode_function(rom, symbols, sym["index"], end_by_index[sym["index"]])
+        if fn["kind"] != "vm" or not fn.get("blocks"):
+            continue
+        body_end = max(int(block["end"]) for block in fn["blocks"])
+        if body_end != functions[owner]["body"]:
+            continue
+        fn["name"] = f"{owner}_rfunc"
+        summary = build_summary(fn)
+        fn.update(summary)
+        fn.update(build_conditions(fn))
+        functions[fn["name"]] = fn
 
     # Decode the ten Chi reaction helper bodies for the data/runtime contract.
     # They are not Event/day entries, so keep them separate from `functions`

@@ -192,6 +192,12 @@ func _run() -> void:
 	_check(game._minigame._engine.perfect(), "小游戏 16/16 完成")
 	game._minigame._continue()
 	await _frames(3)
+	_check(game._vn.has_choices(), "小游戏结算进入育成选择")
+	var train_buttons: Array = game._vn.choice_buttons()
+	_check(train_buttons.size() >= 4, "育成提供三项训练与休息")
+	if not train_buttons.is_empty():
+		train_buttons[0].pressed.emit()
+	await _frames(3)
 	_check(game._map.visible, "小游戏结算进入行动地图")
 	game._map.get_node("MenuButton").pressed.emit()
 	_check(game._pause.visible and game._map.visible and not game._vn.visible, "地图菜单停留在地图")

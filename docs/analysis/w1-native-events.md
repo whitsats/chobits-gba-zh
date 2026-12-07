@@ -352,6 +352,12 @@ END1–3、5、8 是 flag[101]/flag[89]/flag[29]、trust/intelligence/affection 
 
 ### 8.1 尾声路线实测与不可达证据（12 月 2 日）
 
+> **12 月 6 日更新：本节“END1–4 不可达”的结论已作废。** `0x27` 被误解码成
+> `>=`（实际 `cmp r1,r4; ble`，严格 `>`）、缺少 Day2–14 育成成长、`flag_18`
+> 来源不可达是当时的主因。修正后 END1–END4 均可由真实路线达成，十条路线
+> `ENDING_ROUTES_OK (10/10)`；详见 [V3 §8](../plans/2026-11-28-port-v3.md#8-12-月-3-日-审阅修复与复验)
+> 的 12 月 6 日条目。以下保留为当时的历史证据。
+
 第 14 天结束就是原版 day15 进入尾声 VM 的时点。`port/game/game.gd` 在
 `_on_day_flow_finished(14)` 里以真实 `GameState` 调
 `EndingRegistry.check_and_unlock`；`vn_screen._show_end` 也走同一条注册表求值。

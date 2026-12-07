@@ -617,8 +617,35 @@ def build(corpus: dict, extra: dict[str, str]) -> dict:
                     "mode": "morning_exercise",
                     "level": 1,
                     "se": "S07",
-                    "on_win": {"scene": "day1_map", "node": 0},
-                }
+                    "on_win": {"scene": "day1_morning", "node": len(DAY1_MORNING) + 1},
+                },
+                {
+                    "id": "training:day1",
+                    "type": "choice",
+                    "prompt": "今天的成长",
+                    "training": True,
+                    "options": [
+                        {"id": "int", "text": "知能训练（知能 +3）",
+                         "scene": "day1_morning", "node": len(DAY1_MORNING) + 2,
+                         "training": "intelligence"},
+                        {"id": "trust", "text": "信赖训练（信赖 +3）",
+                         "scene": "day1_morning", "node": len(DAY1_MORNING) + 4,
+                         "training": "trust"},
+                        {"id": "aff", "text": "感情训练（感情 +3）",
+                         "scene": "day1_morning", "node": len(DAY1_MORNING) + 6,
+                         "training": "affection"},
+                        {"id": "rest", "text": "休息（不增加属性）",
+                         "scene": "day1_morning", "node": len(DAY1_MORNING) + 8,
+                         "training": "rest"},
+                    ],
+                },
+                {"id": "train:day1:int", "type": "set", "stat": "intelligence", "delta": 3},
+                {"id": "train:day1:jump:int", "type": "jump", "scene": "day1_map", "node": 0},
+                {"id": "train:day1:trust", "type": "set", "stat": "trust", "delta": 3},
+                {"id": "train:day1:jump:trust", "type": "jump", "scene": "day1_map", "node": 0},
+                {"id": "train:day1:aff", "type": "set", "stat": "affection", "delta": 3},
+                {"id": "train:day1:jump:aff", "type": "jump", "scene": "day1_map", "node": 0},
+                {"id": "train:day1:jump:rest", "type": "jump", "scene": "day1_map", "node": 0},
             ],
         },
         "day1_map": {"kind": "map", "map": "day1"},
@@ -644,6 +671,38 @@ def build(corpus: dict, extra: dict[str, str]) -> dict:
     event_groups = load_event_groups()
     event_scenes = build_event_scenes(event_groups)
     scenes.update(event_scenes)
+
+    # Daily growth: the guide's daily 育成 option.  A synthetic scene keeps the
+    # choice/flags/stats in the same node format the VN and reachability model
+    # already execute.
+    scenes["vm_DailyTraining"] = {
+        "kind": "vn",
+        "title": "每日育成",
+        "day": 0,
+        "period": 0,
+        "nodes": [
+            {"id": "daily_training:choice", "type": "choice", "prompt": "今天的育成",
+             "training": True,
+             "options": [
+                 {"id": "int", "text": "知能训练（知能 +5）", "scene": "vm_DailyTraining",
+                  "node": 1, "training": "intelligence"},
+                 {"id": "trust", "text": "信赖训练（信赖 +5）", "scene": "vm_DailyTraining",
+                  "node": 3, "training": "trust"},
+                 {"id": "aff", "text": "感情训练（感情 +5）", "scene": "vm_DailyTraining",
+                  "node": 5, "training": "affection"},
+                 {"id": "rest", "text": "休息（不增加属性）", "scene": "vm_DailyTraining",
+                  "node": 7, "training": "rest"},
+             ]},
+            {"id": "daily_training:int", "type": "set", "stat": "intelligence", "delta": 5},
+            {"id": "daily_training:int_end", "type": "jump", "scene": "vm_DailyTraining", "node": 7},
+            {"id": "daily_training:trust", "type": "set", "stat": "trust", "delta": 5},
+            {"id": "daily_training:trust_end", "type": "jump", "scene": "vm_DailyTraining", "node": 7},
+            {"id": "daily_training:aff", "type": "set", "stat": "affection", "delta": 5},
+            {"id": "daily_training:aff_end", "type": "jump", "scene": "vm_DailyTraining", "node": 7},
+            {"id": "daily_training:end", "type": "end", "title": "每日育成",
+             "text": "今天的育成结束了。"},
+        ],
+    }
 
     # VM layer: Event*/day*/SelectDay*/ending are executed by 0x8003dc4.  The
     # generated nodes carry the original call addresses; this is the

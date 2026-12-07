@@ -104,6 +104,8 @@ func _run() -> void:
 	# 第 2 天：Event300 → 行动点 1/3 → Event003/004 → 行动点 7 → Event005。
 	var day2 := _probe()
 	_check(day2.flow.start("day02"), "启动第 2 天日程")
+	_check(_last_event(day2) == "vm_DailyTraining", "第 2 天先进入每日育成")
+	day2.flow.event_finished()
 	_check(_last_event(day2) == "vm_Event300", "第 2 天先播 Event300")
 	day2.flow.event_finished()
 	_check(_last_points(day2) == [1, 3], "Event300 后地图提供行动点 1 和 3")
@@ -124,6 +126,7 @@ func _run() -> void:
 	var day2b := _probe()
 	_check(day2b.flow.start("day02"), "重开第 2 天日程")
 	day2b.flow.event_finished()
+	day2b.flow.event_finished()
 	day2b.flow.choose({"vm_arg1": 3})
 	_check(_last_event(day2b) == "vm_Event004", "行动点 3 进入 Event004")
 
@@ -131,6 +134,8 @@ func _run() -> void:
 	# Morning → Noon → Evening；三个子流程都有各自的 ViewMap/NextTime。
 	var day8 := _probe()
 	_check(day8.flow.start("day08"), "启动第 8 天日程")
+	_check(_last_event(day8) == "vm_DailyTraining", "第 8 天先进入每日育成")
+	day8.flow.event_finished()
 	_check(_last_event(day8) == "vm_EventOmeza01", "第 8 天先播 EventOmeza01")
 	day8.flow.event_finished()
 	_check(_last_points(day8) == [1, 3], "Morning 子流程提供行动点 1/3")

@@ -26,6 +26,10 @@ const DEVICE_CASES := [
 		"flow_first_day": 13, "flow_last_day": 13, "final": 1},
 	{"name": "end8", "ending": "167_end8", "stat": "intelligence", "cap": 5, "final": 1},
 	{"name": "end10", "ending": "169_end10", "min": "affection", "final": 0},
+	{"name": "end1", "ending": "160_end1", "train": "balanced", "target": 18, "final": 1},
+	{"name": "end2", "ending": "161_end2", "train": "balanced", "target": 18, "focus": "intelligence", "final": 1},
+	{"name": "end3", "ending": "162_end3", "train": "balanced", "target": 18, "focus": "affection", "final": 1},
+	{"name": "end4", "ending": "163_end4", "train": "balanced", "target": 18, "focus": "trust", "flag18": true, "final": 1},
 ]
 
 var _checks := 0
@@ -45,6 +49,10 @@ var _flow_first_all_day := -1
 var _flow_first_seen := false
 var _flow_day7_event068 := false
 var _flow_day7_event044 := false
+var _train_mode := "rest"
+var _train_focus := ""
+var _train_target := 18
+var _flag18 := false
 var _days_seen: Dictionary = {}
 var _minigames := 0
 var _choices := 0
@@ -100,6 +108,10 @@ func _apply_case(case: Dictionary) -> void:
 	_flow_first_all_day = int(case.get("flow_first_all_day", -1))
 	_flow_day7_event068 = bool(case.get("day7_event068", false))
 	_flow_day7_event044 = bool(case.get("day7_event044", false))
+	_train_mode = str(case.get("train", "rest"))
+	_train_focus = str(case.get("focus", ""))
+	_train_target = int(case.get("target", 18))
+	_flag18 = bool(case.get("flag18", false))
 
 
 func _check(ok: bool, message: String) -> void:
@@ -143,6 +155,13 @@ func _run() -> void:
 		_flow_first_all_day = int(OS.get_environment("CASE_FLOW_FIRST_ALL_DAY")) if OS.get_environment("CASE_FLOW_FIRST_ALL_DAY").is_valid_int() else -1
 		_flow_day7_event068 = OS.get_environment("CASE_FLOW_DAY7_EVENT068") == "1"
 		_flow_day7_event044 = OS.get_environment("CASE_FLOW_DAY7_EVENT044") == "1"
+		_train_mode = OS.get_environment("CASE_TRAIN")
+		if _train_mode.is_empty():
+			_train_mode = "rest"
+		_train_focus = OS.get_environment("CASE_TRAIN_FOCUS")
+		if OS.get_environment("CASE_TRAIN_TARGET").is_valid_int():
+			_train_target = int(OS.get_environment("CASE_TRAIN_TARGET"))
+		_flag18 = OS.get_environment("CASE_FLAG18") == "1"
 
 	var shell: Control = load("res://touch_shell.tscn").instantiate()
 	root.add_child(shell)
@@ -246,7 +265,53 @@ func _run() -> void:
 				return
 			var wanted := 0
 			var option_count := options.size()
-			if not _flow_target.is_empty() and game._vn._flow_choice and option_count >= 2:
+			var current_node: Dictionary = {}
+			var scene_nodes: Array = game._vn._scene.get("nodes", [])
+			if game._vn.node_index >= 0 and game._vn.node_index < scene_nodes.size():
+				current_node = scene_nodes[game._vn.node_index]
+			if game._vn.scene_id == "vm_Event017_rfunc":
+				# opt1「你想做发点心的打工吗？」是 SetEventFlag 18,1 的入口。
+				wanted = 1 if _flag18 and option_count > 1 else 0
+			elif current_node.get("training", false):
+				var current: Dictionary = _state.snapshot()
+				var choice := "rest"
+				if _train_mode in ["intelligence", "trust", "affection"]:
+					choice = _train_mode
+				elif _train_mode == "frontload":
+					choice = _train_focus if day <= 4 else "rest"
+					if day > 4:
+						var low2 := "intelligence"
+						var low2_value := 999999
+						for key in ["intelligence", "trust", "affection"]:
+							var value2 := int(current.get(key, 0))
+							if value2 < low2_value:
+								low2_value = value2
+								low2 = key
+						if low2_value < _train_target:
+							choice = low2
+				elif _train_mode == "balanced":
+					var lowest := "intelligence"
+					var lowest_value := 999999
+					for key in ["intelligence", "trust", "affection"]:
+						var value := int(current.get(key, 0))
+						if value < lowest_value:
+							lowest_value = value
+							lowest = key
+					if lowest_value < _train_target:
+						choice = lowest
+					elif not _train_focus.is_empty():
+						choice = _train_focus
+				var node_options: Array = current_node.get("options", [])
+				for option_index in option_count:
+					if option_index < node_options.size() and str(node_options[option_index].get("training", "")) == choice:
+						wanted = option_index
+						break
+			elif _flag18 and day == 5 and game._vn._flow_choice:
+				for option_index in option_count:
+					if int(options[option_index].get_meta("flow_point", -1)) == 5:
+						wanted = option_index
+						break
+			elif not _flow_target.is_empty() and game._vn._flow_choice and option_count >= 2:
 				var flow_labels: Array = []
 				for option_index in option_count:
 					flow_labels.append(str(options[option_index].text))

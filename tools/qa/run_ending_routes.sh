@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the six real-controller ending routes with isolated APPDATA dirs.
+# Run the ten real-controller ending routes with isolated APPDATA dirs.
 #
 # Each route starts from the title screen's "开始游戏" (new record), plays the
 # real OP/prologue/Day1-Day14 DayFlow/VN/minigames, and asserts the expected
@@ -23,12 +23,16 @@ fi
 
 # name|expected ending|extra env|expected checks
 ROUTES=(
-  "end7|166_end7|CASE_STAT=total|150"
-  "end9|168_end9|CASE_STAT=intelligence CASE_CAP=5 CASE_FINAL=0|150"
-  "end5|164_end5|CASE_STAT=min CASE_FLOW=middle CASE_FINAL=1|154"
-  "end6|165_end6|CASE_STAT=total CASE_FLOW=middle CASE_FLOW_DAY7_EVENT044=1 CASE_FLOW_DAY7_EVENT068=1 CASE_FLOW_FIRST_DAY=13 CASE_FLOW_LAST_DAY=13 CASE_FINAL=1|152"
-  "end8|167_end8|CASE_STAT=intelligence CASE_CAP=5 CASE_FINAL=1|150"
-  "end10|169_end10|CASE_MIN=affection CASE_FINAL=0|150"
+  "end7|166_end7|CASE_STAT=total CASE_TRAIN=balanced CASE_TRAIN_TARGET=10|158"
+  "end9|168_end9|CASE_STAT=intelligence CASE_CAP=5 CASE_FINAL=0 CASE_TRAIN=rest|163"
+  "end5|164_end5|CASE_STAT=min CASE_FLOW=middle CASE_FINAL=1 CASE_TRAIN=balanced CASE_TRAIN_TARGET=10|160"
+  "end6|165_end6|CASE_STAT=total CASE_FLOW=middle CASE_FLOW_DAY7_EVENT044=1 CASE_FLOW_DAY7_EVENT068=1 CASE_FLOW_FIRST_DAY=13 CASE_FLOW_LAST_DAY=13 CASE_FINAL=1 CASE_TRAIN=rest|165"
+  "end8|167_end8|CASE_STAT=intelligence CASE_CAP=5 CASE_FINAL=1 CASE_TRAIN=rest|163"
+  "end10|169_end10|CASE_MIN=affection CASE_FINAL=0 CASE_TRAIN=rest|163"
+  "end1|160_end1|CASE_TRAIN=balanced CASE_TRAIN_TARGET=19 CASE_MIN=affection CASE_FINAL=1|158"
+  "end2|161_end2|CASE_TRAIN=balanced CASE_TRAIN_TARGET=20 CASE_TRAIN_FOCUS=intelligence CASE_MIN=affection CASE_FINAL=1|158"
+  "end3|162_end3|CASE_TRAIN=balanced CASE_TRAIN_TARGET=20 CASE_TRAIN_FOCUS=affection CASE_MIN=affection CASE_FINAL=1|158"
+  "end4|163_end4|CASE_TRAIN=balanced CASE_TRAIN_TARGET=18 CASE_TRAIN_FOCUS=trust CASE_FLAG18=1 CASE_FINAL=1|153"
 )
 
 mkdir -p "$BASE"
@@ -93,4 +97,4 @@ if [ "$failures" -ne 0 ]; then
   exit 1
 fi
 
-echo "ENDING_ROUTES_OK (6/6)"
+echo "ENDING_ROUTES_OK (10/10)"

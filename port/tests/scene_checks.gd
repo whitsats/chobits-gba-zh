@@ -102,7 +102,11 @@ func _run() -> void:
 	_check(str(minigame.get("mode", "")) == "morning_exercise", "小游戏模式 morning_exercise")
 	_check(int(minigame.get("level", 0)) == 1, "小游戏等级 1")
 	var win_target: Dictionary = minigame.get("on_win", {})
-	_check(str(win_target.get("scene", "")) == "day1_map", "小游戏胜利后进入地图")
+	_check(str(win_target.get("scene", "")) == "day1_morning", "小游戏胜利后进入育成选择")
+	var win_index := int(win_target.get("node", -1))
+	var win_node: Dictionary = morning.get("nodes", [])[win_index] if win_index >= 0 and win_index < morning.get("nodes", []).size() else {}
+	_check(str(win_node.get("type", "")) == "choice" and bool(win_node.get("training", false)),
+		"小游戏后提供知能/信赖/感情训练")
 
 	var targets := SceneData.scenes.keys()
 	for sid: String in targets:
@@ -474,7 +478,13 @@ func _check_flow() -> void:
 	_check(mini._engine.perfect(), "流程：小游戏模拟 16/16")
 	mini._continue()
 	await get_tree().process_frame
-	_check(game._map.visible, "流程：小游戏结算后进入地图")
+	_check(game._vn.has_choices(), "流程：小游戏结算后进入育成选择")
+	var training_buttons: Array = game._vn.choice_buttons()
+	_check(training_buttons.size() >= 4, "流程：育成提供三项训练与休息")
+	if not training_buttons.is_empty():
+		training_buttons[0].pressed.emit()
+	await get_tree().process_frame
+	_check(game._vn.scene_id == "day1_map" or game._map.visible, "流程：育成后进入地图")
 	var home_label := str(SceneData.ui_text()["locations"]["home"])
 	var home_target := ""
 	for location: Dictionary in SceneData.map("day1")["locations"]:
