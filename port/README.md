@@ -122,6 +122,12 @@ B01 从 **0 ms** 非循环起播，时间轴结束停止 B01，序章首节点�
 
 ## 无头检查
 
+从干净 clone 起步时先跑一次导入，生成 `.godot/global_script_class_cache.cfg`；跳过这一步，`GameState` 等 autoload 会因为 `class_name` 未注册而在解析阶段报 `Identifier "MinigameEngine" not declared`：
+
+```bash
+$Godot --headless --path port --import
+```
+
 所有探针必须用**独立空 `APPDATA`**（例如 `export APPDATA=$PWD/.tmp/app_xxx`）：本机日常存档在
 `%APPDATA%/Godot/app_userdata/ChobitsPort`，不隔离时 `mainline_probe` 会读到「继续游戏」而误报。
 
