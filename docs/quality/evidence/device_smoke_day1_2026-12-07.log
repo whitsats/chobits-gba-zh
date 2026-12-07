@@ -1,0 +1,33 @@
+# 正式包启动冒烟：新建记录 -> Day1（2026-12-07，设备 8b1f490e）
+
+## 清理
+adb uninstall com.chobits.port.routeqa -> Success
+rm -rf /sdcard/Android/data/com.chobits.port.routeqa -> 目录不存在
+pm list packages | grep chobits: 只剩 com.chobits.chii 与 dev.chobits.webgal（后者为早期 web 原型，非本次产物）
+
+## 冒烟步骤（正式包 com.chobits.chii，debug APK 546..., PCK 2fd6...）
+1. 冷启动：splash 随机结局 CG
+2. 标题「开始游戏」（无存档 -> 直通新建记录）
+3. 新建记录页输入名称并提交（键盘由点击输入框唤起，InputShown=true）
+4. auto.save 落盘（首个存档，之前 files/saves 不存在）
+5. OP 播放后跳过，交接序章
+6. 序章 300 节点推进到 Day1
+
+## 关键日志
+12-07 14:30:32.540 I/godot   (30415): [startup] begin frames=135 duration=91.500 bgm=B01 start_frame=0 start_msec=0 evidence=rom_boot_capture manual=false
+12-07 14:30:46.903 I/godot   (30415): [startup] finished frames=41/135 shown=41 skipped=true duration=91.500 bgm=B01
+12-07 14:30:46.903 I/godot   (30415): [op] handoff skipped=true scene=prologue node=0
+12-07 14:34:11.751 I/godot   (30415): [audio] se id=S32 name=S32_Param_Up2 path=res://audio/se/S32_Param_Up2.ogg one_shot
+
+## 存档（run-as files/saves/auto.save）
+vm_Event000
+day_name
+day01
+flow_id
+day01
+event_scene
+day_name=day01 flow_id=day01（Day1 日程已进入）
+
+## 错误扫描
+grep -i 'SCRIPT ERROR|ERROR:|Parse Error|Failed to load|Cannot open|Invalid|BUG' -> 0 行
+进程存活（pid 30415，与冷启动同一进程，未崩溃重启）
