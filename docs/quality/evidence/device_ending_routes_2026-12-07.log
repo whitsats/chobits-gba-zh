@@ -1,0 +1,66 @@
+# 十路线全案：真机 vs PC（代码 e265390，导出前工作树干净）
+# 设备: POCO 2509FPN0BC / HyperOS V816 / Android 17（adb 8b1f490e）
+
+## 构建与校验
+APK  port/build/touch-shell-debug.apk   5455e2b16cb80b5b863f5f333b19b490331ea31ac1ebe300d939fc6ac5ddc8dd
+PCK  port/build/chobits_assets.pck      2fd6e6a8db3f445a4d88cca8c97d710f4bc3f176db24fe603c839333c92f5d1d
+APK 条目 329 / 内嵌贴图 0 / 运行时 JSON 11-11 -> APK_SPLIT_CHECKS_OK
+PCK 内容 291 hd + 1634 base，23 项检查 0 失败 -> PACK_CHECKS_OK
+
+## 真机（QA 包 com.chobits.port.routeqa，主场景 verify/device_routes.tscn，-- --all-cases）
+12-07 14:09:07.118 I/godot   (21292): [device-routes] BEGIN case=end7 ending=166_end7
+12-07 14:10:06.473 I/godot   (21292): [device-routes] END case=end7 checks=174 failures=0 growth=25 event_growth=35 event_writes=28 flag18=0
+12-07 14:10:06.524 I/godot   (21292): [device-routes] BEGIN case=end9 ending=168_end9
+12-07 14:11:05.523 I/godot   (21292): [device-routes] END case=end9 checks=180 failures=0 growth=0 event_growth=24 event_writes=21 flag18=0
+12-07 14:11:05.573 I/godot   (21292): [device-routes] BEGIN case=end5 ending=164_end5
+12-07 14:12:06.217 I/godot   (21292): [device-routes] END case=end5 checks=177 failures=0 growth=20 event_growth=29 event_writes=25 flag18=0
+12-07 14:12:06.266 I/godot   (21292): [device-routes] BEGIN case=end6 ending=165_end6
+12-07 14:13:07.931 I/godot   (21292): [device-routes] END case=end6 checks=182 failures=0 growth=0 event_growth=37 event_writes=29 flag18=0
+12-07 14:13:07.981 I/godot   (21292): [device-routes] BEGIN case=end8 ending=167_end8
+12-07 14:14:07.726 I/godot   (21292): [device-routes] END case=end8 checks=180 failures=0 growth=0 event_growth=24 event_writes=21 flag18=0
+12-07 14:14:07.777 I/godot   (21292): [device-routes] BEGIN case=end10 ending=169_end10
+12-07 14:15:06.888 I/godot   (21292): [device-routes] END case=end10 checks=180 failures=0 growth=0 event_growth=6 event_writes=12 flag18=0
+12-07 14:15:06.938 I/godot   (21292): [device-routes] BEGIN case=end1 ending=160_end1
+12-07 14:16:06.624 I/godot   (21292): [device-routes] END case=end1 checks=175 failures=0 growth=50 event_growth=9 event_writes=13 flag18=0
+12-07 14:16:06.674 I/godot   (21292): [device-routes] BEGIN case=end2 ending=161_end2
+12-07 14:17:06.834 I/godot   (21292): [device-routes] END case=end2 checks=175 failures=0 growth=65 event_growth=9 event_writes=13 flag18=0
+12-07 14:17:06.885 I/godot   (21292): [device-routes] BEGIN case=end3 ending=162_end3
+12-07 14:18:08.913 I/godot   (21292): [device-routes] END case=end3 checks=175 failures=0 growth=65 event_growth=9 event_writes=13 flag18=0
+12-07 14:18:08.963 I/godot   (21292): [device-routes] BEGIN case=end4 ending=163_end4
+12-07 14:19:12.112 I/godot   (21292): [device-routes] END case=end4 checks=171 failures=0 growth=65 event_growth=28 event_writes=21 flag18=1
+12-07 14:19:12.970 I/godot   (21292): [device-routes] ending-gallery 已达成 10/10
+12-07 14:19:13.639 I/godot   (21292): [device-routes] SUMMARY cases=10 failures=0 gallery=已达成 10/10 boundary=32/32
+
+## PC（--headless --fixed-fps 60 res://verify/device_routes.tscn -- --all-cases）
+[device-routes] BEGIN case=end7 ending=166_end7
+[device-routes] END case=end7 checks=174 failures=0 growth=25 event_growth=35 event_writes=28 flag18=0
+[device-routes] BEGIN case=end9 ending=168_end9
+[device-routes] END case=end9 checks=180 failures=0 growth=0 event_growth=24 event_writes=21 flag18=0
+[device-routes] BEGIN case=end5 ending=164_end5
+[device-routes] END case=end5 checks=177 failures=0 growth=20 event_growth=29 event_writes=25 flag18=0
+[device-routes] BEGIN case=end6 ending=165_end6
+[device-routes] END case=end6 checks=182 failures=0 growth=0 event_growth=37 event_writes=29 flag18=0
+[device-routes] BEGIN case=end8 ending=167_end8
+[device-routes] END case=end8 checks=180 failures=0 growth=0 event_growth=24 event_writes=21 flag18=0
+[device-routes] BEGIN case=end10 ending=169_end10
+[device-routes] END case=end10 checks=180 failures=0 growth=0 event_growth=6 event_writes=12 flag18=0
+[device-routes] BEGIN case=end1 ending=160_end1
+[device-routes] END case=end1 checks=175 failures=0 growth=50 event_growth=9 event_writes=13 flag18=0
+[device-routes] BEGIN case=end2 ending=161_end2
+[device-routes] END case=end2 checks=175 failures=0 growth=65 event_growth=9 event_writes=13 flag18=0
+[device-routes] BEGIN case=end3 ending=162_end3
+[device-routes] END case=end3 checks=175 failures=0 growth=65 event_growth=9 event_writes=13 flag18=0
+[device-routes] BEGIN case=end4 ending=163_end4
+[device-routes] END case=end4 checks=171 failures=0 growth=65 event_growth=28 event_writes=21 flag18=1
+[device-routes] ending-gallery 已达成 10/10
+[device-routes] SUMMARY cases=10 failures=0 gallery=已达成 10/10 boundary=32/32
+
+## 正式包（com.chobits.chii）真机启动挂载
+12-07 14:23:33.239 I/godot   (28817): [assets] 已挂载 /sdcard/Android/data/com.chobits.chii/files/chobits_assets.pck
+12-07 14:23:33.265 I/godot   (28817): [assets] manifest 1636 项
+12-07 14:23:33.578 I/godot   (28817): [audio] manifest bgm=19 se=24 voice=20
+12-07 14:23:33.632 I/godot   (28817): [splash] showing res://assets/hd/02_end/162_end3.png
+
+## 结论
+逐案 checks/growth/event_growth/event_writes/flag18 与 PC 完全一致；
+真机 SUMMARY cases=10 failures=0 gallery=已达成 10/10 boundary=32/32。
