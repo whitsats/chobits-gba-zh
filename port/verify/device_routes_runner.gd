@@ -89,6 +89,16 @@ const BOUNDARY_ROWS := [
 var _checks := 0
 var _failures := 0
 var _boundary_checks := 0
+var _growth_points := 0
+var _event_points := 0
+var _event_stat_writes := 0
+var _all_points := 0
+var _all_stat_writes := 0
+var _training_writes := 0
+var _event300_int := 0
+var _training_choices := 0
+var _flag18_writes := 0
+var _game: Control
 var _state: Node
 var _data: Node
 var _expected_ending := "169_end10"
@@ -149,6 +159,15 @@ func _run_cases() -> void:
 		_checks = 0
 		_failures = 0
 		_flow_first_seen = false
+		_growth_points = 0
+		_event_points = 0
+		_event_stat_writes = 0
+		_all_points = 0
+		_all_stat_writes = 0
+		_training_writes = 0
+		_event300_int = 0
+		_training_choices = 0
+		_flag18_writes = 0
 		_days_seen = {}
 		_minigames = 0
 		_choices = 0
@@ -156,8 +175,9 @@ func _run_cases() -> void:
 		var case: Dictionary = DEVICE_CASES[index]
 		print("[device-routes] BEGIN case=%s ending=%s" % [case["name"], case["ending"]])
 		await _run()
-		print("[device-routes] END case=%s checks=%d failures=%d" % [
-			case["name"], _checks, _failures])
+		print("[device-routes] END case=%s checks=%d failures=%d growth=%d event_growth=%d event_writes=%d flag18=%d" % [
+			case["name"], _checks, _failures, _growth_points, _event_points,
+			_event_stat_writes, _flag18_writes])
 		_case_failures += _failures
 		if get_tree().current_scene != null:
 			get_tree().current_scene.queue_free()
@@ -255,6 +275,9 @@ func _run() -> void:
 	if _state == null or _data == null or save == null:
 		_finish()
 		return
+	if not _state.stat_added.is_connected(_on_stat_added):
+		_state.stat_added.connect(_on_stat_added)
+		_state.flag_added.connect(_on_flag_added)
 
 	if _multi:
 		_apply_case(DEVICE_CASES[_case_index])
@@ -315,6 +338,7 @@ func _run() -> void:
 	start_record.pressed.emit()
 	await _frames(12)
 	var game: Control = get_tree().current_scene as Control
+	_game = game
 	_check(game != null and game.has_method("_start_day_flow"), "新建记录后进入真实 game.tscn")
 	if game == null:
 		_finish()
@@ -488,15 +512,22 @@ func _run() -> void:
 						wanted = option_index
 			if _force_final >= 0 and day == 14 and game._vn.scene_id == "vm_Event087" and game._vn.node_index == 33:
 				wanted = _force_final
+			var scene_before := str(game._vn.scene_id)
+			var observe: bool = bool(current_node.get("training", false)) \
+				or scene_before == "vm_Event017_rfunc"
+			var before_press: Dictionary = _state.snapshot()
 			_press_choice(game, wanted)
 			_choices += 1
 			await _frames(2)
+			if observe:
+				_log_stat_source(current_node, wanted, before_press, scene_before)
 			last_signature = ""
 			stall = 0
 			continue
 
 		if next_cold < COLD_SPECS.size() and day == int(COLD_SPECS[next_cold]["day"]):
 			game = await _cold_start(game, COLD_SPECS[next_cold])
+			_game = game
 			next_cold += 1
 			last_signature = ""
 			stall = 0
@@ -534,6 +565,16 @@ func _run() -> void:
 	_check(next_cold == COLD_SPECS.size(), "两次中途冷启动均已执行")
 	for day in range(1, 15):
 		_check(_days_seen.has(day), "实际到达第 %d 天" % day)
+	# 育成（Day2–Day14 每日 +5，可休息）与早操（Event300 AddParam）都必须真实写入。
+	_check(_training_choices == 13, "Day2–Day14 共 13 次育成选择（实际 %d）" % _training_choices)
+	_event_points = _all_points - _growth_points
+	_event_stat_writes = _all_stat_writes - _training_writes
+	_check(_event_points >= 1, "事件 VM 属性写入在路线中发生（合计 +%d）" % _event_points)
+	_check(_event300_int == 2, "Event300 早操/答对成长 intelligence +2 实际写入（实际 %+d）" % _event300_int)
+	print("[route-growth-summary] training_choices=%d training_growth=%+d event_writes=%d event_growth=%+d all_writes=%d flag18_writes=%d" % [
+		_training_choices, _growth_points, _event_stat_writes, _event_points, _all_stat_writes, _flag18_writes])
+	if _flag18:
+		_check(_flag18_writes == 1, "CASE_FLAG18 路线 flag_18 写入一次（实际 %d）" % _flag18_writes)
 	var completed: Dictionary = _state.read_slot(AUTO_SLOT)
 	_check(completed.get("presentation", {}).get("ending_id") == _expected_ending,
 		"显示结束卡时自动档已记录本次尾声")
@@ -684,6 +725,65 @@ func _complete_minigame(game: Control) -> void:
 	_check(engine.perfect(), "小游戏真实引擎完成 16/16")
 	game._minigame._continue()
 	await _frames(5)
+
+
+func _stat_snapshot(snap: Dictionary) -> String:
+	return str({"trust": int(snap.get("trust", 0)),
+		"intelligence": int(snap.get("intelligence", 0)),
+		"affection": int(snap.get("affection", 0))})
+
+
+func _stat_deltas(before: Dictionary, after: Dictionary) -> Dictionary:
+	var deltas := {}
+	for key in ["trust", "intelligence", "affection"]:
+		var delta := int(after.get(key, 0)) - int(before.get(key, 0))
+		if delta != 0:
+			deltas[key] = delta
+	return deltas
+
+
+## 观察 GameState 的真实属性写入：打印每次写入的字段/增量/前后值。
+func _on_stat_added(key: String, delta: int, before: int, after: int) -> void:
+	_all_stat_writes += 1
+	_all_points += delta
+	var scene_id := ""
+	if _game != null and _game._vn != null:
+		scene_id = str(_game._vn.scene_id)
+	print("[route-stat-write] scene=%s key=%s delta=%+d before=%d after=%d" % [
+		scene_id, key, delta, before, after])
+	if scene_id == "vm_DailyTraining":
+		_training_writes += 1
+	if scene_id == "vm_Event300" and key == "intelligence":
+		_event300_int += delta
+
+
+func _on_flag_added(flag: String) -> void:
+	if flag != "flag_18":
+		return
+	_flag18_writes += 1
+	var scene_id := ""
+	if _game != null and _game._vn != null:
+		scene_id = str(_game._vn.scene_id)
+	print("[route-flag] scene=%s option_set_flag_18 source=GameState.add_flag" % scene_id)
+
+
+## 记录育成选择与 flag_18 选项的实际写入值，并校验增量与来源一致。
+func _log_stat_source(node: Dictionary, wanted: int, before: Dictionary, scene_id: String) -> void:
+	var after: Dictionary = _state.snapshot()
+	if node.get("training", false):
+		var options: Array = node.get("options", [])
+		var choice := ""
+		if wanted >= 0 and wanted < options.size():
+			choice = str(options[wanted].get("training", ""))
+		var deltas := _stat_deltas(before, after)
+		var gained := int(deltas.get(choice, 0))
+		var expected := 0 if choice == "rest" else (3 if scene_id == "day1_morning" else 5)
+		_growth_points += gained
+		_training_choices += 1
+		print("[route-growth] scene=%s choice=%s before=%s after=%s delta=%s" % [
+			scene_id, choice, _stat_snapshot(before), _stat_snapshot(after), str(deltas)])
+		_check(gained == expected,
+			"%s %s 成长 +%d（期望 +%d）" % [scene_id, choice, gained, expected])
 
 
 func _press_choice(game: Control, index: int) -> void:

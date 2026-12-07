@@ -680,7 +680,47 @@ def main() -> int:
     missing = model.missing_event_references()
     print(f"missing events: {missing}")
 
+    # 早操/育成成长来源：Day2–Day14 日程开头注入育成，Day2 的 Event300 是原版早操
+    # （ViewExercisesWithLevel [1,2]），答对时 AddParam(0,2) 写入知能 +2。
+    scenes = json.loads(SCENE_PATH.read_text(encoding="utf-8"))["scenes"]
+    growth_failures = []
+    for day in range(2, 15):
+        flow = scenes.get(f"vm_day{day:02d}_flow", {}).get("flow", {})
+        blocks = flow.get("blocks", [])
+        first = blocks[0]["ops"][0] if blocks and blocks[0].get("ops") else {}
+        if first.get("op") != "event" or first.get("scene") != "vm_DailyTraining":
+            growth_failures.append(f"day{day:02d} does not open with DailyTraining: {first}")
+    print("daily training entry: day02-day14 flow head -> vm_DailyTraining")
+    train_nodes = scenes.get("vm_DailyTraining", {}).get("nodes", [])
+    train_sets = [(str(node.get("stat")), int(node.get("delta", 0)))
+                  for node in train_nodes
+                  if node.get("type") == "set" and node.get("stat")]
+    train_options = [str(option.get("training"))
+                     for node in train_nodes if node.get("training")
+                     for option in node.get("options", [])]
+    print(f"daily training writes: {train_sets}")
+    print(f"daily training options: {train_options}")
+    if train_sets != [("intelligence", 5), ("trust", 5), ("affection", 5)]:
+        growth_failures.append(f"daily training stat writes changed: {train_sets}")
+    if train_options != ["intelligence", "trust", "affection", "rest"]:
+        growth_failures.append(f"daily training options changed: {train_options}")
+    event300 = scenes.get("vm_Event300", {}).get("nodes", [])
+    early = [(str(node.get("source_offset")), list(node.get("vm_args", [])),
+              str(node.get("stat")), int(node.get("delta", 0)))
+             for node in event300
+             if node.get("vm_call") == "AddParam"]
+    print(f"Event300 AddParam writes: {early}")
+    if not any(args == [0, 2] and stat == "intelligence" and delta == 2
+               for _, args, stat, delta in early):
+        growth_failures.append(f"Event300 early-exercise +2 write missing: {early}")
+    day01 = scenes.get("vm_day01_flow", {}).get("flow", {}).get("blocks", [])
+    day01_ops = day01[0]["ops"] if day01 else []
+    print(f"day01 first ops: {[op.get('event') or op.get('op') for op in day01_ops[:2]]}")
+    if day01_ops and day01_ops[0].get("scene") == "vm_DailyTraining":
+        growth_failures.append("day01 unexpectedly opens with DailyTraining")
+
     failures = []
+    failures.extend(growth_failures)
     # END1 caps intelligence and affection at 22.  This enumerator carries the
     # daily-training gains as an upper bound, so it cannot disprove END1; the
     # real-controller route (tools/qa/run_ending_routes.sh end1) proves it.

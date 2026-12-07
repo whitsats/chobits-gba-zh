@@ -342,9 +342,18 @@ func exercise_passed() -> bool:
 	return int(_progress["exercise_score"]) >= MinigameEngine.PASSING_SCORE
 
 
+## 供 QA/审计观察真实属性写入，不改变存档行为。
+signal stat_added(key: String, delta: int, before: int, after: int)
+signal flag_added(flag: String)
+
+
 func add_stat(key: String, delta: int) -> void:
 	if has_session():
+		var before := int(_progress.get(key, 0))
 		_add_stat_to(_progress, key, delta)
+		var after := int(_progress.get(key, 0))
+		if after != before:
+			stat_added.emit(key, after - before, before, after)
 
 
 func _add_stat_to(progress: Dictionary, key: String, delta: int) -> void:
@@ -354,7 +363,10 @@ func _add_stat_to(progress: Dictionary, key: String, delta: int) -> void:
 
 func add_flag(flag: String) -> void:
 	if has_session():
+		var had := has_flag(flag)
 		_add_flag_to(_progress, flag)
+		if not had and has_flag(flag):
+			flag_added.emit(flag)
 
 
 func _add_flag_to(progress: Dictionary, flag: String) -> void:
@@ -404,11 +416,20 @@ func apply_event_effects(event: Dictionary) -> bool:
 		return false
 	var target := _progress if token.is_empty() else snapshot()
 	if event.has("stat"):
-		_add_stat_to(target, str(event["stat"]), int(event.get("delta", 0)))
+		var stat_key := str(event["stat"])
+		var stat_before := int(target.get(stat_key, 0))
+		_add_stat_to(target, stat_key, int(event.get("delta", 0)))
+		var stat_after := int(target.get(stat_key, 0))
+		if stat_after != stat_before:
+			stat_added.emit(stat_key, stat_after - stat_before, stat_before, stat_after)
 	if event.has("money"):
 		_add_stat_to(target, "money", int(event["money"]))
 	if event.has("flag"):
-		_add_flag_to(target, str(event["flag"]))
+		var flag_key := str(event["flag"])
+		var flag_had := has_flag(flag_key)
+		_add_flag_to(target, flag_key)
+		if not flag_had and has_flag(flag_key):
+			flag_added.emit(flag_key)
 	if token.is_empty():
 		return true
 	var settled: PackedStringArray = target.get("once", PackedStringArray())
